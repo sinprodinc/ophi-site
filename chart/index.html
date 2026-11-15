@@ -88,19 +88,18 @@ a.chip:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--coral)}
 .sec-head{margin-bottom:clamp(1.4rem,4vw,2.4rem)}
 
 /* cards and controls */
-/* Meet your chart ruler (Bri, 14 Nov 2026): her Client Takeaway ruler copy, on the public chart */
-.mr-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.2rem,4vw,2.6rem);align-items:start;max-width:56rem;margin-inline:auto;--shadow:var(--lilac)}
-.mr-seal{width:clamp(96px,15vw,150px);aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper);box-shadow:4px 4px 0 var(--ink);position:relative}
-.mr-seal .gl{font-size:clamp(3rem,7vw,4.6rem);line-height:1}
-.mr-seal::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(22,19,16,.4);border-radius:50%}
-.mr-kick{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--fg-2);margin:0 0 .4rem}
-.mr-card h3{font-family:var(--font-title);word-spacing:normal;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1;margin:0 0 .35rem}
-.mr-pos{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;margin:0 0 1rem}
-.mr-pos .gl{color:var(--coral);margin:0 .5em}
-.mr-card p.mr-text{margin:0 0 .9rem;max-width:40rem}
-.mr-where{border-top:1px solid var(--ink);padding-top:.8rem;margin:0 0 1.1rem;max-width:40rem}
-.mr-what{font-size:.92rem;color:var(--fg-2);margin:0}
-@media (max-width:600px){.mr-card{grid-template-columns:minmax(0,1fr);justify-items:start}}
+/* Meet your chart ruler (Bri, 14 Nov 2026): her Client Takeaway ruler copy, set as a short news article */
+.mr-card{max-width:60rem;margin-inline:auto;--shadow:var(--lilac)}
+.mr-kick{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:var(--fg-2);margin:0 0 .45rem}
+.mr-card h3{font-family:var(--font-title);word-spacing:normal;font-weight:400;font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.02;margin:0;display:flex;align-items:baseline;gap:.35em;flex-wrap:wrap}
+.mr-card h3 .gl{font-size:.72em;line-height:1}
+.mr-deck{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;margin:.6rem 0 0;padding:.55rem 0 .5rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink)}
+.mr-deck .gl{color:var(--coral);margin:0 .5em}
+.mr-body{columns:2 18rem;column-gap:2.4rem;column-rule:1px solid rgba(22,19,16,.35);margin-top:1rem}
+.mr-body p{margin:0 0 .8rem}
+.mr-kick .gl{color:var(--coral);margin:0 .5em}
+.mr-body p:first-child::first-letter{font-family:var(--font-title);float:left;font-size:3.3em;line-height:.82;padding:.06em .1em 0 0}
+.mr-what{font-size:.9rem;color:var(--fg-2);margin:.2rem 0 0;padding-top:.6rem;border-top:1px solid rgba(22,19,16,.35)}
 .card{border:2px solid var(--fg);background:var(--panel);box-shadow:7px 7px 0 var(--shadow,var(--lilac));padding:clamp(1.1rem,3vw,1.8rem)}
 .kicker{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;margin:0 0 .7rem;color:var(--fg-2)}
 .btn{font:inherit;font-family:var(--font-button);text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:.95rem 1.4rem .8rem;box-shadow:5px 5px 0 var(--coral);text-decoration:none;display:inline-flex;align-items:center;gap:.6em;transition:transform .12s,box-shadow .12s}
@@ -373,7 +372,7 @@ tr.pick{cursor:pointer}tr.pick:hover td,tr.pick.on td{background:var(--paper-2)}
 
 
 <div class="band" id="ruler" style="padding-top:0"><div class="wrap">
-  <div class="headline sec-head" data-hl="a"><h2>Meet Your Chart <em>Ruler</em></h2><div class="byline">The planet that steers the whole chart</div></div>
+  <div class="headline sec-head" data-hl="a"><h2>Meet Your <em>Chart Ruler</em></h2><div class="byline">The planet that steers the whole chart</div></div>
   <div class="card mr-card" id="rulerCard"></div>
 </div></div>
 <div class="pl-serp">
@@ -1356,15 +1355,16 @@ var RULER_HOUSE = ["so your life is steered by your own identity, your body, and
 function drawRuler() {
   var ch = state.chart, box = document.getElementById('rulerCard'); if (!box) return;
   if (!ch.timeKnown || ch.ascSign === null) {
-    box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">?</span></div><div><p class="mr-kick">Your chart ruler</p><h3>Still to be found</h3><p class="mr-text">One planet steers your whole chart, and your Rising sign names it. Add your birth time above and it will introduce itself here.</p></div>';
+    box.innerHTML = '<p class="mr-kick">Your chart ruler</p><h3>Still to be found</h3><p class="mr-deck">Needs a birth time</p><div class="mr-body"><p>One planet steers your whole chart, and your Rising sign names it. Add your birth time above and it will introduce itself here.</p></div>';
     return;
   }
-  var id = E.RULER_TRAD[ch.ascSign], r = pt(id), rising = E.SIGNS[ch.ascSign];
-  var where = r.house ? '<p class="mr-where">' + esc(r.name) + ' rules ' + esc(rising) + ' and sits in your ' + ord(r.house) + ' house, ' + esc(RULER_HOUSE[r.house - 1]) + '</p>' : '';
-  box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">' + glyph(id) + '</span></div><div><p class="mr-kick">' + (state.example ? 'The example chart’s ruler' : 'Your chart ruler') + '</p><h3>' + esc(r.name) + ' rules ' + (state.example ? 'this' : 'your') + ' chart</h3>' +
-    '<p class="mr-pos">' + esc(rising) + ' rising<span class="gl">✦</span>' + esc(r.name) + ' in ' + esc(r.signName) + (r.house ? '<span class="gl">✦</span><span style="white-space:nowrap">' + ord(r.house) + ' house</span>' : '') + '</p>' +
-    '<p class="mr-text">' + esc(RULER_COPY[id]) + '</p>' + where +
-    '<p class="mr-what">Your Rising sign is how you meet the world, and the planet that rules it steers where your life heads. <a href="#readings">A reading</a> follows it through your whole chart.</p></div>';
+  var id = E.RULER_TRAD[ch.ascSign], r = pt(id), rising = E.SIGNS[ch.ascSign], star = '<span class="gl">✦</span>';
+  var where = r.house ? '<p>' + esc(r.name) + ' rules ' + esc(rising) + ' and sits in your ' + ord(r.house) + ' house, ' + esc(RULER_HOUSE[r.house - 1]) + '</p>' : '';
+  box.innerHTML = '<p class="mr-kick">' + (state.example ? 'The example chart' + star + 'Its chart ruler' : 'Your chart ruler') + '</p>' +
+    '<h3><span class="gl" aria-hidden="true">' + glyph(id) + '</span>' + esc(r.name) + ' rules ' + (state.example ? 'this' : 'your') + ' chart</h3>' +
+    '<p class="mr-deck">' + esc(rising) + ' rising' + star + esc(r.name) + ' in ' + esc(r.signName) + (r.house ? star + '<span style="white-space:nowrap">' + ord(r.house) + ' house</span>' : '') + '</p>' +
+    '<div class="mr-body"><p>' + esc(RULER_COPY[id]) + '</p>' + where + '</div>' +
+    '<p class="mr-what">Your Rising sign is how you meet the world, and the planet that rules it steers where your life heads. <a href="#readings" style="white-space:nowrap">A reading</a> follows it through your whole chart.</p>';
 }
 function renderAll(fresh) {
   state.aspects = E.aspects(state.chart, { orbScale: state.orbScale });
