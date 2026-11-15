@@ -1361,8 +1361,8 @@ function drawRuler() {
   }
   var id = E.RULER_TRAD[ch.ascSign], r = pt(id), rising = E.SIGNS[ch.ascSign];
   var where = r.house ? '<p class="mr-where">' + esc(r.name) + ' rules ' + esc(rising) + ' and sits in your ' + ord(r.house) + ' house, ' + esc(RULER_HOUSE[r.house - 1]) + '</p>' : '';
-  box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">' + glyph(id) + '</span></div><div><p class="mr-kick">' + (state.example ? 'The example chart’s ruler' : 'Your chart ruler') + '</p><h3>' + esc(r.name) + ' rules your chart</h3>' +
-    '<p class="mr-pos">' + esc(rising) + ' rising<span class="gl">✦</span>' + esc(r.name) + ' in ' + esc(r.signName) + (r.house ? '<span class="gl">✦</span>' + ord(r.house) + ' house' : '') + '</p>' +
+  box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">' + glyph(id) + '</span></div><div><p class="mr-kick">' + (state.example ? 'The example chart’s ruler' : 'Your chart ruler') + '</p><h3>' + esc(r.name) + ' rules ' + (state.example ? 'this' : 'your') + ' chart</h3>' +
+    '<p class="mr-pos">' + esc(rising) + ' rising<span class="gl">✦</span>' + esc(r.name) + ' in ' + esc(r.signName) + (r.house ? '<span class="gl">✦</span><span style="white-space:nowrap">' + ord(r.house) + ' house</span>' : '') + '</p>' +
     '<p class="mr-text">' + esc(RULER_COPY[id]) + '</p>' + where +
     '<p class="mr-what">Your Rising sign is how you meet the world, and the planet that rules it steers where your life heads. <a href="#readings">A reading</a> follows it through your whole chart.</p></div>';
 }
