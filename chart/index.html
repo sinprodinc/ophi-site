@@ -88,6 +88,19 @@ a.chip:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--coral)}
 .sec-head{margin-bottom:clamp(1.4rem,4vw,2.4rem)}
 
 /* cards and controls */
+/* Meet your chart ruler (Bri, 14 Nov 2026): her Client Takeaway ruler copy, on the public chart */
+.mr-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.2rem,4vw,2.6rem);align-items:start;max-width:56rem;margin-inline:auto;--shadow:var(--lilac)}
+.mr-seal{width:clamp(96px,15vw,150px);aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--paper);box-shadow:4px 4px 0 var(--ink);position:relative}
+.mr-seal .gl{font-size:clamp(3rem,7vw,4.6rem);line-height:1}
+.mr-seal::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(22,19,16,.4);border-radius:50%}
+.mr-kick{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;color:var(--fg-2);margin:0 0 .4rem}
+.mr-card h3{font-family:var(--font-title);word-spacing:normal;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1;margin:0 0 .35rem}
+.mr-pos{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;margin:0 0 1rem}
+.mr-pos .gl{color:var(--coral);margin:0 .5em}
+.mr-card p.mr-text{margin:0 0 .9rem;max-width:40rem}
+.mr-where{border-top:1px solid var(--ink);padding-top:.8rem;margin:0 0 1.1rem;max-width:40rem}
+.mr-what{font-size:.92rem;color:var(--fg-2);margin:0}
+@media (max-width:600px){.mr-card{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .card{border:2px solid var(--fg);background:var(--panel);box-shadow:7px 7px 0 var(--shadow,var(--lilac));padding:clamp(1.1rem,3vw,1.8rem)}
 .kicker{font-family:var(--font-button);text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;margin:0 0 .7rem;color:var(--fg-2)}
 .btn{font:inherit;font-family:var(--font-button);text-transform:uppercase;letter-spacing:.12em;font-size:.86rem;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:.95rem 1.4rem .8rem;box-shadow:5px 5px 0 var(--coral);text-decoration:none;display:inline-flex;align-items:center;gap:.6em;transition:transform .12s,box-shadow .12s}
@@ -359,6 +372,10 @@ tr.pick{cursor:pointer}tr.pick:hover td,tr.pick.on td{background:var(--paper-2)}
 
 
 
+<div class="band" id="ruler" style="padding-top:0"><div class="wrap">
+  <div class="headline sec-head" data-hl="a"><h2>Meet Your Chart <em>Ruler</em></h2><div class="byline">The planet that steers the whole chart</div></div>
+  <div class="card mr-card" id="rulerCard"></div>
+</div></div>
 <div class="pl-serp">
 <div class="band" id="placements"><div class="wrap">
   <div class="headline sec-head" data-hl="b"><h2>The <em>Placements</em></h2><div class="byline">Where everything sat when you arrived</div></div>
@@ -1324,10 +1341,35 @@ function drawSerpent() {
 
 
 /* ---------- casting ---------- */
+/* Meet your chart ruler (Bri, 14 Nov 2026). The ruler is the traditional ruler of the Rising sign. The words are Bri's
+   Client Takeaway ruler breakdowns, and the house line is the Takeaway's own. */
+var RULER_COPY = {
+ "sun": "With the Sun as your chart ruler, developing your identity, expressing your individuality, and finding a meaningful sense of direction are important themes in how you navigate life. You may feel motivated to understand what makes you unique and how your choices reflect your personal values. Your challenge is recognizing that purpose can develop gradually, and that your worth doesn't depend on receiving recognition for everything you contribute.",
+ "moon": "With the Moon as your chart ruler, your emotional instincts, bodily needs, and relationship with change play an important role in how you experience life. You may be particularly responsive to your surroundings, familiar routines, or the people who influence your sense of security. Your growth involves learning to acknowledge these changing needs without expecting every feeling to provide a permanent answer about who you are.",
+ "mercury": "With Mercury as your chart ruler, communication, curiosity, and the ability to understand your experiences become important themes in how you approach life. You may navigate unfamiliar situations through observation, conversation, learning, or finding practical connections between different ideas. Your challenge is recognizing when thinking something through is useful and when it's time to trust what you know and take the next step.",
+ "venus": "With Venus as your chart ruler, relationships, personal values, pleasure, and the desire to create harmony play an important role in how you experience life. You may navigate situations through cooperation, appreciation, and an awareness of what makes people and environments feel welcoming. Your growth involves learning that meaningful connection doesn't require being agreeable at all times, and that your own desires deserve consideration.",
+ "mars": "With Mars as your chart ruler, independence, courage, and the ability to take action become important themes in how you navigate life. You may respond to challenges by looking for something you can do, change, defend, or accomplish. Your growth involves learning to direct your energy intentionally rather than assuming that every difficult situation requires an immediate response.",
+ "jupiter": "With Jupiter as your chart ruler, growth, learning, meaning, and the desire to recognize possibilities play an important role in how you experience life. You may approach unfamiliar situations through curiosity, optimism, or the belief that your experiences can teach you something valuable. Your challenge is learning to balance enthusiasm with discernment so that your ambitions remain connected to what genuinely matters.",
+ "saturn": "With Saturn as your chart ruler, responsibility, structure, patience, and the relationship between effort and achievement become important themes in how you navigate life. You may develop confidence through experience, careful planning, or learning how to manage challenging circumstances. Your growth involves recognizing that discipline should support your development rather than become a permanent expectation that you must earn the right to feel successful."
+};
+var RULER_HOUSE = ["so your life is steered by your own identity, your body, and the way you present yourself.", "so your life is steered toward earning, owning, and building material security.", "so your life is steered toward learning, writing, talking, and the people in your everyday surroundings.", "so your life is steered toward home, family, and your roots.", "so your life is steered toward creative work, romance, play, and children.", "so your life is steered toward your daily work, your skills, and the care of your body.", "so your life is steered toward partnership and your closest one-to-one relationships.", "so your life is steered toward intimacy, shared money, and life's big endings and beginnings.", "so your life is steered toward travel, study, teaching, and your search for meaning.", "so your life is steered toward career, reputation, and a public role.", "so your life is steered toward friends, groups, and the causes you believe in.", "so your life is steered toward solitude, inner work, and service behind the scenes."];
+function drawRuler() {
+  var ch = state.chart, box = document.getElementById('rulerCard'); if (!box) return;
+  if (!ch.timeKnown || ch.ascSign === null) {
+    box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">?</span></div><div><p class="mr-kick">Your chart ruler</p><h3>Still to be found</h3><p class="mr-text">One planet steers your whole chart, and your Rising sign names it. Add your birth time above and it will introduce itself here.</p></div>';
+    return;
+  }
+  var id = E.RULER_TRAD[ch.ascSign], r = pt(id), rising = E.SIGNS[ch.ascSign];
+  var where = r.house ? '<p class="mr-where">' + esc(r.name) + ' rules ' + esc(rising) + ' and sits in your ' + ord(r.house) + ' house, ' + esc(RULER_HOUSE[r.house - 1]) + '</p>' : '';
+  box.innerHTML = '<div class="mr-seal" aria-hidden="true"><span class="gl">' + glyph(id) + '</span></div><div><p class="mr-kick">' + (state.example ? 'The example chart’s ruler' : 'Your chart ruler') + '</p><h3>' + esc(r.name) + ' rules your chart</h3>' +
+    '<p class="mr-pos">' + esc(rising) + ' rising<span class="gl">✦</span>' + esc(r.name) + ' in ' + esc(r.signName) + (r.house ? '<span class="gl">✦</span>' + ord(r.house) + ' house' : '') + '</p>' +
+    '<p class="mr-text">' + esc(RULER_COPY[id]) + '</p>' + where +
+    '<p class="mr-what">Your Rising sign is how you meet the world, and the planet that rules it steers where your life heads. <a href="#readings">A reading</a> follows it through your whole chart.</p></div>';
+}
 function renderAll(fresh) {
   state.aspects = E.aspects(state.chart, { orbScale: state.orbScale });
   var v = visibleAspects(); state.selected = state.focus && v.length ? v[0].key : null; state.userSel = false;
-  drawMeta(); drawToggles(); drawWheel(fresh); drawAspects(); drawTable(); drawSerpent();
+  drawMeta(); drawToggles(); drawWheel(fresh); drawAspects(); drawTable(); drawSerpent(); drawRuler();
   /* Bri, 4 Nov: tell the monthly sign-up which rising sign to pre-select */
   try { document.dispatchEvent(new CustomEvent('ophi:cast', { detail: { ascSign: state.chart.ascSign, example: state.example } })); } catch (e) { }
   
