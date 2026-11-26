@@ -1,6 +1,6 @@
 /* This Season content, one block per month.
-   The page shows the month it is in Vancouver (Pacific time) 12 hours from now, so each month opens by itself at NOON
-   on the last day of the month before (Bri, 26 Nov 2026: December opens at 12:00 pm on November 30). Months that
+   The page shows the month it is in Los Angeles (US Pacific time) 12 hours from now, so each month opens by itself at NOON
+   on the last day of the month before (Bri, 26 Nov 2026: December opens at 12:00 pm Los Angeles time on November 30). Months that
    haven't opened yet can't be reached from the arrows or with ?m=.
    From December 2026, per sign: quote = { text: "...", img: "quote-<sign>.webp" } shows Bri's designed quote
    (assets/season/<yyyy-mm>/<img>) in place of the Remember notepad, on the site and at the bottom of the email.

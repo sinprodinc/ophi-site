@@ -54,8 +54,8 @@ def load(root):
 
 
 def this_month():
-    # Bri, 26 Nov 2026: the new month opens at noon Pacific the day before the 1st (12 hours early)
-    now = (datetime.now(ZoneInfo('America/Vancouver')) if ZoneInfo else datetime.utcnow()) + timedelta(hours=12)
+    # Bri, 26 Nov 2026: the new month opens at noon Los Angeles time the day before the 1st (12 hours early)
+    now = (datetime.now(ZoneInfo('America/Los_Angeles')) if ZoneInfo else datetime.utcnow()) + timedelta(hours=12)
     return '%04d-%02d' % (now.year, now.month)
 
 

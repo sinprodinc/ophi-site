@@ -59,7 +59,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   try{
     var DATA=window.OPHI_SEASON;
     if(DATA && document.querySelector('.ts-mast')){
-      var ym=(function(){ try{ var f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3));   /* Bri, 26 Nov: the new month opens at noon Pacific the day before the 1st */
+      var ym=(function(){ try{ var f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3));   /* Bri, 26 Nov: the new month opens at noon Los Angeles time the day before the 1st */
         var y,m; f.forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(Date.now()+12*3600e3); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
       var keys=Object.keys(DATA).sort(), key=null;
       keys.forEach(function(k){ if(k<=ym && DATA[k].post && DATA[k].post.ready) key=k; });  /* the newest finished month; an unfinished month never replaces it */
@@ -775,7 +775,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   var seasonDoor=function(){ try{
     var SD=window.OPHI_SEASON, pv=document.querySelectorAll('[data-season-preview],[data-season-label]');
     if(SD && pv.length){
-      var ym2=(function(){ try{ var y,m; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3)).forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(Date.now()+12*3600e3); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
+      var ym2=(function(){ try{ var y,m; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3)).forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(Date.now()+12*3600e3); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
       var k2=null, ks=Object.keys(SD).sort(); ks.forEach(function(k){ if(k<=ym2 && SD[k].post && SD[k].post.ready) k2=k; }); if(!k2) k2=ks[0];
       var M2=SD[k2];
       Array.prototype.forEach.call(document.querySelectorAll('[data-season-label]'),function(el){ el.textContent=M2.label; });
