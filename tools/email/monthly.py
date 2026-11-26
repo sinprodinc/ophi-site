@@ -63,7 +63,8 @@ def label(t, color=None):
 
 
 def sign_block(D, key, s, el, arch):
-    """One sign's chapter: the sign's header and notepad are pictures taken from the site itself, the reading is text."""
+    """One sign's chapter: the sign's header is a picture taken from the site, the reading is text, and Bri's quote graphic
+    (or, before December 2026, the Remember notepad) sits at the bottom."""
     c = (D[key].get('signs') or {}).get(s) or {}
     name = s.capitalize()
     lab = D[key].get('label')
@@ -75,6 +76,11 @@ def sign_block(D, key, s, el, arch):
     note = ('<div style="text-align:center;padding:6px 0 4px;"><img src="%s-note.png" width="340" alt="Remember: %s" '
             'style="display:inline-block;width:340px;max-width:100%%;height:auto;border:0;font-family:Georgia,serif;font-style:italic;font-size:17px;color:#2b2927;"></div>'
             % (img, esc(c.get('note')))) if c.get('note') else ''
+    q = c.get('quote') or {}
+    if q.get('img'):   # Bri, 26 Nov 2026: from December her designed quote sits at the bottom of the chapter, in place of the notepad
+        note = ('<div style="text-align:center;padding:10px 0 4px;"><img src="%s/assets/season/%s/%s" width="400" alt="This month&#x2019;s quote: %s" '
+                'style="display:inline-block;width:400px;max-width:100%%;height:auto;border:0;font-family:Georgia,serif;font-style:italic;font-size:19px;color:#2b2927;"></div>'
+                % (SITE, key, esc(q['img']), esc(str(q.get('text') or '').replace('*', ''))))
     inner = ('<div style="padding:22px 24px 0;">%s</div>'
              '<div style="padding:4px 24px 22px;">'
              '<div style="border-top:1px solid %s;height:1px;font-size:0;line-height:0;margin:0 0 16px;">&nbsp;</div>'
