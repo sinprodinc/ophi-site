@@ -59,8 +59,8 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   try{
     var DATA=window.OPHI_SEASON;
     if(DATA && document.querySelector('.ts-mast')){
-      var ym=(function(){ try{ var f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit'}).formatToParts(new Date());
-        var y,m; f.forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
+      var ym=(function(){ try{ var f=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3));   /* Bri, 26 Nov: the new month opens at noon Los Angeles time the day before the 1st */
+        var y,m; f.forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(Date.now()+12*3600e3); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
       var keys=Object.keys(DATA).sort(), key=null;
       keys.forEach(function(k){ if(k<=ym && DATA[k].post && DATA[k].post.ready) key=k; });  /* the newest finished month; an unfinished month never replaces it */
       if(!key) key=keys[0];
@@ -69,7 +69,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
          there are finished months ("ready: true"). A month outside that range falls back to the current one. */
       var addM=function(k,n){ var y=+k.slice(0,4), m=+k.slice(5,7)-1+n; y+=Math.floor(m/12); m=((m%12)+12)%12; return y+'-'+('0'+(m+1)).slice(-2); };
       var home=key, oldest=addM(ym,-6),
-          open=keys.filter(function(k){ return DATA[k].post && DATA[k].post.ready && k>=oldest; });
+          open=keys.filter(function(k){ return DATA[k].post && DATA[k].post.ready && k>=oldest && (k<=home || /^(preview\.|localhost|127\.)/.test(location.hostname)); });   /* Bri, 26 Nov: no peeking at a month before its noon release (the preview site can, for checking) */
       if(open.indexOf(home)<0) open.push(home), open.sort();
       var asked=(location.search.match(/[?&]m=(\d{4}-\d{2})/)||[])[1];
       /* Bri, 2 Nov: each finished month has its own page (/this-season/2026/11/); that page always shows its month */
@@ -78,7 +78,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
       if(asked && open.indexOf(asked)<0 && asked<=home && DATA[asked] && DATA[asked].post && DATA[asked].post.ready) open.push(asked), open.sort();
       if(asked && open.indexOf(asked)>-1) key=asked;
       var idx=open.indexOf(key), nm=function(k){ return String(DATA[k].label||'').replace(/\s*\d{4}\s*$/,''); },
-          flip=function(sel,k,word){ var a=document.querySelector('[data-ts-'+sel+']'); if(!a||!k) return;
+          flip=function(sel,k,word){ var a=document.querySelector('[data-ts-'+sel+']'); if(!a) return; if(!k){ a.hidden=true; a.removeAttribute('href'); return; }
             a.href=(k===home?'/this-season/':k<=home?'/this-season/'+k.slice(0,4)+'/'+k.slice(5,7)+'/':'/this-season/?m='+k)+'#now'; a.hidden=false;
             a.setAttribute('aria-label',word+': '+DATA[k].label); a.querySelector('[data-ts-'+sel+'-l]').textContent=nm(k); };
       flip('prev',open[idx-1],'Previous month'); flip('next',open[idx+1],'Next month');
@@ -178,7 +178,13 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
            one for each sign, like the corkboards on the other pages. The words sit inside the paper's writing area
            (NB: image width, height, then the area as x, y, w, h in percent) and shrink to fit it.
            Body font by default (legibility first); ?notes=hand shows the handwriting version for comparison. */
-        if(c.note){
+        /* Bri, 26 Nov: from December her quote graphic replaces the Remember notepad (assets/season/<yyyy-mm>/<img>) */
+        if(c.quote && c.quote.img){
+          k.remove();
+          ul.outerHTML='<figure class="ts-quote"><img src="/assets/season/'+key+'/'+esc(c.quote.img)+'" alt="This month\u2019s quote: '+esc(String(c.quote.text||'').replace(/\*/g,''))+'" loading="lazy" decoding="async"></figure>';
+          ch.querySelector('aside').classList.add('has-quote');
+        }
+        else if(c.note){
           var nb=NOTEFOR[s], nn=('0'+nb[6]).slice(-2);   /* [w, h, x, y, w%, h%, note number] */
           k.remove();
           ul.outerHTML='<div class="ts-note" style="aspect-ratio:'+nb[0]+'/'+nb[1]+';background-image:url(/assets/notes/note-'+nn+'.webp)">'+
@@ -769,7 +775,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   var seasonDoor=function(){ try{
     var SD=window.OPHI_SEASON, pv=document.querySelectorAll('[data-season-preview],[data-season-label]');
     if(SD && pv.length){
-      var ym2=(function(){ try{ var y,m; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Vancouver',year:'numeric',month:'2-digit'}).formatToParts(new Date()).forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
+      var ym2=(function(){ try{ var y,m; new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit'}).formatToParts(new Date(Date.now()+12*3600e3)).forEach(function(p){ if(p.type==='year') y=p.value; if(p.type==='month') m=p.value; }); return y+'-'+m; }catch(e){ var d=new Date(Date.now()+12*3600e3); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); } })();
       var k2=null, ks=Object.keys(SD).sort(); ks.forEach(function(k){ if(k<=ym2 && SD[k].post && SD[k].post.ready) k2=k; }); if(!k2) k2=ks[0];
       var M2=SD[k2];
       Array.prototype.forEach.call(document.querySelectorAll('[data-season-label]'),function(el){ el.textContent=M2.label; });

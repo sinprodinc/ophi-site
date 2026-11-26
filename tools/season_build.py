@@ -9,7 +9,7 @@ The words come from assets/season-data.js, read with Node (it is a JavaScript fi
 the build still works and the page falls back to filling itself in the browser, as before.
 """
 import html, json, os, re, subprocess
-from datetime import datetime
+from datetime import datetime, timedelta
 try:
     from zoneinfo import ZoneInfo
 except ImportError:  # very old Python
@@ -54,7 +54,8 @@ def load(root):
 
 
 def this_month():
-    now = datetime.now(ZoneInfo('America/Vancouver')) if ZoneInfo else datetime.utcnow()
+    # Bri, 26 Nov 2026: the new month opens at noon Los Angeles time the day before the 1st (12 hours early)
+    now = (datetime.now(ZoneInfo('America/Los_Angeles')) if ZoneInfo else datetime.utcnow()) + timedelta(hours=12)
     return '%04d-%02d' % (now.year, now.month)
 
 
@@ -133,6 +134,12 @@ def note_html(note, nb):
         ' '.join(str(v) for v in nb[7:10]), nb[2], nb[3], nb[4], nb[5], rich(note))
 
 
+def quote_html(key, q):
+    """Bri's designed quote for the month (assets/season/<yyyy-mm>/<img>), in place of the notepad."""
+    return ('<figure class="ts-quote"><img src="/assets/season/%s/%s" alt="This month\u2019s quote: %s" loading="lazy" decoding="async"></figure>'
+            % (key, esc(q['img']), esc(str(q.get('text') or '').replace('*', ''))))
+
+
 def note_for(signs):
     """Each month the longest notes get the roomiest notepads (same rule as the page script)."""
     def cap(n):
@@ -164,9 +171,13 @@ def rising(D, key):
             meta = '%s &#x2726; %s' % (esc(label), esc(c.get('house') or name + ' Rising'))
             head = rich(c.get('title') or '')
             body = paras(c.get('body'), key, {}, [0])
-            note = note_html(c['note'], nf[s]) if c.get('note') else ''
+            q = c.get('quote') or {}
+            if q.get('img'):   # Bri, 26 Nov: her quote graphic replaces the Remember notepad
+                note = quote_html(key, q)
+            else:
+                note = note_html(c['note'], nf[s]) if c.get('note') else ''
             tries = '' if note else ''.join('<li>%s</li>' % esc(t) for t in (c.get('tries') or []))
-            aside_cls = ' class="has-note"' if note else ''
+            aside_cls = (' class="has-quote"' if q.get('img') else ' class="has-note"') if note else ''
             aside_in = note or ('<span class="k">Try this month</span><ul>%s</ul>' % tries if tries else '')
         else:
             meta = '%s &#x2726; %s Rising' % (esc(label), name)

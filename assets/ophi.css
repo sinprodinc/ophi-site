@@ -3148,3 +3148,11 @@ body.secret .rr-n{font-style:normal!important}
 .np-inside .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px;transform:rotate(18deg)}
 @media(max-width:560px){ .np-inside .ix-news{margin-left:16px;white-space:normal;letter-spacing:.06em} }
 @media(prefers-reduced-motion:reduce){ .np-inside .ix-news{transition:none} }
+
+/* Bri, 26 Nov 2026: the month's quote, designed by Bri, in place of the Remember notepad; centred in its column both ways */
+.chapter aside.has-quote{border-left:0;padding-left:0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;align-self:stretch}
+.ts-quote{width:100%;max-width:400px}
+.ts-quote img{display:block;width:100%;height:auto}
+.chapter aside.has-quote .ts-quote{margin:auto;flex:0 0 auto}
+.chapter aside.has-quote .close{align-self:center;margin-top:24px}
+@media(max-width:700px){ .chapter aside.has-quote{border-top:1px solid rgba(22,19,16,.35);padding-top:16px} }

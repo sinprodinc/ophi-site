@@ -1,13 +1,21 @@
-# This Season: publish the new month on the 1st (Bri, 2 Nov 2026).
-# The page script already switches months in the browser at midnight Pacific; this rebuild puts the new month into
-# the page HTML (for search engines and link previews), adds its permanent page (/this-season/yyyy/mm/) and the
-# sitemap entry, then pushes to main so Cloudflare Pages republishes. Runs on GitHub's servers: no Claude usage.
+# This Season: the new month opens at NOON Los Angeles time (US Pacific) on the last day of the month before
+# (Bri, 26 Nov 2026). Example: December goes live at 12:00 pm on November 30, a sneak peek about 12 hours early.
+# The page script switches months in the browser at that same moment; this rebuild puts the new month into the page
+# HTML (for search engines and link previews), adds its permanent page (/this-season/yyyy/mm/) and the sitemap
+# entry, then pushes to main so Cloudflare Pages republishes. Runs on GitHub's servers: no Claude usage.
 # The month only goes live if its block in assets/season-data.js is on main with post.ready: true.
 # Run it by hand any time: GitHub > Actions > "Monthly This Season publish" > Run workflow.
+#
+# GitHub schedules run in UTC and can't say "last day of the month", so the workflow wakes on the 28th to the 31st and
+# the "Is it time?" step only lets it through when tomorrow is the 1st and it's past noon in Los Angeles.
+# Los Angeles still changes clocks: 19:05 UTC is 12:05 pm in summer (PDT), 20:05 UTC is 12:05 pm in winter (PST).
+# The 1st-of-the-month run is a backup. GitHub can start scheduled runs a few minutes late.
 name: Monthly This Season publish
 on:
   schedule:
-    - cron: '5 8 1 * *'   # 08:05 UTC on the 1st = 00:05 Pacific (winter) / 01:05 Pacific (summer)
+    - cron: '5 19 28-31 * *'   # 12:05 pm Los Angeles time in summer (PDT)
+    - cron: '5 20 28-31 * *'   # 12:05 pm Los Angeles time in winter (PST)
+    - cron: '5 8 1 * *'        # backup: just after midnight Los Angeles time on the 1st
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,28 +26,46 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - name: Is it time?
+        id: gate
+        env:
+          TZ: America/Los_Angeles
+          EVENT: ${{ github.event_name }}
+        run: |
+          HOUR=$(date +%-H); TOMORROW=$(date -d tomorrow +%-d); TODAY=$(date +%-d)
+          if [ "$EVENT" != "schedule" ]; then GO=true
+          elif [ "$TOMORROW" = "1" ] && [ "$HOUR" -ge 12 ]; then GO=true
+          elif [ "$TODAY" = "1" ]; then GO=true
+          else GO=false; fi
+          echo "Los Angeles time $(date '+%Y-%m-%d %H:%M'); publish: $GO"
+          echo "go=$GO" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'true'
         with:
           node-version: '20'
-      - name: Build the site for this month
+      - name: Build the site for the new month
+        if: steps.gate.outputs.go == 'true'
         env:
-          TZ: America/Vancouver
+          TZ: America/Los_Angeles
         run: python3 build.py
       - name: Commit and push to main
+        if: steps.gate.outputs.go == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          MONTH=$(TZ=America/Vancouver date +%Y-%m)
+          MONTH=$(TZ=America/Los_Angeles date -d '+12 hours' +%Y-%m)
           if git diff --cached --quiet; then
-            git commit --allow-empty -m "Monthly publish $MONTH (no file changes)"
+            echo "Nothing changed; $MONTH is already published."
           else
             git commit -m "Monthly publish $MONTH: This Season pre-rendered for the new month"
+            git push origin HEAD:main
           fi
-          git push origin HEAD:main
