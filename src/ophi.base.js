@@ -69,7 +69,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
          there are finished months ("ready: true"). A month outside that range falls back to the current one. */
       var addM=function(k,n){ var y=+k.slice(0,4), m=+k.slice(5,7)-1+n; y+=Math.floor(m/12); m=((m%12)+12)%12; return y+'-'+('0'+(m+1)).slice(-2); };
       var home=key, oldest=addM(ym,-6),
-          open=keys.filter(function(k){ return DATA[k].post && DATA[k].post.ready && k>=oldest && k<=home; });   /* Bri, 26 Nov: no peeking at a month before its noon release */
+          open=keys.filter(function(k){ return DATA[k].post && DATA[k].post.ready && k>=oldest && (k<=home || /^(preview\.|localhost|127\.)/.test(location.hostname)); });   /* Bri, 26 Nov: no peeking at a month before its noon release (the preview site can, for checking) */
       if(open.indexOf(home)<0) open.push(home), open.sort();
       var asked=(location.search.match(/[?&]m=(\d{4}-\d{2})/)||[])[1];
       /* Bri, 2 Nov: each finished month has its own page (/this-season/2026/11/); that page always shows its month */
