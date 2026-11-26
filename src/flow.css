@@ -2114,3 +2114,12 @@ body.secret .rr-n{font-style:normal!important}
 .ts-quote img{display:block;width:100%;height:auto}
 .chapter aside.has-quote .close{align-self:flex-start}
 @media(max-width:700px){ .chapter aside.has-quote{border-top:1px solid rgba(22,19,16,.35);padding-top:16px} }
+
+/* Bri, 26 Nov 2026: homepage masthead reads "Ophi by Bri"; "Awakening Astrology" is a rubber stamp on the rule */
+body.flow .hero:has(> nav) .headline h1.home-mark{font-size:clamp(68px,11.5vw,156px)!important;letter-spacing:-.02em;margin-bottom:.12em}
+.home-mark .wave-o::after{opacity:.95}
+.home-mark .by{font-style:italic;font-size:.42em;letter-spacing:0;margin-left:.06em;vertical-align:.02em}
+.byline.aa-band{min-height:46px;padding:0!important;display:flex;align-items:center;justify-content:center}
+.aa-stamp{display:block;width:clamp(190px,26vw,330px);height:auto;margin:-20px 0 -24px;transform:rotate(-4deg) translateX(clamp(40px,14vw,190px));
+  opacity:.94;pointer-events:none;user-select:none}
+@media(max-width:700px){ .aa-stamp{transform:rotate(-4deg) translateX(18%);margin:-14px 0 -16px} }
