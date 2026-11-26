@@ -80,7 +80,7 @@ def sign_block(D, key, s, el, arch):
     if q.get('img'):   # Bri, 26 Nov 2026: from December her designed quote sits at the bottom of the chapter, in place of the notepad
         note = ('<div style="text-align:center;padding:10px 0 4px;"><img src="%s/assets/season/%s/%s" width="400" alt="This month&#x2019;s quote: %s" '
                 'style="display:inline-block;width:400px;max-width:100%%;height:auto;border:0;font-family:Georgia,serif;font-style:italic;font-size:19px;color:#2b2927;"></div>'
-                % (SITE, key, esc(q['img']), esc(str(q.get('text') or '').replace('*', ''))))
+                % (SITE, key, esc(re.sub(r'\.webp$', '.jpg', q['img'])), esc(str(q.get('text') or '').replace('*', ''))))
     inner = ('<div style="padding:22px 24px 0;">%s</div>'
              '<div style="padding:4px 24px 22px;">'
              '<div style="border-top:1px solid %s;height:1px;font-size:0;line-height:0;margin:0 0 16px;">&nbsp;</div>'
