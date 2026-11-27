@@ -129,7 +129,7 @@ img{display:block;max-width:100%}
 .pull h2{font-size:clamp(54px,7.4vw,104px);margin-top:12px}
 .pull .sub{margin-top:14px;color:var(--pencil)}
 .deck{display:flex;justify-content:center;gap:clamp(12px,2.4vw,30px);margin-top:clamp(36px,5vw,60px);perspective:1400px;flex-wrap:wrap}
-.card{font:inherit;color:inherit;width:clamp(140px,19vw,220px);aspect-ratio:7/11;position:relative;cursor:pointer;border:0;background:none;padding:0;
+.card{font:inherit;color:inherit;width:clamp(140px,18vw,226px);aspect-ratio:5/8;position:relative;cursor:pointer;border:0;background:none;padding:0;
   transform-style:preserve-3d;transition:transform .7s var(--ease),opacity .4s}
 .card:hover,.card:focus-visible{transform:translateY(-26px)}
 .card.flipped,.card.flipped:hover{transform:rotateY(180deg) scale(1.04)}
@@ -137,9 +137,11 @@ img{display:block;max-width:100%}
 .card .back{background:var(--ink);display:grid;place-items:center;box-shadow:0 22px 36px -20px rgba(22,19,16,.6)}
 .card .back::before{content:"";position:absolute;inset:9px;border:1px solid rgba(236,231,220,.35);border-radius:5px}
 .card .back .o{font-family:var(--title);font-size:clamp(46px,6vw,70px);color:var(--cream);line-height:1;margin-top:30%}
-.card .front{background:var(--card);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px;
+.card .front{background:var(--card);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:20px 16px;text-align:center;overflow:hidden;
   box-shadow:0 22px 36px -20px rgba(22,19,16,.5);border:1px solid rgba(22,19,16,.12)}
-.card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1}
+.card .front .art{flex:0 0 auto;height:28%;width:70%;display:flex;align-items:center;justify-content:center}
+.card .front .art img{max-height:100%;max-width:100%;object-fit:contain}
+.card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1}
 .card .front p{font-size:13px;line-height:1.45;color:var(--pencil)}
 .pull .again{margin-top:34px;opacity:0;transition:opacity .4s}
 .pull.done .again{opacity:1}
@@ -238,7 +240,9 @@ footer a{text-decoration:none}
 }
 @media(max-width:560px){
   .masthead nav a,.masthead nav button{font-size:11.5px}
-  .card{width:42vw}
+  .card{width:40vw;aspect-ratio:5/9}
+  .card .front{padding:14px 10px;gap:7px}
+  .hide-sm{display:none}
   .d-near{display:none}
   .deco{display:none}
   .inside{padding-top:70px}
@@ -303,7 +307,7 @@ footer a{text-decoration:none}
   <img class="deco spin" src="/assets/journal/chrome-star-5.webp" alt="" style="width:26px;right:4%;top:240px">
   <h2 class="h2 rv">Inside This Edition</h2>
   <div class="toc">
-    <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/ophiuchus-engraving.webp" alt="" loading="lazy"></div>
+    <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/snake.webp" alt="" loading="lazy" style="inset:6% 12%;width:76%;height:88%"></div>
       <span class="label no">I.</span><h3>About</h3><p>What is Ophi, and who is Bri?</p></a>
     <a class="rv" href="/readings/" style="--r:3deg"><div class="pic"><img src="/assets/press/chart-wheel.webp" alt="" loading="lazy" style="filter:sepia(.35)"></div>
       <span class="label no">II.</span><h3>How It Works</h3><p>What a natal chart is, and why astrology is so precious.</p></a>
@@ -337,6 +341,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="pull" id="pull">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(80px,9vw,130px);right:5%;bottom:12%">
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:40px;left:12%;top:18%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center">A little sign</p>
@@ -373,6 +378,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="news" id="newsletter">
+  <img class="deco hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(110px,12vw,170px);left:3%;bottom:6%;opacity:.9">
   <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;left:9%;top:24%">
   <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:28px;left:14%;top:70%">
   <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:36px;right:8%;top:16%">
@@ -442,17 +448,24 @@ footer a{text-decoration:none}
   window.addEventListener('load',fit); window.addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
   document.querySelectorAll('.pad img').forEach(function(im){im.addEventListener('load',fit)});
 
-  /* pull a card (Claude's draft messages; Bri to write the real ones) */
-  var CARDS=[['The Mirror','What keeps catching your eye in other people is asking to be met in you.'],['The Edit','Cut one thing this week. Watch what grows in the space it leaves.'],
-    ['The Stamp','You already know. Consider this your approval to act on it.'],['The Lace','Soft is not the same as weak. Lead with it today.'],
-    ['The Headline','Say the true thing first. The rest can be fine print.'],['The Clipping','Keep the one memory that still teaches you something. Let the rest yellow.'],
-    ['The Ink','Write it down before you talk yourself out of it.'],['The Wave','You are allowed to change course mid-sentence.']];
+  /* pull a card: Bri's eight cards (27 Nov 2026), each with its artifact */
+  var CARDS=[
+    ['The Pegasus','/assets/press/relic-pegasus.png','What keeps catching your eye in other people is asking to be met in you. It takes courage to recognize your own superpowers.'],
+    ['The Wand','/assets/press/relic-key.svg','You already know. Consider this your casted spell to act on it. Your highest wisdom is already in you.'],
+    ['The Butterfly','/assets/eph/lace-butterfly-ink.webp','The ultimate transformation. Time to thank that old shed skin and nurture the new one. We’re supposed to evolve.'],
+    ['The Telescope','/assets/stamps/telescope.webp','There’s a different approach waiting to be discovered. This requires careful consideration. What has always been there but not been the centre focus? Zoom in to zoom out.'],
+    ['The Potion','/assets/press/relic-potion.png','What organic potion is your mind and body calling for? Indulge your senses in Earth’s natural medicines. Wisdom is found there.'],
+    ['The Moon','/assets/press/relic-moon.png','Nostalgia is calling. Your soul’s been here before, and it came back for a purpose only you can fulfill. Use the next moon cycle to reconnect with the universe. Listen to Luna’s wisdom.'],
+    ['The Cards','/assets/stamps/tarot-cards.webp','Lay them all out. What options are in front of you? What resources do you have access to? What challenges are ahead? Get familiar with the hand you’ve been dealt. Knowledge is power.'],
+    ['The Wave','/assets/press/ophiuchus-glyph.webp','When all else fails, surrender. Let the wave move you. Resistance is the only real enemy.']];
   var deck=document.getElementById('deck'),pull=document.getElementById('pull');
   function deal(){ var pick=CARDS.slice().sort(function(){return Math.random()-.5}).slice(0,4);
-    deck.innerHTML=pick.map(function(c,i){return '<button class="card" type="button" aria-label="Turn over card '+(i+1)+'"><span class="face back"><span class="o"><span class="wave-o">O</span></span></span><span class="face front"><span class="label red">Your card</span><h3>'+c[0]+'</h3><p>'+c[1]+'</p></span></button>';}).join('');
+    deck.innerHTML=pick.map(function(c,i){return '<button class="card" type="button" aria-label="Turn over card '+(i+1)+'"><span class="face back"><span class="o"><span class="wave-o">O</span></span></span><span class="face front"><span class="art"><img src="'+c[1]+'" alt=""></span><h3>'+c[0]+'</h3><p>'+c[2]+'</p></span></button>';}).join('');
     pull.classList.remove('done');
-    deck.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){ if(pull.classList.contains('done'))return; b.classList.add('flipped'); pull.classList.add('done');
+    deck.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){ if(pull.classList.contains('done'))return; b.classList.add('flipped'); pull.classList.add('done'); fitCard(b);
       deck.querySelectorAll('.card').forEach(function(o){if(o!==b)o.style.opacity='.35'});});}); }
+  function fitCard(b){ var f=b.querySelector('.front'), p=f.querySelector('p'), fs=13; p.style.fontSize=fs+'px';
+    while(fs>9 && f.scrollHeight>f.clientHeight+1){ fs-=.5; p.style.fontSize=fs+'px'; } }
   deal(); document.getElementById('again').addEventListener('click',deal);
 
   /* the paper pieces drift in from outside as the Ophiuchus section scrolls into view */
