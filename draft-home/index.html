@@ -40,8 +40,7 @@ img{display:block;max-width:100%}
 
 /* little decorations */
 .deco{position:absolute;pointer-events:none;z-index:2}
-.spin{animation:spin 14s linear infinite}
-.spin.slow{animation-duration:22s}
+.spin{will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bob{animation:bob 6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
@@ -54,9 +53,7 @@ img{display:block;max-width:100%}
 .ticker .run em{font-family:var(--hand);font-style:normal;font-size:17px;opacity:.75}
 @keyframes tick{to{transform:translateX(-50%)}}
 .masthead{position:relative;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1280px;margin:0 auto;padding:clamp(26px,4vw,48px) clamp(18px,3vw,40px) clamp(40px,5vw,64px)}
-.masthead nav{display:flex;gap:clamp(14px,2.2vw,34px)}
-.masthead nav.l{justify-content:flex-start}
-.masthead nav.r{justify-content:flex-end}
+.masthead nav{display:flex;justify-content:space-evenly;align-items:center;gap:12px}
 .masthead nav a,.masthead nav button{font-family:var(--label);text-transform:none;letter-spacing:.04em;font-size:13px;text-decoration:none;color:var(--cream);opacity:.85;
   background:none;border:0;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
 .masthead nav a:hover,.masthead nav button:hover{opacity:1;border-color:var(--red)}
@@ -75,42 +72,45 @@ img{display:block;max-width:100%}
 .lace{height:clamp(40px,4.8vw,62px);background:url(/assets/lace-ink.png) 0 0/auto 100% repeat-x;margin-top:calc(clamp(40px,4.8vw,62px) * -.3);position:relative;z-index:4;pointer-events:none}
 
 /* ---------- see your sky ---------- */
-.sky{position:relative;padding:clamp(50px,7vw,96px) 0 0;overflow:hidden}
-.sky .grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(20px,4vw,60px)}
+.sky{position:relative;padding:clamp(50px,7vw,96px) 0 clamp(20px,3vw,40px);overflow:hidden}
+.sky .grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:end;gap:clamp(16px,3vw,48px);max-width:1360px}
 .sky h2{font-size:clamp(64px,8vw,116px);margin-top:16px}
 .sky h2 em{font-style:italic}
 .sky p.lede{max-width:32ch;margin:22px 0 28px;color:var(--pencil)}
 .hand{font-family:var(--hand);color:#2b2927;font-size:24px;line-height:1.1}
-.arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end}
+.arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end;width:100%;margin-bottom:clamp(30px,5vw,70px)}
 .arch a{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:block}
 .arch img{width:100%;height:100%;animation:spin 160s linear infinite;transition:scale .8s var(--ease)}
 .arch a:hover img{scale:1.04}
 .sky .copy{padding-bottom:clamp(30px,5vw,70px)}
+.sky .copy .hand{margin-bottom:-.3em}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
-.inside h2{font-size:clamp(48px,6.4vw,88px)}
+.inside h2{font-size:clamp(48px,6.4vw,88px);padding-right:200px}
 .toc{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.6vw,38px);margin-top:clamp(30px,4vw,54px)}
 .toc a{text-decoration:none;display:flex;flex-direction:column;gap:10px}
-.toc .pic{aspect-ratio:4/5;display:grid;place-items:center;transition:transform .55s var(--ease)}
-.toc .pic img{max-width:100%;max-height:100%;object-fit:contain}
+.toc .pic{position:relative;aspect-ratio:4/5;transition:transform .55s var(--ease)}
+.toc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .toc .pic.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05)}
 .toc a:hover .pic,.toc a:focus-visible .pic{transform:scale(1.07) rotate(var(--r,-3deg))}
 .toc .no{color:var(--red);margin-top:8px}
-.toc h3{font-family:var(--title);font-weight:400;font-size:clamp(25px,2.4vw,32px);line-height:1;letter-spacing:-.01em}
+.toc h3{font-family:var(--title);font-weight:400;font-size:clamp(25px,2.4vw,32px);line-height:1;letter-spacing:-.01em;align-self:flex-start;
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .25s,text-decoration-color .25s}
+.toc a:hover h3,.toc a:focus-visible h3{color:var(--red);text-decoration-color:var(--ink)}
 .toc p{font-size:12.5px;line-height:1.45;max-width:26ch}
 /* newsletter sticker */
-.sticker{position:absolute;right:clamp(10px,6vw,90px);top:clamp(50px,7vw,100px);z-index:5;width:clamp(128px,13vw,170px);aspect-ratio:1;border-radius:50%;
+.sticker{position:absolute;right:var(--pad);top:clamp(44px,6vw,84px);z-index:5;width:clamp(128px,13vw,170px);aspect-ratio:1;border-radius:50%;
   background:var(--red);color:#fffdf8;display:grid;place-items:center;text-align:center;text-decoration:none;transform:rotate(-10deg);
   box-shadow:0 10px 22px -10px rgba(22,19,16,.55);transition:transform .45s var(--ease)}
 .sticker:hover{transform:rotate(0) scale(1.06)}
 .sticker span{font-family:var(--title);font-size:clamp(17px,1.7vw,21px);line-height:1;padding:0 18px}
 .sticker small{display:block;font-family:var(--label);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
-.sticker svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);animation:spin 26s linear infinite}
+.sticker svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
 
 /* ---------- ophiuchus ---------- */
-.ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,100px);overflow:hidden}
-.ophi .stage{position:relative;max-width:1280px;margin:0 auto;height:clamp(780px,100vw,1080px)}
+.ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,30px);overflow:hidden}
+.ophi .stage{position:relative;max-width:1480px;margin:0 auto;height:clamp(700px,78vw,1040px)}
 .pc{position:absolute;will-change:transform}
 .ophi h2{position:absolute;z-index:4;left:48%;top:13%;font-size:clamp(64px,9vw,128px);letter-spacing:-.035em;line-height:.9}
 .tag{position:absolute;z-index:5;display:inline-flex;flex-direction:column;align-items:flex-start;cursor:default}
@@ -120,14 +120,13 @@ img{display:block;max-width:100%}
 .tag:hover{transform:rotate(-2deg) scale(1.05)}
 
 /* ---------- pull a card ---------- */
-.pull{position:relative;padding:clamp(50px,8vw,110px) 0;text-align:center}
+.pull{position:relative;padding:clamp(10px,2vw,30px) 0 clamp(50px,8vw,110px);text-align:center}
 .pull h2{font-size:clamp(54px,7.4vw,104px);margin-top:12px}
 .pull .sub{margin-top:14px;color:var(--pencil)}
 .deck{display:flex;justify-content:center;gap:clamp(12px,2.4vw,30px);margin-top:clamp(36px,5vw,60px);perspective:1400px;flex-wrap:wrap}
 .card{font:inherit;color:inherit;width:clamp(140px,19vw,220px);aspect-ratio:7/11;position:relative;cursor:pointer;border:0;background:none;padding:0;
   transform-style:preserve-3d;transition:transform .7s var(--ease),opacity .4s}
-.card:hover{transform:scale(1.07) rotate(-3deg)}
-.card:nth-child(even):hover{transform:scale(1.07) rotate(3deg)}
+.card:hover,.card:focus-visible{transform:translateY(-26px)}
 .card.flipped,.card.flipped:hover{transform:rotateY(180deg) scale(1.04)}
 .card .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px;overflow:hidden}
 .card .back{background:var(--ink);display:grid;place-items:center;box-shadow:0 22px 36px -20px rgba(22,19,16,.6)}
@@ -141,14 +140,14 @@ img{display:block;max-width:100%}
 .pull.done .again{opacity:1}
 
 /* ---------- this season ---------- */
-.season{position:relative;padding:clamp(60px,8vw,110px) 0 clamp(30px,5vw,60px)}
+.season{position:relative;padding:clamp(20px,4vw,60px) 0 clamp(30px,5vw,60px)}
 .season .top{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:22px}
 .season .month{font-family:var(--title);font-size:clamp(84px,13vw,190px);line-height:.8;letter-spacing:-.04em}
 .season h2{font-size:clamp(28px,3.4vw,46px);line-height:1.02;max-width:16ch;margin-top:14px}
 .season .meta{display:flex;justify-content:space-between;gap:16px;margin-top:14px;color:var(--pencil)}
 .rail{display:flex;gap:clamp(16px,2.2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px var(--pad) 30px;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:var(--ink) transparent}
 .rail a{flex:0 0 clamp(210px,22vw,280px);scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:12px}
-.rail .q{position:relative;aspect-ratio:4/5;display:grid;place-items:center;transition:transform .5s var(--ease)}
+.rail .q{position:relative;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;transition:transform .5s var(--ease)}
 .rail .q img.quote{max-width:100%;max-height:100%;object-fit:contain}
 .rail a:hover .q{transform:scale(1.05) rotate(var(--r,-2deg))}
 .rail a:nth-child(even){--r:2deg}
@@ -156,8 +155,8 @@ img{display:block;max-width:100%}
 .rail .sign h3{font-family:var(--title);font-weight:400;font-size:26px;line-height:1}
 .rail .teaser{font-size:12.5px;line-height:1.4;color:var(--pencil);margin-top:-4px}
 /* remember notepads */
-.pad{position:relative;width:100%;max-height:100%}
-.pad img{width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(22,19,16,.18))}
+.pad{position:relative;max-width:100%;max-height:100%;aspect-ratio:var(--ar);height:auto}
+.pad img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(22,19,16,.18))}
 .pad .in{position:absolute;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .pad .k{font-family:var(--label);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
 .pad .t{font-family:var(--hand);color:#2b2927;line-height:1.15;text-wrap:pretty}
@@ -174,6 +173,7 @@ img{display:block;max-width:100%}
 .news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
 .news .sheet > *{position:relative;z-index:1}
 .news .tag{position:relative;display:inline-flex;margin-bottom:14px}
+.news .tag span{max-width:none}
 .news h2{font-size:clamp(36px,4.4vw,58px)}
 .news form{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:16px;align-items:end;margin-top:26px;text-align:left}
 .news label{display:flex;flex-direction:column;gap:4px;font-family:var(--label);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -183,9 +183,22 @@ img{display:block;max-width:100%}
 .news .fine a{color:var(--pencil)}
 
 /* ---------- close ---------- */
-.close{padding:0 0 clamp(60px,8vw,100px);text-align:center}
+.close{padding:clamp(20px,3vw,40px) 0 clamp(70px,9vw,120px);overflow-x:clip}
+.pan{display:block;overflow:hidden;text-decoration:none;color:var(--ink);width:106%;margin-left:-3%;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);rotate:-1.2deg;transition:color .25s}
+.pan:hover{color:var(--red)}
+.pan-track{display:flex;width:max-content;padding:clamp(14px,1.6vw,20px) 0;animation:panL 46s linear infinite}
+.pan:hover .pan-track{animation-play-state:paused}
+.pan-run{display:flex;flex:0 0 auto}
+@keyframes panL{to{transform:translateX(-50%)}}
+.pan-i{display:inline-flex;align-items:baseline;gap:.6em;white-space:nowrap;padding-right:.8em}
+.pan-t{font-family:var(--title);font-size:clamp(30px,3.4vw,46px);line-height:1}.pan-t em{font-style:italic}
+.pan-h{font-family:var(--hand);font-size:clamp(20px,2vw,26px);color:#2b2927}
+.pan-d{font-family:var(--title);font-size:clamp(22px,2.4vw,30px);opacity:.6}
 footer{border-top:1px solid var(--ink);padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;max-width:var(--max);margin:0 auto;color:var(--pencil);font-size:12.5px}
 footer a{text-decoration:none}
+.glow{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:9997;
+  background:radial-gradient(circle,rgba(239,83,52,.28),rgba(239,83,52,0) 70%);opacity:0;transition:opacity .3s}
+.mast canvas.trail{position:absolute;inset:0;z-index:2;pointer-events:none}
 .draftnote{position:fixed;right:14px;bottom:14px;z-index:9999;background:var(--ink);color:var(--cream);padding:8px 12px}
 
 /* reveal */
@@ -193,20 +206,22 @@ footer a{text-decoration:none}
 .rv.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .spin,.bob,.arch img,.ticker .run,.sticker svg{animation:none}.rv{opacity:1;transform:none}*{transition:none!important}
+  .spin,.bob,.arch img,.ticker .run,.pan-track{animation:none}.glow{display:none}.rv{opacity:1;transform:none}*{transition:none!important}
 }
 @media(max-width:900px){
-  .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
-  .masthead h1{grid-column:1 / -1;grid-row:2}
-  .masthead nav{flex-wrap:wrap;gap:8px 16px}
+  .masthead nav a,.masthead nav button{font-size:12px}
   .toc{grid-template-columns:repeat(2,1fr)}
-  .sky .grid{grid-template-columns:1fr}
   .season .top{grid-template-columns:1fr}
   .news form{grid-template-columns:1fr 1fr}
   .ophi .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 var(--pad)}
   .ophi .pc,.ophi h2,.ophi .tag{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto}
   .ophi .pc.hide-sm{display:none}
   .ophi .eng{width:min(360px,80vw)!important}
+}
+@media(max-width:700px){
+  .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
+  .masthead h1{grid-column:1 / -1;grid-row:2}
+  .masthead nav{flex-wrap:wrap;gap:8px 16px}
 }
 @media(max-width:560px){
   .masthead nav a,.masthead nav button{font-size:11.5px}
@@ -223,6 +238,7 @@ footer a{text-decoration:none}
 <body>
 
 <header class="mast">
+  <canvas class="trail" aria-hidden="true"></canvas>
   <div class="ticker" aria-hidden="true"><div class="run" id="tick"></div></div>
   <div class="drift" aria-hidden="true">
     <div class="relic r-moon d-far" style="--x:9%;--y:78%;--w:44px;--tilt:-8deg"><i></i></div>
@@ -247,8 +263,7 @@ footer a{text-decoration:none}
 
 <main>
 <section class="sky" id="chart">
-  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:46px;right:7%;top:12%">
-  <img class="deco bob" src="/assets/press/red-pink-star.webp" alt="" style="width:40px;left:44%;top:16%">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;right:4%;top:8%">
   <div class="wrap grid">
     <div class="copy rv">
       <p class="label kicker">Your chart</p>
@@ -263,14 +278,13 @@ footer a{text-decoration:none}
 
 <section class="inside wrap" id="inside">
   <a class="sticker" href="#newsletter" aria-label="Sign up for the newsletter">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs>
-      <text font-family="Moms Typewriter, monospace" font-size="7.4" letter-spacing="2.2" fill="#fffdf8"><textPath href="#ring">✦ THE MONTHLY ✦ FREE ✦ ON THE 1ST ✦ THE MONTHLY ✦ FREE ✦ ON THE 1ST</textPath></text></svg>
-    <span>Your new favourite newsletter<small>Sign up ↓</small></span>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-family="Moms Typewriter, monospace" font-size="7" fill="#fffdf8" textLength="249" lengthAdjust="spacing"><textPath href="#ring">ON THE FIRST OF EACH MONTH ✦ TOTALLY FREE ✦</textPath></text></svg>
+    <span>Your new favourite newsletter<small>Sign up</small></span>
   </a>
   <img class="deco spin slow" src="/assets/journal/chrome-star-4.webp" alt="" style="width:34px;left:40%;top:70px">
   <h2 class="h2 rv">Inside This Edition</h2>
   <div class="toc">
-    <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/ophiuchus-engraving.webp" alt="" loading="lazy" style="max-height:92%"></div>
+    <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/ophiuchus-engraving.webp" alt="" loading="lazy"></div>
       <span class="label no">I.</span><h3>About</h3><p>What is Ophi, and who is Bri?</p></a>
     <a class="rv" href="/readings/" style="--r:3deg"><div class="pic"><img src="/assets/press/chart-wheel.webp" alt="" loading="lazy" style="filter:sepia(.35)"></div>
       <span class="label no">II.</span><h3>How It Works</h3><p>What a natal chart is, and why astrology is so precious.</p></a>
@@ -287,23 +301,25 @@ footer a{text-decoration:none}
     <img class="pc hide-sm" data-from="-180,-60,-20" src="/assets/press/tape.webp" alt="" style="left:6%;top:4%;width:18%;z-index:2">
     <img class="pc hide-sm" data-from="40,-140,30" src="/assets/press/newsprint-star.webp" alt="" style="left:36%;top:7%;width:12%;z-index:3">
     <h2 class="h2">Ophiuchus</h2>
-    <img class="pc eng" data-from="-200,60,-6" src="/assets/press/ophiuchus-engraving.webp" alt="Ophiuchus, the Serpent Bearer" style="left:7%;top:24%;width:30%;z-index:3">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-0.webp" alt="" style="width:44px;left:46%;top:30%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-5.webp" alt="" style="width:34px;left:52%;top:70%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-7.webp" alt="" style="width:40px;left:88%;top:8%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-2.webp" alt="" style="width:30px;left:3%;top:90%">
+    <img class="pc eng" data-from="-200,60,-6" src="/assets/press/ophiuchus-engraving.webp" alt="Ophiuchus, the Serpent Bearer" style="left:5%;top:24%;width:30%;z-index:3">
     <img class="pc" data-from="0,40,-30" src="/assets/press/ophiuchus-glyph.webp" alt="The Ophiuchus glyph" style="left:38%;top:36%;width:6%;z-index:3">
     <img class="pc hide-sm" data-from="300,-80,10" src="/assets/press/newsprint-ribbon.webp" alt="" style="right:-1%;top:21%;width:62%;z-index:1">
-    <div class="tag pc" data-from="160,0,6" style="left:53%;top:31%"><b>Ophiuchus</b><span>Pronounced (Oh-fee-you-kus)</span></div>
-    <div class="tag pc" data-from="-120,30,-6" style="left:36%;top:49%"><b>Thirteen</b><span>The 13<sup>th</sup> constellation in the zodiac belt</span></div>
-    <div class="tag pc" data-from="180,40,8" style="left:60%;top:47%"><b>U</b><span>The glyph is represented by a U with a wave across the middle, representing the snake</span></div>
-    <div class="tag pc" data-from="-160,60,-4" style="left:26%;top:72%"><b>Healing</b><span>Ophiuchus represents higher wisdom, and healing frequencies</span></div>
+    <div class="tag pc" data-from="160,0,6" style="left:56%;top:31%"><b>Ophiuchus</b><span>Pronounced (Oh-fee-you-kus)</span></div>
+    <div class="tag pc" data-from="-120,30,-6" style="left:37%;top:51%"><b>Thirteen</b><span>The 13<sup>th</sup> constellation in the zodiac belt</span></div>
+    <div class="tag pc" data-from="180,40,8" style="left:64%;top:49%"><b>U</b><span>The glyph is represented by a U with a wave across the middle, representing the snake</span></div>
+    <div class="tag pc" data-from="-160,60,-4" style="left:24%;top:76%"><b>Healing</b><span>Ophiuchus represents higher wisdom, and healing frequencies</span></div>
   </div>
 </section>
 
 <section class="pull" id="pull">
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:40px;left:12%;top:18%">
-  <img class="deco bob" src="/assets/press/red-blue-star.webp" alt="" style="width:30px;right:14%;top:26%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center">A little sign</p>
     <h2 class="h2">Pull a Card</h2>
-    <p class="sub">Take a breath, then pick the one that pulls you.</p>
     <div class="deck" id="deck"></div>
     <button class="btn again" type="button" id="again">Shuffle again</button>
   </div>
@@ -319,14 +335,13 @@ footer a{text-decoration:none}
     <div class="meta label"><span>By rising sign</span><span>Scroll →</span></div>
   </div>
   <div class="rail" id="rail"></div>
-  <div class="wrap" style="text-align:right"><a class="btn solid" href="/this-season/">Read the full season →</a></div>
+  <div class="wrap" style="text-align:center"><a class="btn solid" href="/this-season/">Read the full season →</a></div>
 </section>
 
 <section class="words" id="words">
-  <img class="deco" src="/assets/press/bow.webp" alt="" style="width:clamp(90px,11vw,150px);left:8%;top:14%;transform:rotate(-12deg)">
+  <img class="deco" id="bow" src="/assets/press/bow.webp" alt="" style="width:clamp(90px,11vw,150px);left:8%;top:14%;transform:rotate(-12deg)">
   <img class="deco" src="/assets/press/newsprint-star.webp" alt="" style="width:clamp(60px,7vw,96px);right:10%;top:44%;transform:rotate(14deg)">
   <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:36px;right:22%;top:12%">
-  <img class="deco bob" src="/assets/press/red-sparkles.webp" alt="" style="width:34px;left:20%;bottom:16%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center;margin-bottom:26px">From a reading</p>
     <blockquote class="rv">“How did you know that?!”</blockquote>
@@ -338,20 +353,20 @@ footer a{text-decoration:none}
 <section class="news" id="newsletter">
   <div class="wrap">
     <div class="sheet rv">
-      <div class="tag"><b>The Monthly</b><span>Free, on the 1st</span></div>
+      <div class="tag"><b>The Monthly</b><span>On the first of each month, totally free.</span></div>
       <h2 class="h2">Your sign's reading, in your inbox.</h2>
       <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Draft: not connected yet'">
         <label>Email<input type="email" required placeholder="you@email.com"></label>
         <label>First name<input type="text" placeholder="Your name"></label>
         <label>Rising sign<select><option>Choose</option><option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option><option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option><option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option><option>Not sure</option></select></label>
-        <button class="btn solid" type="submit">Send me my month</button>
+        <button class="btn solid" type="submit">Subscribe</button>
       </form>
       <p class="fine">Don't know your rising sign? <a href="/chart/">Cast your chart</a>. Unsubscribe anytime.</p>
     </div>
   </div>
 </section>
 
-<section class="close"><a class="btn solid" href="/book/">Book a reading →</a></section>
+<section class="close"><a class="pan" href="/book/" aria-label="Book a Reading: Time to Meet Yourself"><span class="pan-track" aria-hidden="true"><span class="pan-run" id="panrun"></span><span class="pan-run" id="panrun2"></span></span></a></section>
 </main>
 
 <footer>
@@ -359,6 +374,7 @@ footer a{text-decoration:none}
   <span><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; hello@ophibybri.com</span>
   <span>© 2026 Ophi by Bri. Reflective, spiritual guidance. Not a substitute for therapy or medical advice.</span>
 </footer>
+<div class="glow" aria-hidden="true"></div>
 <div class="draftnote label">Draft 2, not live</div>
 
 <script src="/assets/season-data.js"></script>
@@ -391,7 +407,7 @@ footer a{text-decoration:none}
     if(q.img){ pic='<img class="quote" src="/assets/season/'+key+'/'+esc(q.img)+'" alt="'+esc((q.text||'').replace(/\*/g,''))+'" loading="lazy">';
       if(i===1){var t=document.getElementById('toc-season'); if(t) t.src='/assets/season/'+key+'/'+q.img;} }
     else if(c.note){ var n=NB[i%NB.length], no=('0'+n[6]).slice(-2);
-      pic='<div class="pad"><img src="/assets/notes/note-'+no+'.webp" alt="" loading="lazy"><div class="in" style="left:'+n[2]+'%;top:'+n[3]+'%;width:'+n[4]+'%;height:'+n[5]+'%"><span class="k">Remember</span><span class="t">'+esc(c.note)+'</span></div></div>'; }
+      pic='<div class="pad" style="--ar:'+n[0]+'/'+n[1]+';width:'+Math.min(100,125*n[0]/n[1])+'%"><img src="/assets/notes/note-'+no+'.webp" alt="" loading="lazy"><div class="in" style="left:'+n[2]+'%;top:'+n[3]+'%;width:'+n[4]+'%;height:'+n[5]+'%"><span class="k">Remember</span><span class="t">'+esc(c.note)+'</span></div></div>'; }
     else pic='<div class="pad"></div>';
     html+='<a href="/this-season/#'+s+'"><div class="q">'+pic+'</div><div class="sign"><h3>'+NAMES[i]+'</h3><span class="label">Rising →</span></div>'+(c.teaser?'<p class="teaser">'+esc(c.teaser)+'</p>':'')+'</a>';});
   document.getElementById('rail').innerHTML=html;
@@ -421,6 +437,38 @@ footer a{text-decoration:none}
       p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=.35+.65*e;}); }
   window.addEventListener('scroll',drift,{passive:true}); window.addEventListener('resize',drift); drift();
 
+
+  /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
+  var stars=[].slice.call(document.querySelectorAll('.spin'));
+  function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* the bow grows as you scroll past "How did you know that?" */
+  var bow=document.getElementById('bow');
+  function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
+    bow.style.transform='rotate('+(-12+10*k)+'deg) scale('+(.8+.5*k)+')'; }
+  window.addEventListener('scroll',function(){turn();grow();},{passive:true}); turn(); grow();
+
+  /* Book a Reading banner */
+  var unit='<span class="pan-i"><span class="pan-t">Book a <em>Reading</em></span><span class="pan-d">✦</span><span class="pan-h">Time to Meet Yourself</span><span class="pan-d">✦</span></span>';
+  document.getElementById('panrun').innerHTML=document.getElementById('panrun2').innerHTML=new Array(7).join(unit);
+
+  /* cursor: tiny glow everywhere, sparkling star trail in the black header */
+  if(window.matchMedia('(pointer:fine)').matches && !reduce){
+    var glow=document.querySelector('.glow');
+    addEventListener('pointermove',function(e){ glow.style.opacity=1; glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'; },{passive:true});
+    document.addEventListener('pointerleave',function(){ glow.style.opacity=0; });
+    var cv=document.querySelector('canvas.trail'), host=cv.parentNode, ctx=cv.getContext('2d'), W=0,H=0,dpr=1,parts=[],lx=null,ly=null,run=false,last=0;
+    var S=new Path2D('M12 0C12.7 6.9 17.1 11.3 24 12 17.1 12.7 12.7 17.1 12 24 11.3 17.1 6.9 12.7 0 12 6.9 11.3 11.3 6.9 12 0Z');
+    function size(){ var r=host.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; }
+    function loop(t){ var dt=Math.min(50,t-(last||t)); last=t; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+      parts=parts.filter(function(p){p.age+=dt;return p.age<p.life;});
+      parts.forEach(function(p){ var k=p.age/p.life, s=p.s*(1-k*.6); p.x+=p.vx*dt; p.y+=p.vy*dt; ctx.save(); ctx.translate(p.x-s/2,p.y-s/2); ctx.scale(s/24,s/24);
+        ctx.fillStyle=p.coral?'rgba(239,83,52,'+(1-k)+')':'rgba(236,231,220,'+(1-k)*.95+')'; ctx.fill(S); ctx.restore(); });
+      if(parts.length) requestAnimationFrame(loop); else {run=false;last=0;} }
+    host.addEventListener('pointermove',function(e){ var r=host.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
+      if(lx===null){lx=x;ly=y;return;} if(Math.hypot(x-lx,y-ly)>16 && parts.length<36){ parts.push({x:x+(Math.random()-.5)*10,y:y+(Math.random()-.5)*10,vx:(Math.random()-.5)*.02,vy:.012+Math.random()*.02,s:5+Math.random()*9,life:650+Math.random()*450,age:0,coral:Math.random()<.18}); lx=x;ly=y; if(!run){run=true;requestAnimationFrame(loop);} } },{passive:true});
+    host.addEventListener('pointerleave',function(){lx=null;});
+    if(window.ResizeObserver) new ResizeObserver(size).observe(host); size();
+  }
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
