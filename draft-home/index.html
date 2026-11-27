@@ -137,12 +137,12 @@ img{display:block;max-width:100%}
 .card .back{background:var(--ink);display:grid;place-items:center;box-shadow:0 22px 36px -20px rgba(22,19,16,.6)}
 .card .back::before{content:"";position:absolute;inset:9px;border:1px solid rgba(236,231,220,.35);border-radius:5px}
 .card .back .o{font-family:var(--title);font-size:clamp(46px,6vw,70px);color:var(--cream);line-height:1;margin-top:30%}
-.card .front{background:var(--card);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:20px 16px;text-align:center;overflow:hidden;
+.card .front{background:var(--card);transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:18px 13px;text-align:center;overflow:hidden;
   box-shadow:0 22px 36px -20px rgba(22,19,16,.5);border:1px solid rgba(22,19,16,.12)}
 .card .front .art{flex:0 0 auto;height:28%;width:70%;display:flex;align-items:center;justify-content:center}
 .card .front .art img{max-height:100%;max-width:100%;object-fit:contain}
 .card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1}
-.card .front p{font-size:13px;line-height:1.45;color:var(--pencil)}
+.card .front p{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--pencil);text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;width:100%}
 .pull .again{margin-top:34px;opacity:0;transition:opacity .4s}
 .pull.done .again{opacity:1}
 
@@ -464,7 +464,7 @@ footer a{text-decoration:none}
     pull.classList.remove('done');
     deck.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){ if(pull.classList.contains('done'))return; b.classList.add('flipped'); pull.classList.add('done'); fitCard(b);
       deck.querySelectorAll('.card').forEach(function(o){if(o!==b)o.style.opacity='.35'});});}); }
-  function fitCard(b){ var f=b.querySelector('.front'), p=f.querySelector('p'), fs=13; p.style.fontSize=fs+'px';
+  function fitCard(b){ var f=b.querySelector('.front'), p=f.querySelector("p"), fs=12; p.style.fontSize=fs+'px';
     while(fs>9 && f.scrollHeight>f.clientHeight+1){ fs-=.5; p.style.fontSize=fs+'px'; } }
   deal(); document.getElementById('again').addEventListener('click',deal);
 
