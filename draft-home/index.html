@@ -83,11 +83,17 @@ img{display:block;max-width:100%}
 .arch img{width:100%;height:100%;animation:spin 160s linear infinite;transition:scale .8s var(--ease)}
 .arch a:hover img{scale:1.04}
 .sky .copy{padding-bottom:clamp(30px,5vw,70px)}
-.sky .copy .hand{margin-bottom:-.3em}
+.ix-news{position:relative;display:inline-flex;align-items:center;gap:10px;margin:26px 0 0 18px;padding:11px 16px 10px;font-family:var(--label);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--ink);text-decoration:none;white-space:nowrap;background:#fffdf8;border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.ix-news svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ix-news:hover,.ix-news:focus-visible{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--red)}
+.ix-news img{position:absolute;pointer-events:none;height:auto}
+.ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
+.ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
+@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em}}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
-.inside h2{font-size:clamp(48px,6.4vw,88px);padding-right:200px}
+.inside h2{font-size:clamp(48px,6.4vw,88px)}
 .toc{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.6vw,38px);margin-top:clamp(30px,4vw,54px)}
 .toc a{text-decoration:none;display:flex;flex-direction:column;gap:10px}
 .toc .pic{position:relative;aspect-ratio:4/5;transition:transform .55s var(--ease)}
@@ -99,14 +105,8 @@ img{display:block;max-width:100%}
   text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1.5px;text-underline-offset:6px;transition:color .25s,text-decoration-color .25s}
 .toc a:hover h3,.toc a:focus-visible h3{color:var(--red);text-decoration-color:var(--ink)}
 .toc p{font-size:12.5px;line-height:1.45;max-width:26ch}
-/* newsletter sticker */
-.sticker{position:absolute;right:var(--pad);top:clamp(44px,6vw,84px);z-index:5;width:clamp(128px,13vw,170px);aspect-ratio:1;border-radius:50%;
   background:var(--red);color:#fffdf8;display:grid;place-items:center;text-align:center;text-decoration:none;transform:rotate(-10deg);
   box-shadow:0 10px 22px -10px rgba(22,19,16,.55);transition:transform .45s var(--ease)}
-.sticker:hover{transform:rotate(0) scale(1.06)}
-.sticker span{font-family:var(--title);font-size:clamp(17px,1.7vw,21px);line-height:1;padding:0 18px}
-.sticker small{display:block;font-family:var(--label);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
-.sticker svg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
 
 /* ---------- ophiuchus ---------- */
 .ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,30px);overflow:hidden}
@@ -173,7 +173,8 @@ img{display:block;max-width:100%}
 .news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
 .news .sheet > *{position:relative;z-index:1}
 .news .tag{position:relative;display:inline-flex;margin-bottom:14px}
-.news .tag span{max-width:none}
+.news .tag{align-items:center}
+.news .tag b,.news .tag span{max-width:none;text-align:center;border-radius:3px}
 .news h2{font-size:clamp(36px,4.4vw,58px)}
 .news form{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:16px;align-items:end;margin-top:26px;text-align:left}
 .news label{display:flex;flex-direction:column;gap:4px;font-family:var(--label);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
@@ -184,16 +185,16 @@ img{display:block;max-width:100%}
 
 /* ---------- close ---------- */
 .close{padding:clamp(20px,3vw,40px) 0 clamp(70px,9vw,120px);overflow-x:clip}
-.pan{display:block;overflow:hidden;text-decoration:none;color:var(--ink);width:106%;margin-left:-3%;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);rotate:-1.2deg;transition:color .25s}
+.pan{display:block;overflow:hidden;text-decoration:none;color:var(--ink);width:100%;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transition:color .25s}
 .pan:hover{color:var(--red)}
-.pan-track{display:flex;width:max-content;padding:clamp(14px,1.6vw,20px) 0;animation:panL 46s linear infinite}
+.pan-track{display:flex;width:max-content;padding:clamp(10px,1.2vw,15px) 0;animation:panL 46s linear infinite}
 .pan:hover .pan-track{animation-play-state:paused}
 .pan-run{display:flex;flex:0 0 auto}
 @keyframes panL{to{transform:translateX(-50%)}}
 .pan-i{display:inline-flex;align-items:baseline;gap:.6em;white-space:nowrap;padding-right:.8em}
-.pan-t{font-family:var(--title);font-size:clamp(30px,3.4vw,46px);line-height:1}.pan-t em{font-style:italic}
-.pan-h{font-family:var(--hand);font-size:clamp(20px,2vw,26px);color:#2b2927}
-.pan-d{font-family:var(--title);font-size:clamp(22px,2.4vw,30px);opacity:.6}
+.pan-t{font-family:var(--title);font-size:clamp(26px,2.8vw,38px);line-height:1}.pan-t em{font-style:italic}
+.pan-h{font-family:var(--hand);font-size:clamp(18px,1.7vw,22px);color:#2b2927}
+.pan-d{font-family:var(--title);font-size:clamp(18px,2vw,24px);color:var(--red)}
 footer{border-top:1px solid var(--ink);padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;max-width:var(--max);margin:0 auto;color:var(--pencil);font-size:12.5px}
 footer a{text-decoration:none}
 .glow{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;z-index:9997;
@@ -215,7 +216,7 @@ footer a{text-decoration:none}
   .news form{grid-template-columns:1fr 1fr}
   .ophi .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 var(--pad)}
   .ophi .pc,.ophi h2,.ophi .tag{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto}
-  .ophi .pc.hide-sm{display:none}
+  .ophi .hide-sm{display:none}
   .ophi .eng{width:min(360px,80vw)!important}
 }
 @media(max-width:700px){
@@ -228,9 +229,7 @@ footer a{text-decoration:none}
   .card{width:42vw}
   .d-near{display:none}
   .deco{display:none}
-  .inside{padding-top:150px}
-  .sticker{top:24px;right:16px;width:112px}
-  .sticker span{font-size:14px;padding:0 14px}
+  .inside{padding-top:70px}
   .news form{grid-template-columns:1fr}
 }
 </style>
@@ -247,6 +246,14 @@ footer a{text-decoration:none}
     <div class="relic r-moon d-mid" style="--x:91%;--y:72%;--w:58px;--tilt:12deg"><i></i></div>
     <div class="relic r-potion d-mid" style="--x:24%;--y:82%;--w:42px;--tilt:10deg"><i></i></div>
     <div class="relic r-key d-far" style="--x:77%;--y:86%;--w:24px;--tilt:24deg"><i></i></div>
+    <div class="relic r-pegasus d-mid" style="--x:4%;--y:40%;--w:64px;--tilt:8deg"><i></i></div>
+    <div class="relic r-key d-mid" style="--x:17%;--y:18%;--w:30px;--tilt:-20deg"><i></i></div>
+    <div class="relic r-hourglass d-mid" style="--x:50%;--y:93%;--w:30px;--tilt:-10deg"><i></i></div>
+    <div class="relic r-moon d-far" style="--x:58%;--y:16%;--w:34px;--tilt:20deg"><i></i></div>
+    <div class="relic r-potion d-far" style="--x:84%;--y:22%;--w:34px;--tilt:-14deg"><i></i></div>
+    <div class="relic r-pegasus d-mid" style="--x:96%;--y:44%;--w:58px;--tilt:-6deg"><i></i></div>
+    <div class="relic r-moon d-near" style="--x:74%;--y:84%;--w:46px;--tilt:-18deg"><i></i></div>
+    <div class="relic r-potion d-near" style="--x:31%;--y:86%;--w:38px;--tilt:12deg"><i></i></div>
   </div>
   <div class="masthead">
     <nav class="l" aria-label="Pages">
@@ -263,6 +270,7 @@ footer a{text-decoration:none}
 
 <main>
 <section class="sky" id="chart">
+  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:30px;right:30%;bottom:2%">
   <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;right:4%;top:8%">
   <div class="wrap grid">
     <div class="copy rv">
@@ -271,17 +279,16 @@ footer a{text-decoration:none}
       <p class="lede">Every planet, right where it was the minute you arrived. Tap any of them to meet it.</p>
       <a class="btn solid" href="/chart/">Cast my chart →</a>
       <p class="hand" style="margin-top:24px">it's free, promise</p>
+      <a class="ix-news" href="#newsletter"><img class="ixn-s1 spin" src="/assets/journal/chrome-star-0.webp" alt="" aria-hidden="true"><img class="ixn-s2 spin" src="/assets/journal/chrome-star-7.webp" alt="" aria-hidden="true"><span>Sign up for your new favorite newsletter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <div class="arch"><a href="/chart/" aria-label="Cast my chart"><img src="/assets/press/chart-wheel.webp" alt=""></a></div>
   </div>
 </section>
 
 <section class="inside wrap" id="inside">
-  <a class="sticker" href="#newsletter" aria-label="Sign up for the newsletter">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ring" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-family="Moms Typewriter, monospace" font-size="7" fill="#fffdf8" textLength="249" lengthAdjust="spacing"><textPath href="#ring">ON THE FIRST OF EACH MONTH ✦ TOTALLY FREE ✦</textPath></text></svg>
-    <span>Your new favourite newsletter<small>Sign up</small></span>
-  </a>
-  <img class="deco spin slow" src="/assets/journal/chrome-star-4.webp" alt="" style="width:34px;left:40%;top:70px">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:34px;left:2%;top:40px">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:38px;right:12%;top:150px">
+  <img class="deco spin" src="/assets/journal/chrome-star-5.webp" alt="" style="width:26px;right:4%;top:240px">
   <h2 class="h2 rv">Inside This Edition</h2>
   <div class="toc">
     <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/ophiuchus-engraving.webp" alt="" loading="lazy"></div>
@@ -305,6 +312,9 @@ footer a{text-decoration:none}
     <img class="deco spin hide-sm" src="/assets/journal/chrome-star-5.webp" alt="" style="width:34px;left:52%;top:70%">
     <img class="deco spin hide-sm" src="/assets/journal/chrome-star-7.webp" alt="" style="width:40px;left:88%;top:8%">
     <img class="deco spin hide-sm" src="/assets/journal/chrome-star-2.webp" alt="" style="width:30px;left:3%;top:90%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-1.webp" alt="" style="width:42px;left:80%;top:84%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-6.webp" alt="" style="width:28px;left:90%;top:72%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-3.webp" alt="" style="width:34px;left:68%;top:94%">
     <img class="pc eng" data-from="-200,60,-6" src="/assets/press/ophiuchus-engraving.webp" alt="Ophiuchus, the Serpent Bearer" style="left:5%;top:24%;width:30%;z-index:3">
     <img class="pc" data-from="0,40,-30" src="/assets/press/ophiuchus-glyph.webp" alt="The Ophiuchus glyph" style="left:38%;top:36%;width:6%;z-index:3">
     <img class="pc hide-sm" data-from="300,-80,10" src="/assets/press/newsprint-ribbon.webp" alt="" style="right:-1%;top:21%;width:62%;z-index:1">
@@ -326,7 +336,8 @@ footer a{text-decoration:none}
 </section>
 
 <section class="season" id="season">
-  <img class="deco spin slow" src="/assets/journal/chrome-star-6.webp" alt="" style="width:38px;right:6%;top:40px">
+  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:38px;right:6%;top:40px">
+  <img class="deco spin" src="/assets/journal/chrome-star-0.webp" alt="" style="width:30px;left:3%;top:10px">
   <div class="wrap">
     <div class="top rv">
       <div class="month" id="s-month">November</div>
@@ -351,6 +362,10 @@ footer a{text-decoration:none}
 </section>
 
 <section class="news" id="newsletter">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;left:9%;top:24%">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:28px;left:14%;top:70%">
+  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:36px;right:8%;top:16%">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:26px;right:13%;top:74%">
   <div class="wrap">
     <div class="sheet rv">
       <div class="tag"><b>The Monthly</b><span>On the first of each month, totally free.</span></div>
