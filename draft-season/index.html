@@ -40,6 +40,8 @@ img{display:block;max-width:100%}
 
 /* little decorations */
 .deco{position:absolute;pointer-events:none;z-index:0}
+.spill img{position:absolute;height:auto;will-change:transform;transition:transform .15s linear}
+
 /* Bri, 27 Nov: no graphic ever covers words; text sits above every decoration */
 main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{position:relative;z-index:1}
 .spin{will-change:transform}
@@ -348,7 +350,6 @@ footer a{text-decoration:none}
 
 /* closing thought */
 .final{position:relative;padding:clamp(50px,7vw,100px) 0;text-align:center}
-.spill img{position:absolute;height:auto;will-change:transform;transition:transform .15s linear}
 .final h2{font-size:clamp(40px,5vw,72px)}
 .final #c-body{font-family:var(--title);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.01em;max-width:30ch;margin:26px auto 0}
 .final .by{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:26px;color:var(--pencil)}
@@ -404,7 +405,7 @@ footer a{text-decoration:none}
 <main>
 <section class="front">
   <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:60px;left:7%;top:58%">
-    <img class="deco hide-sm" src="/assets/press/sequins-silver-black.webp" alt="" style="width:clamp(120px,13vw,190px);right:calc(50% - min(48vw,640px));top:clamp(20px,3vw,50px);transform:rotate(25deg)">
+    <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:310/468;width:clamp(120px,13vw,190px);right:calc(50% - min(48vw,640px));top:clamp(20px,3vw,50px);transform:rotate(25deg)"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div>
   <div class="wrap">
     <div class="pin"><b id="f-tag">In the sky right now</b></div>
     <div class="flip"><a id="prev" href="#">← <span></span></a><div class="month" id="f-month"></div><a id="next" href="#"><span></span> →</a></div>
@@ -445,7 +446,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="final" id="final">
-  <div class="deco hide-sm spill" aria-hidden="true" style="width:clamp(110px,12vw,170px);aspect-ratio:280/376;left:calc(50% - min(39vw,470px));top:44%;transform:rotate(60deg)"><img src="/assets/press/sequin-0.webp" alt="" style="left:4.6%;top:0.0%;width:16.1%"><img src="/assets/press/sequin-1.webp" alt="" style="left:21.1%;top:9.6%;width:16.1%"><img src="/assets/press/sequin-2.webp" alt="" style="left:34.6%;top:35.1%;width:27.1%"><img src="/assets/press/sequin-3.webp" alt="" style="left:72.9%;top:47.6%;width:15.7%"><img src="/assets/press/sequin-4.webp" alt="" style="left:55.4%;top:51.1%;width:15.7%"><img src="/assets/press/sequin-5.webp" alt="" style="left:81.4%;top:60.1%;width:16.1%"><img src="/assets/press/sequin-6.webp" alt="" style="left:42.9%;top:62.5%;width:16.4%"><img src="/assets/press/sequin-7.webp" alt="" style="left:64.6%;top:69.1%;width:16.1%"><img src="/assets/press/sequin-8.webp" alt="" style="left:84.6%;top:71.5%;width:15.4%"><img src="/assets/press/sequin-9.webp" alt="" style="left:40.0%;top:77.1%;width:15.7%"><img src="/assets/press/sequin-10.webp" alt="" style="left:0.0%;top:85.6%;width:15.7%"><img src="/assets/press/sequin-11.webp" alt="" style="left:60.0%;top:90.4%;width:15.7%"></div>
+  <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:280/376;width:clamp(110px,12vw,170px);left:calc(50% - min(39vw,470px));top:44%;transform:rotate(60deg)"><img src="/assets/press/sequins-silver-0.webp" alt="" style="left:4.64%;top:0.0%;width:16.07%"><img src="/assets/press/sequins-silver-1.webp" alt="" style="left:21.07%;top:9.57%;width:16.07%"><img src="/assets/press/sequins-silver-2.webp" alt="" style="left:34.64%;top:35.11%;width:27.14%"><img src="/assets/press/sequins-silver-3.webp" alt="" style="left:72.86%;top:47.61%;width:15.71%"><img src="/assets/press/sequins-silver-4.webp" alt="" style="left:55.36%;top:51.06%;width:15.71%"><img src="/assets/press/sequins-silver-5.webp" alt="" style="left:81.43%;top:60.11%;width:16.07%"><img src="/assets/press/sequins-silver-6.webp" alt="" style="left:42.86%;top:62.5%;width:16.43%"><img src="/assets/press/sequins-silver-7.webp" alt="" style="left:64.64%;top:69.15%;width:16.07%"><img src="/assets/press/sequins-silver-8.webp" alt="" style="left:84.64%;top:71.54%;width:15.36%"><img src="/assets/press/sequins-silver-9.webp" alt="" style="left:40.0%;top:77.13%;width:15.71%"><img src="/assets/press/sequins-silver-10.webp" alt="" style="left:0.0%;top:85.64%;width:15.71%"><img src="/assets/press/sequins-silver-11.webp" alt="" style="left:60.0%;top:90.43%;width:15.71%"></div>
   <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:50px;right:12%;bottom:18%">
   <div class="wrap rv"><p class="label kicker" style="justify-content:center">The takeaway</p><h2 class="h2" id="c-title" style="margin-top:12px"></h2><p id="c-body"></p><p class="by" id="c-by"></p></div>
 </section>
@@ -578,12 +579,6 @@ footer a{text-decoration:none}
   document.querySelectorAll('#signs button').forEach(function(b){ b.addEventListener('click',function(){ last=b; openSign(+b.getAttribute('data-i')); }); });
   var h=location.hash.slice(1); if(SIGNS.indexOf(h)>=0) setTimeout(function(){ openSign(SIGNS.indexOf(h)); },60);
 
-  /* the sequins by the takeaway drift apart as you scroll (Bri, 27 Nov) */
-  var spill=document.querySelector('.spill');
-  if(spill && !reduce){ var bits=[].slice.call(spill.querySelectorAll('img')).map(function(im){ var l=parseFloat(im.style.left)+parseFloat(im.style.width)/2-50, t=parseFloat(im.style.top)+6-50; return [im,l,t]; });
-    var go=function(){ var r=spill.parentNode.getBoundingClientRect(), k=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.5)));
-      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2)+'deg)'; }); };
-    addEventListener('scroll',go,{passive:true}); go(); }
   /* closing thought */
   var C=M.closing||{};
   document.getElementById('c-title').innerHTML=rich(C.title||('A final thought for *'+MON[mi]+'*'));
@@ -620,6 +615,13 @@ footer a{text-decoration:none}
     host.addEventListener('pointerleave',function(){lx=null;});
     if(window.ResizeObserver) new ResizeObserver(size).observe(host); size();
   }
+  /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
+  [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
+    var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
+    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, t=(vh-r.top)/(vh+r.height); t=Math.max(0,Math.min(1,t));
+      var k=breathe?Math.sin(t*Math.PI):Math.min(1,t*1.4);
+      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
+    addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});

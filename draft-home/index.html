@@ -40,6 +40,8 @@ img{display:block;max-width:100%}
 
 /* little decorations */
 .deco{position:absolute;pointer-events:none;z-index:0}
+.spill img{position:absolute;height:auto;will-change:transform;transition:transform .15s linear}
+
 /* Bri, 27 Nov: no graphic ever covers words; text sits above every decoration */
 main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{position:relative;z-index:1}
 .spin{will-change:transform}
@@ -343,8 +345,8 @@ footer a{text-decoration:none}
 </section>
 
 <section class="pull" id="pull">
-  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(130px,14vw,200px);right:calc(50% - min(50vw,600px));bottom:6%">
-  <img class="deco hide-sm" src="/assets/press/sequins-silver-black.webp" alt="" style="width:clamp(110px,12vw,170px);left:calc(50% - min(50vw,600px));top:30%;transform:rotate(160deg)">
+  <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:280/376;width:clamp(130px,14vw,200px);right:calc(50% - min(50vw,600px));bottom:6%"><img src="/assets/press/sequins-silver-0.webp" alt="" style="left:4.64%;top:0.0%;width:16.07%"><img src="/assets/press/sequins-silver-1.webp" alt="" style="left:21.07%;top:9.57%;width:16.07%"><img src="/assets/press/sequins-silver-2.webp" alt="" style="left:34.64%;top:35.11%;width:27.14%"><img src="/assets/press/sequins-silver-3.webp" alt="" style="left:72.86%;top:47.61%;width:15.71%"><img src="/assets/press/sequins-silver-4.webp" alt="" style="left:55.36%;top:51.06%;width:15.71%"><img src="/assets/press/sequins-silver-5.webp" alt="" style="left:81.43%;top:60.11%;width:16.07%"><img src="/assets/press/sequins-silver-6.webp" alt="" style="left:42.86%;top:62.5%;width:16.43%"><img src="/assets/press/sequins-silver-7.webp" alt="" style="left:64.64%;top:69.15%;width:16.07%"><img src="/assets/press/sequins-silver-8.webp" alt="" style="left:84.64%;top:71.54%;width:15.36%"><img src="/assets/press/sequins-silver-9.webp" alt="" style="left:40.0%;top:77.13%;width:15.71%"><img src="/assets/press/sequins-silver-10.webp" alt="" style="left:0.0%;top:85.64%;width:15.71%"><img src="/assets/press/sequins-silver-11.webp" alt="" style="left:60.0%;top:90.43%;width:15.71%"></div>
+  <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:310/468;width:clamp(110px,12vw,170px);left:calc(50% - min(50vw,600px));top:30%;transform:rotate(160deg)"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div>
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:58px;left:12%;top:18%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center">A little sign</p>
@@ -514,6 +516,13 @@ footer a{text-decoration:none}
     host.addEventListener('pointerleave',function(){lx=null;});
     if(window.ResizeObserver) new ResizeObserver(size).observe(host); size();
   }
+  /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
+  [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
+    var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
+    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, t=(vh-r.top)/(vh+r.height); t=Math.max(0,Math.min(1,t));
+      var k=breathe?Math.sin(t*Math.PI):Math.min(1,t*1.4);
+      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
+    addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
