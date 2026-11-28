@@ -25,7 +25,7 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
    bits=[('newsprint-torn-wide','left:-3%;top:4%;width:min(44%,560px)','-300,-60,-8'),('newsprint-crumpled','right:-2%;bottom:-2%;width:min(26%,320px)','260,140,12')]),
  dict(id='growth-redirection',name='Growth &amp; Redirection',sub='Intake session',kick='Ready to work through something',price='109',total='$114.45',time='55-minute session',
    tag="Saturn return. Breakup. Job loss. Career change. Feeling unsure...",
-   body="Your intake session, and where the work begins. Tell me what's coming up for you, and we'll look at your birth chart alongside current/future transits to understand the timing and the energy at play. From there, we build your plan: 3–4 follow-up sessions, each focused on one area of your life. Prefer to stop after the intake? That's completely okay. Built to find your direction.",
+   body="This reading is to help you navigate growth and big changes through a detailed analysis of your chart and the planets in transit.\n\nBring 1–2 specific situations or questions, and we'll explore your birth chart to build a practical and personalized plan. This is a more direct approach into what's happening in your world right now.\n\nThis is best used as an intake session, with bi-weekly or monthly follow ups.",
    pts=["Bring the challenges coming up for you","Your birth chart and the transits ahead","A plan of 3–4 follow-up sessions"],
    cal='https://cal.com/ophibybri/growth-redirection',gift='#gift',
    art='/assets/press/saturn-doodle.webp',seq='sequins-glass',breathe=False,art_w='86%',strip='tape-long',label='label-buzzing',
@@ -60,7 +60,7 @@ def offer(r,i):
     <div class="meta"><span class="price">${r['price']}<small>+ GST</small></span><span class="label">{r['time']}</span></div>
     <p class="tagl">{e(r['tag'])}</p>
     <ul class="pts">{''.join('<li>'+e(x)+'</li>' for x in r['pts'])}</ul>
-    <details class="more"><summary class="label">Read more</summary><p>{e(r['body'])}</p></details>
+    <details class="more"><summary class="label">Read more</summary>{para(r['body'])}</details>
     <div class="acts"><a class="btn solid" href="{r['cal']}" target="_blank" rel="noopener">Book {r['name']} →</a>{gift}</div>
   </div>
 </article>'''
