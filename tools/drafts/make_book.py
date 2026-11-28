@@ -32,7 +32,7 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
    bits=[('newsprint-diagonal','right:-3%;top:2%;width:min(32%,400px)','300,-120,14'),('tape-cream','right:max(10%,calc(50% - 470px));top:6%;width:min(13%,150px);transform:rotate(78deg)','220,-200,40')]),
  dict(id='follow-up',name='Follow-Up Session',kick='After your intake',price='89',total='$93.45',time='45-minute session',
    tag="Building, session by session.",
-   body="Each follow-up builds on the last. We take one topic from your plan and the transits shaping it right now, and often it opens up a new perspective or a fresh insight. It's a give-and-take conversation, and it grows with you. Follow-ups are for clients who've had a Growth & Redirection intake.",
+   body="After your intake session. Covering major chart patterns and current/future transits, picked from the plan we built in your intake. Whether you're looking to address love, work, family... We go deep in specific sections, and talk through what to actually do with the cards in front of you. You leave each session with your recording and takeaways, and the next session builds on the last.",
    pts=['Built on your intake and your goals','One topic and its transits each session','Book them at your own pace'],
    cal='https://cal.com/ophibybri',gift=None,
    art='/assets/press/relic-hourglass.svg',seq='sequins-silver-black',breathe=False,art_w='62%',strip=None,note="you\u2019re doing<br>great, sweetie",
