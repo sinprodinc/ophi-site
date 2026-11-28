@@ -56,12 +56,13 @@ NEWS_CSS = ('<style>/* newsletter: the real EmailOctopus form inside the new pap
 
 NEWS_JS = ('<script>/* Bri, 28 Nov 2026: ophibybri.com/#newsletter lands on the sign-up, and the address shows #newsletter while you are there */'
            '(function(){var n=document.getElementById("newsletter");if(!n||!window.history||!history.replaceState)return;'
-           'function land(){if(location.hash==="#newsletter")n.scrollIntoView({block:"start"});}'
-           'if(location.hash==="#newsletter"){addEventListener("load",function(){land();setTimeout(land,900);setTimeout(land,2200);});}'
-           'var base=location.pathname+location.search;'
-           'if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){'
+           'var want=location.hash==="#newsletter",base=location.pathname+location.search;'
+           'function land(){n.scrollIntoView({block:"start"});}'
+           'function watch(){if(!("IntersectionObserver" in window))return;new IntersectionObserver(function(es){es.forEach(function(e){'
            'if(e.isIntersecting&&e.intersectionRatio>=.35){if(location.hash!=="#newsletter")history.replaceState(history.state,"",base+"#newsletter");}'
-           'else if(location.hash==="#newsletter"){history.replaceState(history.state,"",base);}});},{threshold:[0,.35,.6]}).observe(n);}'
+           'else if(!e.isIntersecting&&location.hash==="#newsletter"){history.replaceState(history.state,"",base);}});},{threshold:[0,.35,.6]}).observe(n);}'
+           'if(want){land();addEventListener("load",function(){land();setTimeout(land,800);setTimeout(function(){land();setTimeout(watch,400);},2000);});}else watch();'
+           'addEventListener("hashchange",function(){if(location.hash==="#newsletter")land();});'
            '})();</script>')
 
 
