@@ -63,7 +63,7 @@ CSS = r'''
 .abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(5deg);transition:transform .5s var(--ease)}
 .abri .note:hover{transform:rotate(1deg) translateY(-6px)}
 .abri .note img{width:100%;height:auto}
-.abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:#2b2927;font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
+.abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:var(--red);font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
 .abri .note .pin{position:absolute;width:22%;left:6%;top:6%}
 .abri h1{font-family:var(--title);font-weight:400;font-size:clamp(76px,11vw,168px);line-height:.85;letter-spacing:-.04em;margin-top:16px}
 .abri h1 .bri{position:relative;display:inline-block}
@@ -75,6 +75,7 @@ CSS = r'''
 .abri .lede{font-family:var(--title);font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin-top:26px;max-width:24ch;text-wrap:balance}
 .abri .lede em{font-style:normal;background:linear-gradient(transparent 58%,rgba(239,83,52,.55) 58%,rgba(239,83,52,.55) 90%,transparent 90%)}
 .abri p.b{color:var(--pencil);margin-top:16px;max-width:50ch}
+.abri p.drop .cap{float:left;font-family:var(--title);font-size:4.6em;line-height:.8;margin:.06em .1em 0 0;color:var(--ink)}   /* Bri, 28 Nov: article-style drop cap */
 .abri .sign{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,36px);margin-top:22px}
 .lace-strip{display:block;width:min(70vw,640px);height:auto;margin:0 auto;opacity:.7}
 
@@ -147,14 +148,14 @@ MAIN = f'''
     <div class="pics rv">
       <div class="gem fly" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
       <div class="print"><img class="clip" src="/assets/cork/binder-gold.webp" alt=""><img class="ph" src="/assets/bri-portrait.webp" width="880" height="1100" alt="Bri, the astrologer behind Ophi: a black-and-white portrait."></div>
-      <div class="note fly"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
+      <div class="note"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
       SPILLBRI
     </div>
     <div class="rv">
       <p class="label kicker">From the editor ✦ About</p>
       <h1>About Bri.</h1>
-      <p class="lede">Ophi is <em>Awakening Astrology</em> for the curious, the questioning, the daring, and anyone standing at the edge of a new chapter.</p>
-      {''.join(f'<p class="b">{e(t)}</p>' for t in BRI)}
+      <p class="lede">Ophi is <em>Awakening Astrology</em>. For anyone standing on the edge of a new chapter, get curious, be daring, question what you know.</p>
+      {''.join((f'<p class="b drop"><span class="cap">{t[0]}</span>{e(t[1:])}</p>' if i==0 else f'<p class="b">{e(t)}</p>') for i,t in enumerate(BRI))}
       <p class="sign">This is Ophi by Bri.</p>
     </div>
   </div>
