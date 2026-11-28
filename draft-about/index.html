@@ -288,6 +288,11 @@ footer a{text-decoration:none}
 .abri .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,6vw,96px);align-items:center}
 .abri .pics{position:relative;aspect-ratio:4/5}
 .abri .pics > img{position:absolute;height:auto}
+.abri .gem{position:absolute;left:-22%;top:-5%;width:52%;z-index:3;pointer-events:none}
+/* Bri, 28 Nov: Gemini on top of the photo, turned slightly clockwise, clear of her face, floating a little */
+.abri .gem img{width:100%;height:auto;transform:rotate(14deg);animation:gemf 11s ease-in-out infinite}
+@keyframes gemf{0%,100%{transform:rotate(14deg) translate(0,0)}33%{transform:rotate(17deg) translate(3%,4%)}66%{transform:rotate(11deg) translate(-3%,2%)}}
+@media (prefers-reduced-motion:reduce){.abri .gem img{animation:none}}
 .abri .print{position:absolute;left:12%;top:8%;width:68%;transform:rotate(-3deg);transition:transform .6s var(--ease);z-index:2}
 .abri .print:hover{transform:rotate(-1deg) scale(1.03)}
 .abri .print img.ph{width:100%;height:auto;aspect-ratio:880/1100;object-fit:cover;filter:grayscale(1) contrast(1.05);border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
@@ -298,6 +303,12 @@ footer a{text-decoration:none}
 .abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:#2b2927;font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
 .abri .note .pin{position:absolute;width:22%;left:6%;top:6%}
 .abri h1{font-family:var(--title);font-weight:400;font-size:clamp(76px,11vw,168px);line-height:.85;letter-spacing:-.04em;margin-top:16px}
+.abri h1 .bri{position:relative;display:inline-block}
+/* Bri, 28 Nov: the moon pans in, then floats around "Bri." (no spinning) */
+.abri h1 .moonf{position:absolute;width:.46em;left:100%;top:-.2em;margin-left:-.06em;pointer-events:none;z-index:0}
+.abri h1 .moonf img{width:100%;height:auto;animation:moonhover 9s ease-in-out infinite}
+@keyframes moonhover{0%,100%{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(.06em,.07em) rotate(2deg)}50%{transform:translate(-.03em,.12em) rotate(6deg)}75%{transform:translate(-.07em,.03em) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.abri h1 .moonf img{animation:none}}
 .abri .lede{font-family:var(--title);font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin-top:26px;max-width:24ch;text-wrap:balance}
 .abri .lede em{font-style:normal;background:linear-gradient(transparent 58%,rgba(239,83,52,.55) 58%,rgba(239,83,52,.55) 90%,transparent 90%)}
 .abri p.b{color:var(--pencil);margin-top:16px;max-width:50ch}
@@ -308,7 +319,7 @@ footer a{text-decoration:none}
 .follow{position:relative;padding:clamp(60px,8vw,120px) 0;text-align:center;overflow:hidden}
 .follow .handle{display:inline-block;font-family:var(--title);font-weight:400;font-size:clamp(58px,11.5vw,176px);line-height:.9;letter-spacing:-.035em;text-decoration:none;margin-top:18px;white-space:nowrap}
 .follow .handle{position:relative}
-.follow .handle .spark{position:absolute;width:.42em;height:auto;left:-.4em;top:-.22em;transform:rotate(-12deg);pointer-events:none;animation:sparkb 5s ease-in-out infinite}
+.follow .handle .spark{position:absolute;width:.84em;height:auto;left:-.78em;top:-.5em;transform:rotate(-12deg);pointer-events:none;animation:sparkb 5s ease-in-out infinite}
 @keyframes sparkb{50%{transform:rotate(-6deg) translate(-.03em,-.06em)}}
 @media (prefers-reduced-motion:reduce){.follow .handle .spark{animation:none}}
 .follow .handle i{display:inline-block;font-style:normal;transition:transform .45s var(--ease),color .3s}
@@ -327,15 +338,18 @@ footer a{text-decoration:none}
 .splate .print:hover{transform:rotate(0) scale(1.02)}
 .splate .print img.pl{width:100%;height:auto;border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
 .splate .print .tp{position:absolute;width:28%;left:36%;top:-7%;transform:rotate(-4deg)}
+.splate .print.eng{transform:none;width:min(78%,420px);margin:0 auto}
+.splate .print.eng:hover{transform:translateY(-8px) rotate(1deg)}
+.splate .print.eng img.pl{border:0;box-shadow:none;filter:drop-shadow(0 16px 22px rgba(22,19,16,.18))}
 .splate .cap{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
 .splate .cap .label{color:var(--pencil)}
-.now{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 16px 10px;border:1.5px solid var(--ink);font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--card);transform:rotate(-1.5deg)}
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 16px 10px;border:1.5px solid var(--ink);font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fffdf8}
 .now .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
 .now.live .dot{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
 .beats-s{list-style:none;display:flex;flex-direction:column;gap:clamp(70px,13vh,150px);padding:clamp(10px,4vh,50px) 0 clamp(30px,10vh,110px)}
 .beat-s{position:relative;transition:opacity .6s var(--ease)}
-.beat-s .n{font-family:var(--label);font-size:11px;letter-spacing:.16em;color:var(--red)}
+.beat-s .n{display:inline-block;font-family:var(--label);font-size:12px;letter-spacing:.16em;color:var(--ink);background:var(--red);padding:4px 8px 3px}
 .beat-s h3{font-family:var(--title);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:8px}
 .beat-s p{margin-top:16px;color:var(--pencil);max-width:46ch}
 .beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:14px}
@@ -345,6 +359,9 @@ footer a{text-decoration:none}
 .sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center}
 .sq p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
 .sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
+.sq blockquote{position:relative}
+.sq .th{position:relative;display:inline-block;width:0;height:0;vertical-align:top}   /* Bri, 28 Nov: the sequins sit behind the T and h */
+.sq .th .deco.spill{display:block}   /* phones too: they sit behind the words, never over them */
 .sq .sub{max-width:44ch;margin:26px auto 0;color:var(--pencil)}
 .sq .btn{margin-top:26px}
 @media(max-width:900px){
@@ -395,17 +412,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <main>
 <section class="abri" id="bri">
-  <img class="deco spin hide-sm" src="/assets/journal/moon-star.webp" alt="" style="width:clamp(70px,7vw,110px);right:4%;top:7%">
   <div class="wrap grid">
     <div class="pics rv">
-      <img class="fly" src="/assets/press/gemini-constellation.webp" alt="" style="left:-6%;top:-2%;width:62%;opacity:.8;z-index:1">
+      <div class="gem fly" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
       <div class="print"><img class="clip" src="/assets/cork/binder-gold.webp" alt=""><img class="ph" src="/assets/bri-portrait.webp" width="880" height="1100" alt="Bri, the astrologer behind Ophi: a black-and-white portrait."></div>
       <div class="note fly"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
       <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:310/468;width:26%;left:2%;bottom:2%"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div>
     </div>
     <div class="rv">
       <p class="label kicker">From the editor ✦ About</p>
-      <h1>About Bri.</h1>
+      <h1>About <span class="bri">Bri.<span class="moonf fly" aria-hidden="true"><img src="/assets/journal/moon-star.webp" alt=""></span></span></h1>
       <p class="lede">Ophi is <em>Awakening Astrology</em> for the curious, the questioning, the daring, and anyone standing at the edge of a new chapter.</p>
       <p class="b">I&#x27;ve been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I&#x27;ve always had my hands in many creative pots, chasing one idea, vision, or fascination after another.</p><p class="b">But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.</p><p class="b">I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me.</p>
       <p class="sign">This is Ophi by Bri.</p>
@@ -436,22 +452,21 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="sec-h rv"><h2 class="h2">The Serpent Bearer</h2><span class="label">Our namesake</span></div>
     <div class="sgrid">
       <figure class="splate rv">
-        <div class="print"><img class="pl" src="/assets/ophiuchus-plate.webp" width="820" height="462" alt="Old star-atlas illustration of Ophiuchus: a figure holding a long serpent, surrounded by stars."><img class="tp" src="/assets/eph/tape-x.webp" alt=""></div>
+        <div class="print eng"><img class="pl" src="/assets/press/ophiuchus-engraving.webp" width="434" height="606" alt="Ophiuchus, the Serpent Bearer"></div>
         <figcaption class="cap"><span class="label">Ophiuchus</span><span class="label">oh-fee-YOO-kus</span></figcaption>
         <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun transits through Ophiuchus Nov 29 to Dec 18</span></p>
       </figure>
       <ol class="beats-s">
-        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p>The Sun passes through Ophiuchus every year, from about November 29 to December 18, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn&#x27;t fit.</p><p class="end">Left out, never gone.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p>In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.</p><p class="end">Too good at his job.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p>His staff, a single snake wrapped around a rod, is still the symbol of medicine. You&#x27;ve probably seen it on an ambulance this week.</p><p class="end">Part of our everyday life, our everyday world.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it&#x27;s still a constellation along the Sun&#x27;s path. This is also a reminder to look beyond what we know.</p><p class="end sign-red">This is Ophi by Bri.</p></li>
+        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p>The Sun passes through Ophiuchus every year, from about November 29 to December 18, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn&#x27;t fit.</p><p class="end">Left out, never gone.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p>In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.</p><p class="end">Too good at his job.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p>His staff, a single snake wrapped around a rod, is still the symbol of medicine. You&#x27;ve probably seen it on an ambulance this week.</p><p class="end">Part of our everyday.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it&#x27;s still a constellation along the Sun&#x27;s path. This is also a reminder to look beyond what we know.</p><p class="end sign-red">This is Ophi by Bri.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
 <section class="sq">
-  <div class="deco spill hide-sm" aria-hidden="true" data-gather style="aspect-ratio:482/300;width:clamp(180px,15vw,260px);left:max(16px,calc(50% - 700px));top:12%;transform:rotate(18deg)"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div>
   <div class="wrap rv">
     <p class="k">Ophiuchus asks us to remember:</p>
-    <blockquote>There is always more to the story.</blockquote>
+    <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
     <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
     <a class="btn solid" href="/draft-chart/">Find it in your chart →</a>
   </div>
