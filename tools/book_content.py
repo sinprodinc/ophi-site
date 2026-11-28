@@ -10,46 +10,34 @@ SITE = 'https://ophibybri.com'
 
 # The three readings as they are sold today (Cal.com + Stripe). Prices before GST, in CAD.
 # Bri, 2 Nov: Growth & Redirection ($99, 45 min + 5 min Q&A) replaces Here To Help.
-READINGS = [
-    ('Meet Yourself', 129, 'Your foundational natal chart reading: Sun, Moon and Rising, your chart ruler, your major aspects and the patterns that tie them together.',
+READINGS = [  # Bri, 27 Nov 2026: new structure, matches Cal.com
+    ('Meet Yourself', 69, 'A 30-minute introduction to your chart: your Sun, Moon and Rising and your Ascendant ruler.',
      'https://cal.com/ophibybri/meet-yourself'),
-    ('Quickie', 69, 'A short, focused natal chart reading on a few key placements, with time for your questions.',
-     'https://cal.com/ophibybri/quickie'),
-    ('Growth & Redirection', 99, 'A focused reading to help you navigate growth and big changes, such as a Saturn return, a breakup, a job loss or a career change: your birth chart and current transits, read for the timing and possibilities at play.',
+    ('Growth & Redirection', 109, 'A 55-minute intake session for growth and big changes, such as a Saturn return, a breakup, a job loss or a career change: your birth chart and the transits ahead, built into a plan of follow-up sessions.',
      'https://cal.com/ophibybri/growth-redirection'),
+    ('Follow-Up Session', 89, 'A 45-minute session after your intake, going deep on one topic from your plan and its transits.',
+     'https://cal.com/ophibybri/quickie'),
 ]
 TOPIC = 'Growth & Redirection'
 
 # (anchor, question, answer). Paragraphs in an answer are separated by a blank line.
 FAQ = [
     ('faq-which', 'Which reading should I book?',
-     "Start with Meet Yourself if you've never had your chart read. It's the full foundation: your Sun, Moon and Rising, "
-     "your chart ruler, your major aspects and the patterns that tie them together.\n\n"
-     "Book {topic} when you're navigating a major change, like a Saturn return, a breakup, a job loss or a career change, "
-     "and want your chart and current transits read through that lens.\n\n"
-     "Book a Quickie when you want a short, focused look at a few placements."),
+     "Start with Meet Yourself if you've never had your chart read. It's a quick, friendly look at your Sun, Moon, Rising and Ascendant ruler.\n\nBook a Growth & Redirection intake when you're navigating something big, like a Saturn return, a breakup, a job loss, a career change or just feeling unsure, and want to work through it over a few sessions. Follow-up sessions build on that intake."),
     ('faq-birth-time', "I don't know my birth time. Now what?",
      "Check your birth certificate first, or call the hospital where you were born. Either one can usually give you the "
      "exact time, and an exact time always leads to a more detailed reading. A parent or relative may know it too.\n\n"
      "If none of that works, book anyway. We'll leave out the parts that depend on the time and cover everything else, "
      "which is still a full, meaningful reading. We may even work out your rising together during the session."),
     ('faq-send', 'What do I need to send you?',
-     "Your date of birth, your time of birth (as exact as you can find it) and the city and country you were born in. "
-     "You'll enter them when you book. Booking a {topic}? Add the topic you'd like to focus on in the booking notes."),
+     "Your date of birth, your time of birth (as exact as you can find it) and the city and country you were born in. You'll enter them when you book. Booking an intake? Add a few words about what's coming up for you in the booking notes."),
     ('faq-session', 'How does the session work?',
-     "Every reading is one-on-one and virtual. Pick a time on the booking page and you'll receive a link to join by email. "
-     "Meet Yourself is a 50-minute reading plus 10 minutes for your questions. Growth & Redirection is 45 minutes plus 5. "
-     "The Quickie is 25 minutes plus 5. "
-     "Come as you are, with any questions you'd like to bring."),
+     "Every session is one-on-one and virtual. Pick a time on the booking page and you'll receive a link to join by email. Meet Yourself is 30 minutes. A Growth & Redirection intake is 55 minutes, and follow-ups are 45. Come as you are, with any questions you'd like to bring."),
     ('faq-record', 'Can I record it?',
      "Please don't record the session yourself. I record every reading and send you the full recording afterward, "
      "so you can listen back without taking notes and your reading is handled with care."),
     ('faq-takeaways', 'What are the digital takeaways?',
-     "Every reading comes with the full session recording and personalized takeaways.\n\n"
-     "Meet Yourself also includes a full transcript of your reading and curated digital copies of the major highlights in your chart. "
-     "{topic} includes highlights on the topics we discussed. "
-     "The Quickie includes a one-page PDF overview of the placements we covered.\n\n"
-     "The deeper the reading, the more you get to keep. Everything arrives in a private folder that only your email can open."),
+     "Every session comes with the full recording and personalized takeaways.\n\nAfter a Growth & Redirection intake you also get your session plan: the topics and transits we'll cover in your follow-ups. Everything arrives in a private folder that only your email can open."),
     ('faq-predict', "Will you tell me what's going to happen?",
      "No. Astrology shows patterns, timing and tendencies, not a fixed script. I'll talk about what a placement or a "
      "transit may bring up for you and how you can work with it. What you do with it is always yours."),
@@ -136,7 +124,7 @@ LD_BUSINESS = {'@context': 'https://schema.org', '@type': 'ProfessionalService',
                'name': 'Ophi by Bri', 'slogan': 'Awakening Astrology', 'url': SITE + '/',
                'logo': SITE + '/assets/apple-touch-icon.png', 'image': SITE + '/assets/og/ophi-share.jpg',
                'founder': {'@id': SITE + '/#bri'}, 'areaServed': ['Canada', 'Worldwide (online)'],
-               'priceRange': '$69 to $129 CAD',
+               'priceRange': '$69 to $109 CAD',
                'sameAs': ['https://www.instagram.com/brigodard/']}
 
 
