@@ -289,8 +289,8 @@ footer a{text-decoration:none}
 .abri .pics > img{position:absolute;height:auto}
 .abri .gem{position:absolute;left:-22%;top:-5%;width:52%;z-index:3;pointer-events:none}
 /* Bri, 28 Nov: Gemini on top of the photo, turned slightly clockwise, clear of her face, floating a little */
-.abri .gem img{width:100%;height:auto;transform:rotate(14deg);animation:gemf 11s ease-in-out infinite}
-@keyframes gemf{0%,100%{transform:rotate(14deg) translate(0,0)}33%{transform:rotate(17deg) translate(3%,4%)}66%{transform:rotate(11deg) translate(-3%,2%)}}
+.abri .gem img{width:100%;height:auto;transform:rotate(45deg);animation:gemf 11s ease-in-out infinite}
+@keyframes gemf{0%,100%{transform:rotate(45deg) translate(0,0)}33%{transform:rotate(48deg) translate(3%,4%)}66%{transform:rotate(42deg) translate(-3%,2%)}}
 @media (prefers-reduced-motion:reduce){.abri .gem img{animation:none}}
 .abri .print{position:absolute;left:12%;top:8%;width:68%;transform:rotate(-3deg);transition:transform .6s var(--ease);z-index:2}
 .abri .print:hover{transform:rotate(-1deg) scale(1.03)}
@@ -355,7 +355,7 @@ footer a{text-decoration:none}
 .beat-s .end.sign-red{font-family:var(--hand);color:var(--red);font-size:clamp(28px,2.8vw,38px)}  /* Bri, 28 Nov: coral sign-off */
 .beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
 @media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
-.sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center}
+.sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center;overflow:hidden}   /* the scattered sequins stay inside this section */
 .sq p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
 .sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
 .sq blockquote{position:relative}
@@ -425,7 +425,7 @@ footer a{text-decoration:none}
     </div>
     <div class="rv">
       <p class="label kicker">From the editor ✦ About</p>
-      <h1>About <span class="bri">Bri.<span class="moonf fly" aria-hidden="true"><img src="/assets/journal/moon-star.webp" alt=""></span></span></h1>
+      <h1>About Bri.</h1>
       <p class="lede">Ophi is <em>Awakening Astrology</em> for the curious, the questioning, the daring, and anyone standing at the edge of a new chapter.</p>
       <p class="b">I&#x27;ve been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I&#x27;ve always had my hands in many creative pots, chasing one idea, vision, or fascination after another.</p><p class="b">But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.</p><p class="b">I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me.</p>
       <p class="sign">This is Ophi by Bri.</p>
@@ -470,7 +470,7 @@ footer a{text-decoration:none}
 <section class="sq">
   <div class="wrap rv">
     <p class="k">Ophiuchus asks us to remember:</p>
-    <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
+    <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather data-spread="60" data-rest=".05" style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
     <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
     <a class="btn solid" href="/chart/">Find it in your chart →</a>
   </div>
@@ -557,8 +557,8 @@ footer a{text-decoration:none}
     var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
     function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, c=(r.top+r.height/2)/vh, t=Math.max(0,Math.min(1,(0.62-c)/0.32));
       if(sp.hasAttribute('data-gather')){ t=Math.max(0,Math.min(1,(1.05-c)/0.55)); }
-      var k=sp.hasAttribute('data-gather')?1-t:(breathe?Math.sin(t*Math.PI):t);
-      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
+      var rest=parseFloat(sp.getAttribute('data-rest')||0), k=sp.hasAttribute('data-gather')?rest+(1-rest)*(1-t):(breathe?Math.sin(t*Math.PI):t);
+      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*(+sp.getAttribute('data-spread')||4))+'%,'+(b[2]*k*(+sp.getAttribute('data-spread')||4))+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
     addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
@@ -591,14 +591,6 @@ footer a{text-decoration:none}
     host.addEventListener('pointerleave',function(){lx=null;});
     if(window.ResizeObserver) new ResizeObserver(size).observe(host); size();
   }
-  /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
-  [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
-    var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
-    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, c=(r.top+r.height/2)/vh, t=Math.max(0,Math.min(1,(0.62-c)/0.32));
-      if(sp.hasAttribute('data-gather')){ t=Math.max(0,Math.min(1,(1.05-c)/0.55)); }
-      var k=sp.hasAttribute('data-gather')?1-t:(breathe?Math.sin(t*Math.PI):t);
-      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
-    addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* reveal */
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});

@@ -19,6 +19,7 @@ cursor = re.search(r'(  /\* silver stars turn only while.*?)  /\* reveal \*/', H
 reveal = re.search(r'(  /\* reveal \*/.*?)\n\}\)\(\);', H, re.S).group(1)
 ticker = re.search(r'(  /\* ticker \*/.*?)  /\* this season:', H, re.S).group(1)
 seqjs = re.search(r'(  /\* Bri, 27 Nov: sequins drift apart.*?go\(\); \}\);\n)', H, re.S).group(1)
+cursor = cursor.replace(seqjs, '')   # the sequin script is added once, below (it was in both pieces)
 e = H_.escape
 
 IG = 'https://www.instagram.com/brigodard/'
@@ -52,8 +53,8 @@ CSS = r'''
 .abri .pics > img{position:absolute;height:auto}
 .abri .gem{position:absolute;left:-22%;top:-5%;width:52%;z-index:3;pointer-events:none}
 /* Bri, 28 Nov: Gemini on top of the photo, turned slightly clockwise, clear of her face, floating a little */
-.abri .gem img{width:100%;height:auto;transform:rotate(14deg);animation:gemf 11s ease-in-out infinite}
-@keyframes gemf{0%,100%{transform:rotate(14deg) translate(0,0)}33%{transform:rotate(17deg) translate(3%,4%)}66%{transform:rotate(11deg) translate(-3%,2%)}}
+.abri .gem img{width:100%;height:auto;transform:rotate(45deg);animation:gemf 11s ease-in-out infinite}
+@keyframes gemf{0%,100%{transform:rotate(45deg) translate(0,0)}33%{transform:rotate(48deg) translate(3%,4%)}66%{transform:rotate(42deg) translate(-3%,2%)}}
 @media (prefers-reduced-motion:reduce){.abri .gem img{animation:none}}
 .abri .print{position:absolute;left:12%;top:8%;width:68%;transform:rotate(-3deg);transition:transform .6s var(--ease);z-index:2}
 .abri .print:hover{transform:rotate(-1deg) scale(1.03)}
@@ -118,7 +119,7 @@ CSS = r'''
 .beat-s .end.sign-red{font-family:var(--hand);color:var(--red);font-size:clamp(28px,2.8vw,38px)}  /* Bri, 28 Nov: coral sign-off */
 .beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
 @media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
-.sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center}
+.sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center;overflow:hidden}   /* the scattered sequins stay inside this section */
 .sq p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
 .sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
 .sq blockquote{position:relative}
@@ -151,7 +152,7 @@ MAIN = f'''
     </div>
     <div class="rv">
       <p class="label kicker">From the editor ✦ About</p>
-      <h1>About <span class="bri">Bri.<span class="moonf fly" aria-hidden="true"><img src="/assets/journal/moon-star.webp" alt=""></span></span></h1>
+      <h1>About Bri.</h1>
       <p class="lede">Ophi is <em>Awakening Astrology</em> for the curious, the questioning, the daring, and anyone standing at the edge of a new chapter.</p>
       {''.join(f'<p class="b">{e(t)}</p>' for t in BRI)}
       <p class="sign">This is Ophi by Bri.</p>
@@ -203,7 +204,7 @@ MAIN = f'''
 </section>
 ''' + news + '\n' + close + '\n</main>\n'
 MAIN = MAIN.replace('SPILLBRI', spill('sequins-silver-black', 'width:26%;left:2%;bottom:2%', 'hide-sm'))
-MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1', '', ' data-gather'))
+MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1', '', ' data-gather data-spread="60" data-rest=".05"'))
 
 SCRIPT = r'''
 <script>
@@ -247,7 +248,7 @@ SCRIPT = r'''
     }
     if(msg){ t.textContent=msg; s.classList.toggle('live',live); }
   }catch(err){}
-''' + seqjs + cursor + reveal + '\n})();\n</script>'
+''' + seqjs.replace("var k=sp.hasAttribute('data-gather')?1-t:","var rest=parseFloat(sp.getAttribute('data-rest')||0), k=sp.hasAttribute('data-gather')?rest+(1-rest)*(1-t):").replace("b[1]*k*4","b[1]*k*(+sp.getAttribute('data-spread')||4)").replace("b[2]*k*4","b[2]*k*(+sp.getAttribute('data-spread')||4)") + cursor + reveal + '\n})();\n</script>'
 
 page = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n'
         '<title>About Bri and Ophiuchus | Ophi by Bri</title>\n'
