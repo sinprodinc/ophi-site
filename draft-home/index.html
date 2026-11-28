@@ -39,7 +39,9 @@ img{display:block;max-width:100%}
 .h2{font-family:var(--title);font-weight:400;letter-spacing:-.025em;line-height:.92}
 
 /* little decorations */
-.deco{position:absolute;pointer-events:none;z-index:2}
+.deco{position:absolute;pointer-events:none;z-index:0}
+/* Bri, 27 Nov: no graphic ever covers words; text sits above every decoration */
+main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{position:relative;z-index:1}
 .spin{will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bob{animation:bob 6s ease-in-out infinite}
@@ -286,8 +288,8 @@ footer a{text-decoration:none}
 
 <main>
 <section class="sky" id="chart">
-  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:30px;right:30%;bottom:2%">
-  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;right:4%;top:8%">
+  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:44px;right:30%;bottom:2%">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:58px;right:4%;top:8%">
   <div class="wrap grid">
     <div class="copy rv">
       <p class="label kicker">Your chart</p>
@@ -302,9 +304,9 @@ footer a{text-decoration:none}
 </section>
 
 <section class="inside wrap" id="inside">
-  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:34px;left:2%;top:40px">
-  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:38px;right:12%;top:150px">
-  <img class="deco spin" src="/assets/journal/chrome-star-5.webp" alt="" style="width:26px;right:4%;top:240px">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:49px;left:2%;top:40px">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:55px;right:12%;top:150px">
+  <img class="deco spin" src="/assets/journal/chrome-star-5.webp" alt="" style="width:38px;right:4%;top:240px">
   <h2 class="h2 rv">Inside This Edition</h2>
   <div class="toc">
     <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/snake.webp" alt="" loading="lazy" style="inset:6% 12%;width:76%;height:88%"></div>
@@ -324,12 +326,12 @@ footer a{text-decoration:none}
     <img class="pc m-tape" data-from="-180,-60,-20" src="/assets/press/tape.webp" alt="" style="left:6%;top:4%;width:18%;z-index:2">
     <img class="pc m-star" data-from="40,-140,30" src="/assets/press/newsprint-star.webp" alt="" style="left:36%;top:7%;width:12%;z-index:3">
     <h2 class="h2">Ophiuchus</h2>
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-0.webp" alt="" style="width:44px;left:46%;top:30%">
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-5.webp" alt="" style="width:34px;left:52%;top:70%">
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-7.webp" alt="" style="width:40px;left:88%;top:8%">
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-2.webp" alt="" style="width:30px;left:3%;top:90%">
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-6.webp" alt="" style="width:28px;left:90%;top:72%">
-    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-3.webp" alt="" style="width:34px;left:68%;top:94%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-0.webp" alt="" style="width:64px;left:46%;top:30%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-5.webp" alt="" style="width:49px;left:52%;top:70%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-7.webp" alt="" style="width:58px;left:88%;top:8%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-2.webp" alt="" style="width:44px;left:3%;top:90%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-6.webp" alt="" style="width:41px;left:90%;top:72%">
+    <img class="deco spin hide-sm" src="/assets/journal/chrome-star-3.webp" alt="" style="width:49px;left:68%;top:94%">
     <img class="pc eng" data-from="-200,60,-6" src="/assets/press/ophiuchus-engraving.webp" alt="Ophiuchus, the Serpent Bearer" style="left:5%;top:24%;width:30%;z-index:3">
     <img class="pc" data-from="0,40,-30" src="/assets/press/ophiuchus-glyph.webp" alt="The Ophiuchus glyph" style="left:38%;top:36%;width:6%;z-index:3">
     <img class="pc m-ribbon" data-from="300,-80,10" src="/assets/press/newsprint-ribbon.webp" alt="" style="right:-1%;top:21%;width:62%;z-index:1">
@@ -341,8 +343,9 @@ footer a{text-decoration:none}
 </section>
 
 <section class="pull" id="pull">
-  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(80px,9vw,130px);right:5%;bottom:12%">
-  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:40px;left:12%;top:18%">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(130px,14vw,200px);right:calc(50% - min(50vw,600px));bottom:6%">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver-black.webp" alt="" style="width:clamp(110px,12vw,170px);left:calc(50% - min(50vw,600px));top:30%;transform:rotate(160deg)">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:58px;left:12%;top:18%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center">A little sign</p>
     <h2 class="h2">Pull a Card</h2>
@@ -352,8 +355,8 @@ footer a{text-decoration:none}
 </section>
 
 <section class="season" id="season">
-  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:38px;right:6%;top:40px">
-  <img class="deco spin" src="/assets/journal/chrome-star-0.webp" alt="" style="width:30px;left:3%;top:10px">
+  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:55px;right:6%;top:40px">
+  <img class="deco spin" src="/assets/journal/chrome-star-0.webp" alt="" style="width:44px;left:3%;top:10px">
   <div class="wrap">
     <div class="top rv">
       <div class="month" id="s-month">November</div>
@@ -368,7 +371,7 @@ footer a{text-decoration:none}
 <section class="words" id="words">
   <img class="deco" id="bow" src="/assets/press/bow.webp" alt="" style="width:clamp(90px,11vw,150px);left:calc(50% - min(40vw,520px));top:clamp(80px,9vw,130px);z-index:1">
   <img class="deco" src="/assets/press/newsprint-star.webp" alt="" style="width:clamp(60px,7vw,96px);right:10%;top:44%;transform:rotate(14deg)">
-  <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:36px;right:22%;top:12%">
+  <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:52px;right:22%;top:12%">
   <div class="wrap">
     <p class="label kicker" style="justify-content:center;margin-bottom:26px">From a reading</p>
     <blockquote class="rv">“How did you know that?!”</blockquote>
@@ -378,11 +381,14 @@ footer a{text-decoration:none}
 </section>
 
 <section class="news" id="newsletter">
-  <img class="deco hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(110px,12vw,170px);left:3%;bottom:6%;opacity:.9">
-  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;left:9%;top:24%">
-  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:28px;left:14%;top:70%">
-  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:36px;right:8%;top:16%">
-  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:26px;right:13%;top:74%">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-2.webp" alt="" style="width:clamp(46px,5vw,70px);left:calc(50% - min(48vw,560px));top:18%;transform:rotate(-14deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-4.webp" alt="" style="width:clamp(34px,3.6vw,52px);left:calc(50% - min(44vw,520px));bottom:16%;transform:rotate(10deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-1.webp" alt="" style="width:clamp(40px,4.4vw,62px);right:calc(50% - min(48vw,560px));bottom:22%;transform:rotate(18deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-9.webp" alt="" style="width:clamp(30px,3vw,44px);right:calc(50% - min(44vw,510px));top:14%">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:58px;left:9%;top:24%">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:41px;left:14%;top:70%">
+  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:52px;right:8%;top:16%">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:38px;right:13%;top:74%">
   <div class="wrap">
     <div class="sheet rv">
       <div class="tag"><b>The Monthly</b><span>On the first of each month, totally free.</span></div>

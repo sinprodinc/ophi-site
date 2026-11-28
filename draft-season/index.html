@@ -39,7 +39,9 @@ img{display:block;max-width:100%}
 .h2{font-family:var(--title);font-weight:400;letter-spacing:-.025em;line-height:.92}
 
 /* little decorations */
-.deco{position:absolute;pointer-events:none;z-index:2}
+.deco{position:absolute;pointer-events:none;z-index:0}
+/* Bri, 27 Nov: no graphic ever covers words; text sits above every decoration */
+main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{position:relative;z-index:1}
 .spin{will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bob{animation:bob 6s ease-in-out infinite}
@@ -252,11 +254,12 @@ footer a{text-decoration:none}
 /* ================= THIS SEASON (draft) ================= */
 .front{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(30px,4vw,50px);text-align:center}
 .front .flip{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,40px)}
-.front .flip a{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gray);transition:color .2s}
+.front .flip a,.front .year{font-family:var(--label);font-size:clamp(15px,1.4vw,19px);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;-webkit-text-stroke:.35px currentColor}
+.front .flip a{transition:color .2s}
 .front .flip a:hover{color:var(--red)}
 .front .flip a[hidden]{display:none}
 .front .month{font-family:var(--title);font-size:clamp(96px,17vw,250px);line-height:.8;letter-spacing:-.045em}
-.front .year{font-family:var(--label);letter-spacing:.4em;font-size:12px;margin-top:14px;color:var(--pencil)}
+.front .year{display:inline-block;margin-top:18px}
 .front .pin{display:inline-flex;margin-bottom:22px}
 .front .pin b,.ftag b{font-family:var(--title);font-weight:400;font-size:clamp(18px,1.8vw,22px);background:var(--red);color:var(--ink);padding:6px 12px 4px;border-radius:3px}
 .front h1{font-family:var(--title);font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;max-width:18ch;margin:clamp(26px,3vw,40px) auto 0}
@@ -284,7 +287,10 @@ footer a{text-decoration:none}
 .story .aside{position:sticky;top:30px}
 .story .aside .kick{font-family:var(--title);font-size:clamp(30px,3vw,42px);line-height:1.02;letter-spacing:-.015em}
 .story .aside .what{margin-top:18px;color:var(--pencil);font-size:14px}
-.story .aside img{width:min(260px,70%);margin-top:30px}
+.story .aside img{width:min(300px,80%);margin-top:30px}
+.lead{margin-bottom:26px}
+.lead .lq{font-family:var(--title);font-size:clamp(28px,3vw,42px);line-height:1.04;letter-spacing:-.015em}
+.lead .la{font-family:var(--hand);font-size:clamp(24px,2.4vw,32px);color:#2b2927;margin-top:10px}
 .beats{list-style:none;border-top:1px solid var(--ink)}
 .beat{border-bottom:1px solid rgba(22,19,16,.3)}
 .beat button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;width:100%;padding:20px 0;box-sizing:border-box}
@@ -308,6 +314,8 @@ footer a{text-decoration:none}
 .signs button:hover .q,.signs button:focus-visible .q{transform:scale(1.05) rotate(var(--r,-2deg))}
 .signs button:nth-child(even){--r:2deg}
 .signs .sign{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:8px}
+.orb{display:inline-block;width:.42em;height:.42em;border-radius:50%;margin-right:.32em;vertical-align:.12em;background:radial-gradient(circle at 35% 35%,#fff8 0,var(--el) 45%,var(--el) 100%);box-shadow:0 0 8px var(--el)}
+.el-fire{--el:#ef5334}.el-earth{--el:#6f8c5b}.el-air{--el:#a993d8}.el-water{--el:#4f7fb0}
 .signs h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2vw,28px);line-height:1;transition:color .25s}
 .signs button:hover h3{color:var(--red)}
 .signs .teaser{font-size:12.5px;line-height:1.4;color:var(--pencil)}
@@ -320,14 +328,14 @@ footer a{text-decoration:none}
 .read .x{position:absolute;right:18px;top:16px;all:unset;cursor:pointer;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:8px 10px;border:1.5px solid var(--ink)}
 .read .x{position:absolute;right:18px;top:16px}
 .read .x:hover{background:var(--ink);color:var(--paper)}
-.read .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.read .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:stretch}
 .read .ftag{display:inline-flex;margin-bottom:16px}
 .read h2{font-size:clamp(46px,6vw,86px)}
 .read h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.1;margin-top:16px;max-width:24ch}
 .read .body{columns:2 300px;column-gap:clamp(24px,3vw,44px);margin-top:26px}
 .read .body p{color:var(--pencil);margin-bottom:14px;break-inside:avoid-column}
 .read .body p:first-child::first-letter{font-family:var(--title);float:left;font-size:4.4em;line-height:.8;padding:6px 8px 0 0;color:var(--ink)}
-.read .art{display:flex;justify-content:center;align-items:flex-start}
+.read .art{display:flex;justify-content:center;align-items:flex-end}
 .read .art img{max-width:100%;max-height:520px}
 .read .nav{display:flex;justify-content:space-between;margin-top:30px;border-top:1px solid var(--ink);padding-top:16px}
 .read .nav button{all:unset;cursor:pointer;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
@@ -345,6 +353,9 @@ footer a{text-decoration:none}
   .read .top{grid-template-columns:1fr}.read .art{order:-1}.read .art img{max-height:340px}
 }
 @media(max-width:560px){
+  .front .month{font-size:21vw}
+  .front .flip{gap:8px}
+  .front .flip a{font-size:12px;letter-spacing:.1em}
   .signs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .beat .more p,.beat .q{padding-left:0}
 }
@@ -386,14 +397,14 @@ footer a{text-decoration:none}
 
 <main>
 <section class="front">
-  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:42px;left:12%;top:24%">
-  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:30px;right:14%;top:56%">
-  <img class="deco hide-sm" src="/assets/press/sequins-silver-black.webp" alt="" style="width:clamp(80px,8vw,120px);right:6%;top:12%">
-  <img class="deco hide-sm" src="/assets/stamps/moon-phases.webp" alt="" style="width:clamp(40px,4vw,60px);left:5%;top:52%;opacity:.8">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:60px;left:7%;top:58%">
+  <img class="deco spin" src="/assets/journal/chrome-star-6.webp" alt="" style="width:48px;right:8%;top:72%">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(130px,14vw,210px);left:calc(50% - min(48vw,640px));top:clamp(260px,26vw,380px);transform:rotate(-20deg)">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver-black.webp" alt="" style="width:clamp(120px,13vw,190px);right:calc(50% - min(48vw,640px));top:clamp(20px,3vw,50px);transform:rotate(25deg)">
   <div class="wrap">
     <div class="pin"><b id="f-tag">In the sky right now</b></div>
     <div class="flip"><a id="prev" href="#">← <span></span></a><div class="month" id="f-month"></div><a id="next" href="#"><span></span> →</a></div>
-    <div class="year" id="f-year"></div>
+    <div><span class="year" id="f-year"></span></div>
     <h1 id="f-title"></h1>
     <p class="sum" id="f-sum"></p>
     <div class="jump"><a class="btn solid" href="#rising">Find your rising →</a><a class="btn" href="#story">The collective reading</a></div>
@@ -401,26 +412,28 @@ footer a{text-decoration:none}
 </section>
 
 <section class="dates" id="dates">
-  <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:34px;right:5%;top:20px">
+  <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:52px;right:5%;top:10px">
   <div class="wrap"><div class="sec-h rv"><h2 class="h2">Key Dates</h2><span class="label">Scroll →</span></div></div>
   <div class="line" id="line"></div>
-  <div class="wrap"><p class="tz label">All times Pacific (Los Angeles)</p></div>
+  <div class="wrap"><p class="tz label" style="text-align:center">All times Pacific (Los Angeles)</p></div>
 </section>
 
 <section class="story" id="story">
-  <img class="deco spin" src="/assets/journal/chrome-star-0.webp" alt="" style="width:38px;left:4%;top:60px">
+  <img class="deco spin" src="/assets/journal/chrome-star-0.webp" alt="" style="width:56px;left:3%;top:40px">
   <div class="wrap">
-    <div class="sec-h rv"><h2 class="h2">The Collective Reading</h2><span class="label">Tap a line to open it</span></div>
+    <div class="sec-h rv"><h2 class="h2">The Collective Reading</h2><span class="label">Click on a topic</span></div>
     <div class="grid">
-      <div class="aside rv"><p class="label kicker">What's going on</p><p class="kick" id="s-what" style="margin-top:14px"></p><p class="what" id="s-when"></p><img src="/assets/press/ophiuchus-engraving.webp" alt="" id="s-art"></div>
-      <ol class="beats" id="beats"></ol>
+      <div class="aside rv"><p class="label kicker">What's going on</p><p class="kick" id="s-what" style="margin-top:14px"></p><p class="what" id="s-when"></p><img alt="" id="s-art" hidden></div>
+      <div><div class="lead" id="s-lead"></div><ol class="beats" id="beats"></ol></div>
     </div>
   </div>
 </section>
 
 <section class="rising" id="rising">
-  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:36px;right:8%;top:40px">
-  <img class="deco hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(100px,10vw,150px);left:2%;bottom:4%">
+  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:54px;right:6%;top:20px">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-3.webp" alt="" style="width:clamp(44px,4.6vw,66px);left:3%;top:40px;transform:rotate(-12deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-5.webp" alt="" style="width:clamp(36px,3.6vw,52px);left:5%;bottom:8%;transform:rotate(14deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-8.webp" alt="" style="width:clamp(40px,4vw,58px);right:4%;bottom:14%">
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">By Your Rising</h2><span class="label">Your monthly forecast</span></div>
     <div class="signs" id="signs"></div>
@@ -429,16 +442,19 @@ footer a{text-decoration:none}
 </section>
 
 <section class="final" id="final">
-  <img class="deco" src="/assets/press/bow.webp" alt="" style="width:clamp(80px,9vw,120px);left:12%;top:12%;transform:rotate(-10deg)">
-  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:32px;right:16%;top:22%">
+  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(110px,12vw,170px);left:calc(50% - min(42vw,500px));top:18%;transform:rotate(-30deg)">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:50px;right:12%;bottom:18%">
   <div class="wrap rv"><p class="label kicker" style="justify-content:center">The takeaway</p><h2 class="h2" id="c-title" style="margin-top:12px"></h2><p id="c-body"></p><p class="by" id="c-by"></p></div>
 </section>
 <section class="news" id="newsletter">
-  <img class="deco hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(110px,12vw,170px);left:3%;bottom:6%;opacity:.9">
-  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:40px;left:9%;top:24%">
-  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:28px;left:14%;top:70%">
-  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:36px;right:8%;top:16%">
-  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:26px;right:13%;top:74%">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-2.webp" alt="" style="width:clamp(46px,5vw,70px);left:calc(50% - min(48vw,560px));top:18%;transform:rotate(-14deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-4.webp" alt="" style="width:clamp(34px,3.6vw,52px);left:calc(50% - min(44vw,520px));bottom:16%;transform:rotate(10deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-1.webp" alt="" style="width:clamp(40px,4.4vw,62px);right:calc(50% - min(48vw,560px));bottom:22%;transform:rotate(18deg)">
+  <img class="deco hide-sm" src="/assets/press/confetti-star-9.webp" alt="" style="width:clamp(30px,3vw,44px);right:calc(50% - min(44vw,510px));top:14%">
+  <img class="deco spin" src="/assets/journal/chrome-star-1.webp" alt="" style="width:58px;left:9%;top:24%">
+  <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:41px;left:14%;top:70%">
+  <img class="deco spin" src="/assets/journal/chrome-star-7.webp" alt="" style="width:52px;right:8%;top:16%">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:38px;right:13%;top:74%">
   <div class="wrap">
     <div class="sheet rv">
       <div class="tag"><b>The Monthly</b><span>On the first of each month, totally free.</span></div>
@@ -518,13 +534,17 @@ footer a{text-decoration:none}
   paras.forEach(function(p){ if(/^##\s/.test(p)||/^\[\[.*\]\]$/.test(p)) return;
     if(/^~\s/.test(p)){ if(cur) cur.q=p.replace(/^~\s*/,''); return; }
     var m=p.match(/^(.+?[.?!])(\s|$)([\s\S]*)$/); cur={h:m?m[1]:p, rest:m?m[3].trim():''}; beats.push(cur); });
+  /* Bri, 27 Nov: a short opening (a question and a quick answer) is the overarching idea, not a topic */
+  if(beats[0] && beats[0].rest.length<80){ var o=beats.shift(); document.getElementById('s-lead').innerHTML='<p class="lq">'+rich(o.h)+'</p>'+(o.rest?'<p class="la">'+rich(o.rest)+'</p>':''); }
+  if(P.storyArt){ var sa=document.getElementById('s-art'); sa.src='/assets/season/'+key+'/'+P.storyArt; sa.hidden=false; }
   document.getElementById('beats').innerHTML=beats.map(function(b,n){return '<li class="beat rv"><button type="button" aria-expanded="false"><span class="n">'+('0'+(n+1)).slice(-2)+'</span><span class="h">'+rich(b.h)+'</span><span class="pm" aria-hidden="true">+</span></button><div class="more"><div>'+(b.rest?'<p>'+rich(b.rest)+'</p>':'')+(b.q?'<span class="q">'+esc(b.q)+'</span>':'')+'</div></div></li>';}).join('');
   document.querySelectorAll('.beat button').forEach(function(b){ b.addEventListener('click',function(){ var li=b.parentNode, on=li.hasAttribute('open-b'); if(on) li.removeAttribute('open-b'); else li.setAttribute('open-b',''); b.setAttribute('aria-expanded',!on); }); });
-  if(beats[0]) document.querySelector('.beat').setAttribute('open-b','');
 
   /* rising signs */
   var SIGNS='aries taurus gemini cancer leo virgo libra scorpio sagittarius capricorn aquarius pisces'.split(' ');
   var NAMES='Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces'.split(' ');
+  var EL=['fire','earth','air','water'], ELN={fire:'Fire',earth:'Earth',air:'Air',water:'Water'};
+  function orb(i){var e=EL[i%4];return '<span class="orb el-'+e+'" title="'+ELN[e]+' sign" aria-label="'+ELN[e]+' sign"></span>';}
   var NB=[[689,717,16,33,66,36,1],[685,642,28,32,52,44,2],[666,637,18,35,68,33,3],[760,708,15,27,53,52,4],[865,795,28,26,50,50,5],[670,900,22,37,57,49,6],[731,724,29,31,56,54,7],[656,753,24,24,66,40,8],[843,900,14,34,64,44,9],[900,890,15,34,60,44,10],[900,791,23,12,70,64,15],[900,684,27,36,54,46,12]];
   function art(s,i){ var c=(M.signs||{})[s]||{}, q=c.quote||{};
     if(q.img) return '<img class="quote" src="/assets/season/'+key+'/'+esc(q.img)+'" alt="'+esc(plain(q.text))+'" loading="lazy">';
@@ -532,7 +552,7 @@ footer a{text-decoration:none}
       return '<div class="pad" style="--ar:'+n[0]+'/'+n[1]+';width:'+Math.min(100,125*n[0]/n[1])+'%"><img src="/assets/notes/note-'+no+'.webp" alt="" loading="lazy"><div class="in" style="left:'+n[2]+'%;top:'+n[3]+'%;width:'+n[4]+'%;height:'+n[5]+'%"><span class="k">Remember</span><span class="t">'+esc(c.note)+'</span></div></div>'; }
     return ''; }
   document.getElementById('signs').innerHTML=SIGNS.map(function(s,i){ var c=(M.signs||{})[s]||{};
-    return '<button type="button" id="'+s+'" data-i="'+i+'" class="rv"><div class="q">'+art(s,i)+'</div><div class="sign"><h3>'+NAMES[i]+'</h3><span class="label">Rising →</span></div>'+(c.teaser?'<p class="teaser">'+esc(plain(c.teaser))+'</p>':'')+'</button>'; }).join('');
+    return '<button type="button" id="'+s+'" data-i="'+i+'" class="rv"><div class="q">'+art(s,i)+'</div><div class="sign"><h3>'+orb(i)+NAMES[i]+'</h3><span class="label">Rising →</span></div>'+(c.teaser?'<p class="teaser">'+esc(plain(c.teaser))+'</p>':'')+'</button>'; }).join('');
   function fit(){ document.querySelectorAll('.pad .in').forEach(function(box){ var t=box.querySelector('.t'), fs=26; t.style.fontSize=fs+'px';
     while(fs>10 && (box.scrollHeight>box.clientHeight+1 || t.scrollWidth>box.clientWidth+1)){ fs-=1; t.style.fontSize=fs+'px'; } }); }
   addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
@@ -541,7 +561,7 @@ footer a{text-decoration:none}
   var wrap=document.createElement('div'); wrap.className='sheet-wrap'; wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); document.body.appendChild(wrap);
   var last=null;
   function openSign(i){ var s=SIGNS[i], c=(M.signs||{})[s]||{}, ps=String(c.body||'').split(/\n\s*\n/).filter(Boolean);
-    wrap.innerHTML='<article class="read"><button class="x" type="button">Close ✕</button><div class="top"><div><div class="ftag"><b>'+NAMES[i]+' Rising</b></div><h2 class="h2">'+MON[mi]+'</h2><h3>'+rich(c.title||c.teaser||'')+'</h3>'+
+    wrap.innerHTML='<article class="read"><button class="x" type="button">Close ✕</button><div class="top"><div><div class="ftag"><b>'+orb(i)+NAMES[i]+' Rising</b></div><h2 class="h2">'+MON[mi]+'</h2><h3>'+rich(c.title||c.teaser||'')+'</h3>'+
       '<div class="body">'+ps.map(function(p){return '<p>'+rich(p.trim())+'</p>'}).join('')+'</div></div><div class="art">'+art(s,i)+'</div></div>'+
       '<div class="nav"><button type="button" data-go="'+((i+11)%12)+'">← '+NAMES[(i+11)%12]+'</button><button type="button" data-go="'+((i+1)%12)+'">'+NAMES[(i+1)%12]+' →</button></div></article>';
     wrap.classList.add('on'); document.documentElement.style.overflow='hidden'; wrap.scrollTop=0; fit();
