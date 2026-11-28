@@ -1,0 +1,231 @@
+"""Bri, 28 Nov 2026: the About page (/about/), in the new style.
+
+Three beats: About Bri (her own words from the old homepage, verbatim), Follow along (Instagram, LinkedIn),
+and The Serpent Bearer (what Ophiuchus is and why Ophi is named after it), then the newsletter and closing band.
+Header, newsletter, closing band, footer and the shared scripts are taken from draft-home so the pages stay alike.
+Run: python3 tools/drafts/make_about.py && python3 build.py
+"""
+import re, os, sys, html as H_
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spill import spill
+ROOT = '/home/claude/ophi-site/'
+H = open(ROOT + 'draft-home/index.html').read()
+style = re.search(r'<style>(.*?)</style>', H, re.S).group(1)
+header = re.search(r'(<header class="mast">.*?<audio id="tune"[^>]*></audio>)', H, re.S).group(1)
+news = re.search(r'(<section class="news" id="newsletter">.*?</section>)', H, re.S).group(1)
+close = re.search(r'(<section class="close">.*?</section>)', H, re.S).group(1)
+footer = re.search(r'(<footer>.*?</footer>\n<div class="glow"[^>]*></div>)', H, re.S).group(1)
+cursor = re.search(r'(  /\* silver stars turn only while.*?)  /\* reveal \*/', H, re.S).group(1)
+reveal = re.search(r'(  /\* reveal \*/.*?)\n\}\)\(\);', H, re.S).group(1)
+ticker = re.search(r'(  /\* ticker \*/.*?)  /\* this season:', H, re.S).group(1)
+seqjs = re.search(r'(  /\* Bri, 27 Nov: sequins drift apart.*?go\(\); \}\);\n)', H, re.S).group(1)
+e = H_.escape
+
+IG = 'https://www.instagram.com/brigodard/'
+LI = 'https://www.linkedin.com/in/bri-godard-15874915a/'
+
+# Bri's own words (old homepage "About Bri" and "Why Ophi?"), word for word
+BRI = ["I've been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I've always had my hands in many creative pots, chasing one idea, vision, or fascination after another.",
+       "But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.",
+       "I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me."]
+WHY = "While it doesn't belong to astrology's traditional twelve zodiac signs, I like what it represents: there's always more to the story than what we first see. And sometimes, the most interesting discoveries come from what's been overlooked for too long."
+
+# Claude's draft for the Ophiuchus story (for Bri to edit): number, title, body, closing line
+BEATS = [
+ ('01', 'The thirteenth.', "The Sun passes through Ophiuchus every year, from about November 29 to December 17, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn't fit.", 'Left out, never gone.'),
+ ('02', 'The healer.', "In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.", 'Too good at his job.'),
+ ('03', 'The symbol.', "His staff, a single snake wrapped around a rod, is still the symbol of medicine. You've probably seen it on an ambulance this week.", 'Healing, hiding in plain sight.'),
+ ('04', 'Why Ophi.', WHY, ''),
+]
+
+CSS = r'''
+/* ================= ABOUT (Bri, 28 Nov 2026) ================= */
+.fly{will-change:transform}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.sec-h h2{font-size:clamp(42px,5.6vw,76px)}
+.sec-h .label{color:var(--pencil)}
+
+/* 1. About Bri */
+.abri{position:relative;padding:clamp(50px,7vw,100px) 0 clamp(50px,7vw,90px);overflow:hidden}
+.abri .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,6vw,96px);align-items:center}
+.abri .pics{position:relative;aspect-ratio:4/5}
+.abri .pics > img{position:absolute;height:auto}
+.abri .print{position:absolute;left:12%;top:8%;width:68%;transform:rotate(-3deg);transition:transform .6s var(--ease);z-index:2}
+.abri .print:hover{transform:rotate(-1deg) scale(1.03)}
+.abri .print img.ph{width:100%;height:auto;aspect-ratio:880/1100;object-fit:cover;filter:grayscale(1) contrast(1.05);border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
+.abri .print .clip{position:absolute;width:24%;left:38%;top:-11%;z-index:3}
+.abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(5deg);transition:transform .5s var(--ease)}
+.abri .note:hover{transform:rotate(1deg) translateY(-6px)}
+.abri .note img{width:100%;height:auto}
+.abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:#2b2927;font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
+.abri .note .pin{position:absolute;width:22%;left:6%;top:6%}
+.abri h1{font-family:var(--title);font-weight:400;font-size:clamp(76px,11vw,168px);line-height:.85;letter-spacing:-.04em;margin-top:16px}
+.abri .lede{font-family:var(--title);font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin-top:26px;max-width:24ch;text-wrap:balance}
+.abri .lede em{font-style:normal;background:linear-gradient(transparent 58%,rgba(239,83,52,.55) 58%,rgba(239,83,52,.55) 90%,transparent 90%)}
+.abri p.b{color:var(--pencil);margin-top:16px;max-width:50ch}
+.abri .sign{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,36px);margin-top:22px}
+.lace-strip{display:block;width:min(70vw,640px);height:auto;margin:0 auto;opacity:.7}
+
+/* 2. Follow along */
+.follow{position:relative;padding:clamp(60px,8vw,120px) 0;text-align:center;overflow:hidden}
+.follow .handle{display:inline-block;font-family:var(--title);font-weight:400;font-size:clamp(58px,11.5vw,176px);line-height:.9;letter-spacing:-.035em;text-decoration:none;margin-top:18px;white-space:nowrap}
+.follow .handle i{display:inline-block;font-style:normal;transition:transform .45s var(--ease),color .3s}
+.follow .handle:hover i,.follow .handle:focus-visible i{transform:translateY(-.08em) rotate(var(--t,-4deg));color:var(--red)}
+.follow .handle:hover i:nth-child(odd){--t:4deg}
+.follow .handle i{transition-delay:calc(var(--n) * 28ms)}
+.follow .sub{max-width:40ch;margin:20px auto 0;color:var(--pencil)}
+.follow .row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.follow .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* 3. The Serpent Bearer */
+.serpent{position:relative;padding:clamp(60px,8vw,110px) 0 clamp(40px,5vw,70px)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,6vw,90px);margin-top:clamp(36px,5vw,60px);align-items:start}
+.splate{position:sticky;top:clamp(30px,8vh,90px)}
+.splate .print{position:relative;transform:rotate(-2deg);transition:transform .6s var(--ease)}
+.splate .print:hover{transform:rotate(0) scale(1.02)}
+.splate .print img.pl{width:100%;height:auto;border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
+.splate .print .tp{position:absolute;width:28%;left:36%;top:-7%;transform:rotate(-4deg)}
+.splate .cap{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.splate .cap .label{color:var(--pencil)}
+.now{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 16px 10px;border:1.5px solid var(--ink);font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--card);transform:rotate(-1.5deg)}
+.now .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
+.now.live .dot{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.35}}
+.beats-s{list-style:none;display:flex;flex-direction:column;gap:clamp(70px,13vh,150px);padding:clamp(10px,4vh,50px) 0 clamp(30px,10vh,110px)}
+.beat-s{position:relative;transition:opacity .6s var(--ease)}
+.beat-s .n{font-family:var(--label);font-size:11px;letter-spacing:.16em;color:var(--red)}
+.beat-s h3{font-family:var(--title);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:8px}
+.beat-s p{margin-top:16px;color:var(--pencil);max-width:46ch}
+.beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:14px}
+.beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
+@media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
+.sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center}
+.sq p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
+.sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
+.sq .sub{max-width:44ch;margin:26px auto 0;color:var(--pencil)}
+.sq .btn{margin-top:26px}
+@media(max-width:900px){
+  .abri .grid,.sgrid{grid-template-columns:1fr}
+  .abri .pics{max-width:460px;width:100%;margin:0 auto}
+  .splate{position:relative;top:auto;max-width:520px;margin:0 auto}
+  .beats-s{gap:56px;padding-top:10px}
+  .follow .handle{font-size:clamp(46px,15vw,90px)}
+}
+'''
+
+handle = ''.join(f'<i style="--n:{i}">{c}</i>' for i, c in enumerate('@brigodard'))
+IGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>'
+LISVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>'
+
+MAIN = f'''
+<main>
+<section class="abri" id="bri">
+  <img class="deco spin hide-sm" src="/assets/journal/moon-star.webp" alt="" style="width:clamp(70px,7vw,110px);right:4%;top:7%">
+  <div class="wrap grid">
+    <div class="pics rv">
+      <img class="fly" src="/assets/press/gemini-constellation.webp" alt="" style="left:-6%;top:-2%;width:62%;opacity:.8;z-index:1">
+      <div class="print"><img class="clip" src="/assets/cork/binder-gold.webp" alt=""><img class="ph" src="/assets/bri-portrait.webp" width="880" height="1100" alt="Bri, the astrologer behind Ophi: a black-and-white portrait."></div>
+      <div class="note fly"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
+      SPILLBRI
+    </div>
+    <div class="rv">
+      <p class="label kicker">From the editor ✦ About</p>
+      <h1>About Bri.</h1>
+      <p class="lede">Ophi is <em>Awakening Astrology</em> for the curious, the questioning, the daring, and anyone standing at the edge of a new chapter.</p>
+      {''.join(f'<p class="b">{e(t)}</p>' for t in BRI)}
+      <p class="sign">This is Ophi by Bri.</p>
+    </div>
+  </div>
+</section>
+
+<img class="lace-strip" src="/assets/eph/lace-trim-ink.webp" alt="" aria-hidden="true">
+
+<section class="follow" id="follow">
+  <img class="deco fly hide-sm" src="/assets/press/red-sparkles.webp" alt="" style="width:clamp(70px,7vw,110px);left:calc(50% - min(46vw,560px));top:22%;transform:rotate(-12deg)">
+  <img class="deco fly hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(130px,13vw,200px);right:calc(50% - min(48vw,600px));top:44%">
+  <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:44px;right:18%;top:12%">
+  <div class="wrap rv">
+    <p class="label kicker" style="justify-content:center">Off the page ✦ Follow along</p>
+    <a class="handle" href="{IG}" target="_blank" rel="noopener" aria-label="Follow @brigodard on Instagram">{handle}</a>
+    <p class="sub">Come say hi on Instagram. DMs are open.</p>
+    <div class="row">
+      <a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Instagram</a>
+      <a class="btn" href="{LI}" target="_blank" rel="noopener">{LISVG}LinkedIn</a>
+      <a class="btn" href="#newsletter">The newsletter ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="serpent" id="ophiuchus">
+  <img class="deco spin hide-sm" src="/assets/journal/chrome-star-5.webp" alt="" style="width:50px;left:3%;top:120px">
+  <div class="wrap">
+    <div class="sec-h rv"><h2 class="h2">The Serpent Bearer</h2><span class="label">Our namesake</span></div>
+    <div class="sgrid">
+      <figure class="splate rv">
+        <div class="print"><img class="pl" src="/assets/ophiuchus-plate.webp" width="820" height="462" alt="Old star-atlas illustration of Ophiuchus: a figure holding a long serpent, surrounded by stars."><img class="tp" src="/assets/eph/tape-x.webp" alt=""></div>
+        <figcaption class="cap"><span class="label">Ophiuchus</span><span class="label">oh-fee-YOO-kus</span></figcaption>
+        <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun visits Nov 29 to Dec 17</span></p>
+      </figure>
+      <ol class="beats-s">
+        {''.join(f'<li class="beat-s rv"><span class="n">{n}</span><h3>{e(t)}</h3><p>{e(b)}</p>{f'<p class="end">{e(c)}</p>' if c else ''}</li>' for n,t,b,c in BEATS)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sq">
+  SPILLQ
+  <div class="wrap rv">
+    <p class="k">Ophiuchus asks us to remember:</p>
+    <blockquote>There is always more to the story.</blockquote>
+    <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
+    <a class="btn solid" href="/draft-chart/">Find it in your chart →</a>
+  </div>
+</section>
+''' + news + '\n' + close + '\n</main>\n'
+MAIN = MAIN.replace('SPILLBRI', spill('sequins-silver-black', 'width:26%;left:2%;bottom:2%', 'hide-sm'))
+MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:clamp(180px,15vw,260px);left:max(16px,calc(50% - 700px));top:12%;transform:rotate(18deg)', 'hide-sm', ' data-gather'))
+
+SCRIPT = r'''
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+''' + ticker + r'''
+  var tune=document.getElementById('tune'), mb=document.getElementById('music');
+  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
+  /* collage travels in from an outer ring as each section scrolls into view (same as How It Works) */
+  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
+  pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
+  function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
+      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
+      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
+  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
+      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
+  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  /* the Serpent Bearer: the beat in the middle of the screen is read, the others rest */
+  var bs=[].slice.call(document.querySelectorAll('.beat-s'));
+  function mark(){ var mid=innerHeight*.5,best=null,bd=1e9; bs.forEach(function(b){var r=b.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=b;}}); bs.forEach(function(b){b.classList.toggle('on',b===best);}); }
+  addEventListener('scroll',mark,{passive:true}); addEventListener('resize',mark); mark();
+  /* is the Sun in Ophiuchus right now? (Los Angeles date; about Nov 29 to Dec 17) */
+  try{ var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'numeric',day:'numeric'}).formatToParts(new Date()),mo=0,dy=0;
+    p.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')dy=+x.value;});
+    var s=document.getElementById('sunnow'),t=s.querySelector('span:last-child');
+    if((mo===11&&dy>=29)||(mo===12&&dy<=17)){s.classList.add('live');t.textContent='The Sun is in Ophiuchus right now';}
+    else if(mo===11&&dy===28){s.classList.add('live');t.textContent='The Sun arrives in Ophiuchus tomorrow';}
+  }catch(err){}
+''' + seqjs + cursor + reveal + '\n})();\n</script>'
+
+page = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n'
+        '<title>About Bri and Ophiuchus | Ophi by Bri</title>\n'
+        '<meta name="description" content="Meet Bri, the astrologer behind Ophi by Bri, and the story of Ophiuchus, the Serpent Bearer and thirteenth constellation Ophi is named after.">\n'
+        '<link rel="canonical" href="https://ophibybri.com/about/">\n'
+        '<meta property="og:title" content="About Bri and Ophiuchus | Ophi by Bri">\n'
+        '<meta property="og:description" content="Meet Bri, and the story of Ophiuchus, the Serpent Bearer Ophi is named after.">\n'
+        '<meta property="og:url" content="https://ophibybri.com/about/">\n<meta property="og:type" content="website">\n'
+        '<link rel="icon" href="/assets/favicon.png">\n<!-- Bri, 28 Nov 2026: About page in the new style. -->\n'
+        '<style>' + style + CSS + '</style>\n</head>\n<body>\n\n' + header + '\n' + MAIN + '\n' + footer +
+        '\n<div class="draftnote label">Draft About, not live</div>\n' + SCRIPT + '\n</body>\n</html>\n')
+page = page.replace('href="/about/">About</a>', 'href="/draft-about/" aria-current="page">About</a>')
+os.makedirs(ROOT + 'draft-about', exist_ok=True)
+open(ROOT + 'draft-about/index.html', 'w').write(page); print(len(page))

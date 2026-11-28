@@ -46,7 +46,7 @@ PAGES = {
 NOINDEX = {'rituals/index.html', '404.html'}
 # Pages listed in sitemap.xml (the This Season archive pages are added by the build).
 OG_IMAGE = '/assets/og/ophi-share.jpg'   # 1200x630 link preview (tools/og_image.js)
-SITEMAP = ['index.html', 'readings/index.html', 'book/index.html', 'this-season/index.html', 'chart/index.html', 'privacy/index.html']
+SITEMAP = ['index.html', 'readings/index.html', 'book/index.html', 'this-season/index.html', 'chart/index.html', 'about/index.html', 'privacy/index.html']
 
 # Shelved pages: kept in src/ exactly as designed, but not published or linked anywhere.
 # To bring one back, take it out of this set and run the build: its page, menu entry, footer link,

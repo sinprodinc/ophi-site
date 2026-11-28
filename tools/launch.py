@@ -17,9 +17,10 @@ PAGES = {                       # draft folder -> published file
     'draft-book':   'book/index.html',
     'draft-chart':  'chart/index.html',
     'draft-season': 'this-season/index.html',
+    'draft-about':  'about/index.html',      # Bri, 28 Nov 2026
 }
 PATHS = {'/draft-home/': '/', '/draft-how/': '/readings/', '/draft-book/': '/book/',
-         '/draft-chart/': '/chart/', '/draft-season/': '/this-season/'}
+         '/draft-chart/': '/chart/', '/draft-season/': '/this-season/', '/draft-about/': '/about/'}
 FORM_ID = '246a440a-d889-11f1-b4fe-036fb995253d'   # EmailOctopus form "Basic"
 
 # Search tags carried over from the old page at the same address.
