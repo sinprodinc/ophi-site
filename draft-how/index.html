@@ -296,9 +296,9 @@ footer a{text-decoration:none}
 .big-q blockquote em{font-style:italic}
 .big-q .sub{max-width:52ch;margin:24px auto 0;color:var(--pencil)}
 .helps{position:relative;padding:clamp(50px,7vw,100px) 0;overflow:hidden}
-.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,4vw,60px) clamp(30px,5vw,80px);margin-top:clamp(30px,4vw,50px)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(56px,6vw,90px) clamp(30px,5vw,80px);margin-top:clamp(30px,4vw,50px)}
 .clip{position:relative;padding:clamp(26px,3vw,40px) clamp(22px,3vw,36px)}
-.clip > .paper{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 12px 18px rgba(22,19,16,.14))}
+.clip > .paper{position:absolute;top:0;left:0;right:0;z-index:0;width:100%;height:var(--ph,100%);object-fit:fill;filter:drop-shadow(0 12px 18px rgba(22,19,16,.14))}
 .clip > .tp{position:absolute;z-index:0;width:80px;top:-26px;left:-22px;transform:rotate(-38deg)}
 .clip > *:not(.paper):not(.tp){position:relative;z-index:1}
 .clip .n{font-family:var(--label);font-size:11px;letter-spacing:.16em;color:var(--red)}
@@ -427,7 +427,7 @@ footer a{text-decoration:none}
 <section class="helps">
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">How a Reading Can Help</h2><span class="label">From the editor's board</span></div>
-    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">Sometimes, you just need a place to talk things through.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Once you understand why you move through life the way you do, autopilot doesn&#x27;t feel quite so automatic anymore.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in your way. You don&#x27;t have to fix every contradiction to learn how to work with them.</p></details></div></div>
+    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">Sometimes, you just need a place to talk things through.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Once you understand why you move through life the way you do, autopilot doesn&#x27;t feel quite so automatic anymore.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in your way.</p></details></div></div>
   </div>
   <img class="divide fly" src="/assets/press/newsprint-strip-long.webp" alt="" aria-hidden="true">
 </section>
@@ -547,6 +547,14 @@ footer a{text-decoration:none}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
 })();
+</script><script>
+/* Bri, 27 Nov 2026: the torn paper keeps its shape. "Read more" just shows the text; the paper only scales with the page. */
+(function(){var cl=[].slice.call(document.querySelectorAll('.clip'));
+  function fit(){cl.forEach(function(c){var d=c.querySelector('details'),w=c.offsetWidth;
+    if(!d||!d.open){c._r=c.offsetHeight/w;} c.style.setProperty('--ph',Math.round(w*(c._r||0.6))+'px');});}
+  addEventListener('resize',fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit); fit();
+})();
 </script>
+
 </body>
 </html>
