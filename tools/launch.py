@@ -47,7 +47,22 @@ NEWS_CSS = ('<style>/* newsletter: the real EmailOctopus form inside the new pap
             'html body .news .ophi-signup .su-form.su-form.su-form [class*="_placeholder_"]{color:rgba(245,241,232,.55)!important}'
             'html body .news .ophi-signup .su-form.su-form.su-form [class*="_content_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_chevron_"]{color:#f5f1e8!important}'
             'html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [role=combobox]:focus [class*="_select-input_"],html body .news .ophi-signup .su-form.su-form.su-form [role=combobox][aria-expanded=true] [class*="_select-input_"]{background-color:#161310!important}'
+            # Bri, 28 Nov: breathing room around the legal line; no graphics on or near it
+            '.news img.deco[style*="top:70%"],.news img.deco[style*="top:74%"]{display:none!important}'
+            '@media(max-width:1100px){.news img.deco[style*="bottom:"]{display:none!important}}'
+            '.news .ophi-signup .su-legal{position:relative;z-index:5;margin:22px auto 0!important;padding:12px 8px;max-width:52ch}'
+            '.news .fine{position:relative;z-index:5;padding:6px 8px 0}'
             '</style>')
+
+NEWS_JS = ('<script>/* Bri, 28 Nov 2026: ophibybri.com/#newsletter lands on the sign-up, and the address shows #newsletter while you are there */'
+           '(function(){var n=document.getElementById("newsletter");if(!n||!window.history||!history.replaceState)return;'
+           'function land(){if(location.hash==="#newsletter")n.scrollIntoView({block:"start"});}'
+           'if(location.hash==="#newsletter"){addEventListener("load",function(){land();setTimeout(land,900);setTimeout(land,2200);});}'
+           'var base=location.pathname+location.search;'
+           'if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){'
+           'if(e.isIntersecting&&e.intersectionRatio>=.35){if(location.hash!=="#newsletter")history.replaceState(history.state,"",base+"#newsletter");}'
+           'else if(location.hash==="#newsletter"){history.replaceState(history.state,"",base);}});},{threshold:[0,.35,.6]}).observe(n);}'
+           '})();</script>')
 
 
 def news_form(v):
@@ -84,6 +99,7 @@ def run(root):
         if mock.search(new):
             new = mock.sub(lambda m: news_form(v), new, count=1)
             new = new.replace('</head>', NEWS_CSS + '\n</head>', 1)
+            new = new.replace('</body>', NEWS_JS + '\n</body>', 1)
         assert 'Draft: not connected yet' not in new, draft + ': mock form left'
         assert 'draftnote"' not in new and 'not live<' not in new, draft + ': draft label left'
         assert '/draft-' not in new, draft + ': draft link left'

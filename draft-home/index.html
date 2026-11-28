@@ -130,6 +130,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 /* ---------- ophiuchus ---------- */
 .ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,30px);overflow:hidden}
 .ophi .stage{position:relative;max-width:1480px;margin:0 auto;height:clamp(700px,78vw,1040px)}
+.ophi img.pc{height:auto!important;max-height:none;flex:none;object-fit:contain}   /* Bri, 28 Nov: graphics only ever scale, never squash */
 .pc{position:absolute;will-change:transform}
 .ophi h2{position:absolute;z-index:4;left:48%;top:13%;font-size:clamp(64px,9vw,128px);letter-spacing:-.035em;line-height:.9}
 .tag{position:absolute;z-index:5;display:inline-flex;flex-direction:column;align-items:flex-start;cursor:default}
@@ -156,6 +157,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .card .front .art{flex:0 0 auto;height:28%;width:70%;display:flex;align-items:center;justify-content:center}
 .card .front .art img{max-height:100%;max-width:100%;object-fit:contain}
 .card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1}
+.card{height:clamp(224px,28.8vw,361.6px);flex:none;align-self:flex-start}
+.card .front .art,.card .front h3{flex:none}
+.card .front p{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
 .card .front p{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--pencil);text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;width:100%}
 .pull .again{margin-top:34px;opacity:0;transition:opacity .4s}
 .pull.done .again{opacity:1}
@@ -233,9 +237,12 @@ footer a{text-decoration:none}
 }
 @media(max-width:900px){
   .masthead nav a,.masthead nav button{font-size:12px}
-  .toc{grid-template-columns:repeat(2,1fr)}
   .season .top{grid-template-columns:1fr}
   .news form{grid-template-columns:1fr 1fr}
+}
+/* Bri, 28 Nov 2026: tablets keep the full design, scaled down; the stacked layouts start at phone size */
+@media(max-width:640px){
+  .toc{grid-template-columns:repeat(2,1fr)}
   .ophi .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 var(--pad)}
   .ophi .pc,.ophi h2,.ophi .tag{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto}
   .ophi .eng,.ophi h2{z-index:3}
@@ -247,6 +254,7 @@ footer a{text-decoration:none}
   .ophi .hide-sm{display:none}
   .ophi .eng{width:min(360px,80vw)!important}
 }
+
 @media(max-width:700px){
   .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
   .masthead h1{grid-column:1 / -1;grid-row:2}
@@ -254,7 +262,7 @@ footer a{text-decoration:none}
 }
 @media(max-width:560px){
   .masthead nav a,.masthead nav button{font-size:11.5px}
-  .card{width:40vw;aspect-ratio:5/9}
+  .card{width:40vw;aspect-ratio:5/9;height:72vw}
   .card .front{padding:14px 10px;gap:7px}
   .hide-sm{display:none}
   .d-near{display:none}
@@ -489,10 +497,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
   /* the paper pieces drift in from outside as the Ophiuchus section scrolls into view */
   var pcs=[].slice.call(document.querySelectorAll('.ophi .pc')), stage=document.querySelector('.ophi .stage');
-  function drift(){ if(reduce||window.innerWidth<=900){pcs.forEach(function(p){p.style.transform='';p.style.opacity='';});return;}
+  function drift(){ if(reduce||window.innerWidth<=640){pcs.forEach(function(p){p.style.transform='';p.style.opacity='';});return;}
     var r=stage.getBoundingClientRect(), vh=window.innerHeight, t=(vh-r.top)/(vh*.85); t=Math.max(0,Math.min(1,t)); var e=1-Math.pow(1-t,3);
     pcs.forEach(function(p){var f=(p.getAttribute('data-from')||'0,0,0').split(',').map(Number), k=1-e;
-      p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=.35+.65*e;}); }
+      p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=Math.min(1,e*1.6);}); }
   window.addEventListener('scroll',drift,{passive:true}); window.addEventListener('resize',drift); drift();
 
 

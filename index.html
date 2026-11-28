@@ -129,6 +129,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 /* ---------- ophiuchus ---------- */
 .ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,30px);overflow:hidden}
 .ophi .stage{position:relative;max-width:1480px;margin:0 auto;height:clamp(700px,78vw,1040px)}
+.ophi img.pc{height:auto!important;max-height:none;flex:none;object-fit:contain}   /* Bri, 28 Nov: graphics only ever scale, never squash */
 .pc{position:absolute;will-change:transform}
 .ophi h2{position:absolute;z-index:4;left:48%;top:13%;font-size:clamp(64px,9vw,128px);letter-spacing:-.035em;line-height:.9}
 .tag{position:absolute;z-index:5;display:inline-flex;flex-direction:column;align-items:flex-start;cursor:default}
@@ -155,6 +156,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .card .front .art{flex:0 0 auto;height:28%;width:70%;display:flex;align-items:center;justify-content:center}
 .card .front .art img{max-height:100%;max-width:100%;object-fit:contain}
 .card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1}
+.card{height:clamp(224px,28.8vw,361.6px);flex:none;align-self:flex-start}
+.card .front .art,.card .front h3{flex:none}
+.card .front p{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
 .card .front p{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--pencil);text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;width:100%}
 .pull .again{margin-top:34px;opacity:0;transition:opacity .4s}
 .pull.done .again{opacity:1}
@@ -232,9 +236,12 @@ footer a{text-decoration:none}
 }
 @media(max-width:900px){
   .masthead nav a,.masthead nav button{font-size:12px}
-  .toc{grid-template-columns:repeat(2,1fr)}
   .season .top{grid-template-columns:1fr}
   .news form{grid-template-columns:1fr 1fr}
+}
+/* Bri, 28 Nov 2026: tablets keep the full design, scaled down; the stacked layouts start at phone size */
+@media(max-width:640px){
+  .toc{grid-template-columns:repeat(2,1fr)}
   .ophi .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 var(--pad)}
   .ophi .pc,.ophi h2,.ophi .tag{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto}
   .ophi .eng,.ophi h2{z-index:3}
@@ -246,6 +253,7 @@ footer a{text-decoration:none}
   .ophi .hide-sm{display:none}
   .ophi .eng{width:min(360px,80vw)!important}
 }
+
 @media(max-width:700px){
   .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
   .masthead h1{grid-column:1 / -1;grid-row:2}
@@ -253,7 +261,7 @@ footer a{text-decoration:none}
 }
 @media(max-width:560px){
   .masthead nav a,.masthead nav button{font-size:11.5px}
-  .card{width:40vw;aspect-ratio:5/9}
+  .card{width:40vw;aspect-ratio:5/9;height:72vw}
   .card .front{padding:14px 10px;gap:7px}
   .hide-sm{display:none}
   .d-near{display:none}
@@ -283,7 +291,7 @@ footer a{text-decoration:none}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://ophibybri.com/#bri", "name": "Bri Godard", "jobTitle": "Astrologer", "url": "https://ophibybri.com/", "image": "https://ophibybri.com/assets/bri-portrait.webp", "worksFor": {"@id": "https://ophibybri.com/#ophi"}, "sameAs": ["https://www.instagram.com/brigodard/", "https://www.linkedin.com/in/bri-godard-15874915a/"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://ophibybri.com/#ophi", "name": "Ophi by Bri", "slogan": "Awakening Astrology", "url": "https://ophibybri.com/", "logo": "https://ophibybri.com/assets/apple-touch-icon.png", "image": "https://ophibybri.com/assets/og/ophi-share.jpg", "founder": {"@id": "https://ophibybri.com/#bri"}, "areaServed": ["Canada", "Worldwide (online)"], "priceRange": "$69 to $109 CAD", "sameAs": ["https://www.instagram.com/brigodard/"]}</script>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<style>/* newsletter: the real EmailOctopus form inside the new paper sheet */.news .ophi-signup{width:100%;margin:6px 0 0}.news .ophi-signup .su-card{display:block;padding:0;background:none;border:0;box-shadow:none}.news .ophi-signup .su-legal{margin-top:10px;font-size:10.5px}.news .ophi-signup{z-index:3}html body .news .ophi-signup .su-form.su-form.su-form input.form-control,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"]{background-color:#161310!important;color:#f5f1e8!important;border-color:#161310!important;caret-color:#ef5334!important;color-scheme:dark}html body .news .ophi-signup .su-form.su-form.su-form input.form-control::placeholder,html body .news .ophi-signup .su-form.su-form.su-form [class*="_search_"]::placeholder{color:rgba(245,241,232,.55)!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] *{color:#f5f1e8!important;caret-color:#ef5334!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] svg,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-wrapper_"] svg{color:#f5f1e8!important;stroke:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form input[class*="_search_"]{background:transparent!important;color:#f5f1e8!important;caret-color:#ef5334!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_options_"]{background:#161310!important;border-color:#161310!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]{background:#161310!important;color:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"][class*="_highlight_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]:hover{background:#2e2924!important;color:#fff!important}html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [class*="_focus_"] [class*="_select-input_"]{outline:2px solid #ef5334!important;outline-offset:2px}html body .news .ophi-signup .su-form.su-form.su-form [class*="_placeholder_"]{color:rgba(245,241,232,.55)!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_content_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_chevron_"]{color:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [role=combobox]:focus [class*="_select-input_"],html body .news .ophi-signup .su-form.su-form.su-form [role=combobox][aria-expanded=true] [class*="_select-input_"]{background-color:#161310!important}</style>
+<style>/* newsletter: the real EmailOctopus form inside the new paper sheet */.news .ophi-signup{width:100%;margin:6px 0 0}.news .ophi-signup .su-card{display:block;padding:0;background:none;border:0;box-shadow:none}.news .ophi-signup .su-legal{margin-top:10px;font-size:10.5px}.news .ophi-signup{z-index:3}html body .news .ophi-signup .su-form.su-form.su-form input.form-control,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"]{background-color:#161310!important;color:#f5f1e8!important;border-color:#161310!important;caret-color:#ef5334!important;color-scheme:dark}html body .news .ophi-signup .su-form.su-form.su-form input.form-control::placeholder,html body .news .ophi-signup .su-form.su-form.su-form [class*="_search_"]::placeholder{color:rgba(245,241,232,.55)!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] *{color:#f5f1e8!important;caret-color:#ef5334!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] svg,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-wrapper_"] svg{color:#f5f1e8!important;stroke:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form input[class*="_search_"]{background:transparent!important;color:#f5f1e8!important;caret-color:#ef5334!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_options_"]{background:#161310!important;border-color:#161310!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]{background:#161310!important;color:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"][class*="_highlight_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]:hover{background:#2e2924!important;color:#fff!important}html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [class*="_focus_"] [class*="_select-input_"]{outline:2px solid #ef5334!important;outline-offset:2px}html body .news .ophi-signup .su-form.su-form.su-form [class*="_placeholder_"]{color:rgba(245,241,232,.55)!important}html body .news .ophi-signup .su-form.su-form.su-form [class*="_content_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_chevron_"]{color:#f5f1e8!important}html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [role=combobox]:focus [class*="_select-input_"],html body .news .ophi-signup .su-form.su-form.su-form [role=combobox][aria-expanded=true] [class*="_select-input_"]{background-color:#161310!important}.news img.deco[style*="top:70%"],.news img.deco[style*="top:74%"]{display:none!important}@media(max-width:1100px){.news img.deco[style*="bottom:"]{display:none!important}}.news .ophi-signup .su-legal{position:relative;z-index:5;margin:22px auto 0!important;padding:12px 8px;max-width:52ch}.news .fine{position:relative;z-index:5;padding:6px 8px 0}</style>
 </head>
 <body>
 
@@ -503,10 +511,10 @@ footer a{text-decoration:none}
 
   /* the paper pieces drift in from outside as the Ophiuchus section scrolls into view */
   var pcs=[].slice.call(document.querySelectorAll('.ophi .pc')), stage=document.querySelector('.ophi .stage');
-  function drift(){ if(reduce||window.innerWidth<=900){pcs.forEach(function(p){p.style.transform='';p.style.opacity='';});return;}
+  function drift(){ if(reduce||window.innerWidth<=640){pcs.forEach(function(p){p.style.transform='';p.style.opacity='';});return;}
     var r=stage.getBoundingClientRect(), vh=window.innerHeight, t=(vh-r.top)/(vh*.85); t=Math.max(0,Math.min(1,t)); var e=1-Math.pow(1-t,3);
     pcs.forEach(function(p){var f=(p.getAttribute('data-from')||'0,0,0').split(',').map(Number), k=1-e;
-      p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=.35+.65*e;}); }
+      p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=Math.min(1,e*1.6);}); }
   window.addEventListener('scroll',drift,{passive:true}); window.addEventListener('resize',drift); drift();
 
 
@@ -554,5 +562,6 @@ footer a{text-decoration:none}
     document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
 })();
 </script>
+<script>/* Bri, 28 Nov 2026: ophibybri.com/#newsletter lands on the sign-up, and the address shows #newsletter while you are there */(function(){var n=document.getElementById("newsletter");if(!n||!window.history||!history.replaceState)return;function land(){if(location.hash==="#newsletter")n.scrollIntoView({block:"start"});}if(location.hash==="#newsletter"){addEventListener("load",function(){land();setTimeout(land,900);setTimeout(land,2200);});}var base=location.pathname+location.search;if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.35){if(location.hash!=="#newsletter")history.replaceState(history.state,"",base+"#newsletter");}else if(location.hash==="#newsletter"){history.replaceState(history.state,"",base);}});},{threshold:[0,.35,.6]}).observe(n);}})();</script>
 </body>
 </html>
