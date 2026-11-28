@@ -90,6 +90,17 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .arch img{width:100%;height:100%;animation:spin 160s linear infinite;transition:scale .8s var(--ease)}
 .arch a:hover img{scale:1.04}
 .sky .copy{padding-bottom:clamp(30px,5vw,70px)}
+/* Bri, 28 Nov 2026: on phones the chart sits under the title and text, nearly full width; then Cast my chart, then the newsletter button */
+@media (max-width:760px){
+  .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
+  .sky .copy{display:contents}
+  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky .arch{order:4;aspect-ratio:1;width:min(100%,520px);margin:18px auto 26px;justify-self:center}
+  .sky .arch a{position:absolute;inset:0;aspect-ratio:auto}
+  .sky .copy .btn{order:5;justify-self:start}
+  .sky .copy .hand{order:6}
+  .sky .copy .ix-news{order:7;justify-self:start;margin-bottom:clamp(30px,8vw,50px)}
+}
 .ix-news{position:relative;display:inline-flex;align-items:center;gap:10px;margin:26px 0 0 18px;padding:11px 16px 10px;font-family:var(--label);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--paper);text-decoration:none;white-space:normal;max-width:calc(100% - 22px);background:var(--ink);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(22,19,16,.25);transition:transform .15s,box-shadow .15s}
 .ix-news svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ix-news:hover,.ix-news:focus-visible{transform:translate(-1px,-1px);background:var(--red);border-color:var(--red)}
@@ -181,7 +192,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
 .news .sheet{position:relative;max-width:980px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(22px,5vw,64px);text-align:center}
-.news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
+.news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% auto no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
 .news .sheet > *{position:relative;z-index:1}
 .news .tag{position:relative;display:inline-flex;margin-bottom:14px}
 .news .tag{align-items:center}

@@ -37,7 +37,8 @@ CSS=r'''
 .stop .dot{position:absolute;left:0;top:19px;width:11px;height:11px;border-radius:50%;background:var(--ink);display:none}
 .stop .ev{display:inline-block;margin-top:16px;font-family:var(--label);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:var(--ink);padding:6px 9px;line-height:1.35}
 .stop p{font-size:13px;line-height:1.5;color:var(--pencil);margin-top:10px}
-.stop .tm{font-family:var(--hand);font-size:19px;color:#2b2927;display:block;margin-top:6px}
+.stop .tm{font-family:var(--hand);font-size:18px;line-height:1.1;color:#2b2927;display:block;margin-top:8px}
+.stop .d{display:block;width:max-content}
 .dates .tz{margin-top:4px;color:var(--gray)}
 
 /* the collective reading: one line per idea, open for the rest */
@@ -218,7 +219,7 @@ SCRIPT=r'''
   var html='';
   (P.dates||[]).forEach(function(d){ var t=String(d.text||''), c=(function(){var dep=0;for(var j=0;j<t.length;j++){var ch=t[j];if(ch==='(')dep++;else if(ch===')')dep--;else if(ch===':'&&dep===0)return j;}return -1;})(), ev=c>0?t.slice(0,c):t, rest=c>0?t.slice(c+1).trim():'';
     var tm=(ev.match(/\(([^)]*\d[^)]*)\)\s*$/)||[])[1]; if(tm) ev=ev.replace(/\s*\([^)]*\)\s*$/,'');
-    html+='<div class="stop rv"><span class="d">'+esc(d.date)+'</span>'+(tm?'<span class="tm">'+esc(tm)+'</span>':'')+'<span class="ev">'+esc(ev)+'</span><p>'+esc(rest)+'</p></div>'; });
+    html+='<div class="stop rv"><span class="d">'+esc(d.date)+'</span><span class="ev">'+esc(ev)+'</span>'+(tm?'<span class="tm">'+esc(tm)+'</span>':'')+'<p>'+esc(rest)+'</p></div>'; });   /* Bri, 28 Nov: time under the red label, so every label lines up */
   document.getElementById('line').innerHTML=html;
   function lw(){var l=document.getElementById('line');l.style.setProperty('--lw',l.scrollWidth+'px');} addEventListener('resize',lw); setTimeout(lw,50);
 
@@ -274,9 +275,9 @@ SCRIPT=r'''
   var pcs=[].slice.call(document.querySelectorAll('main .fly'));
   function measure(){ pcs.forEach(function(p){ p.style.transform=''; var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
       var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(340,innerWidth*.28), cy/d*Math.max(220,innerHeight*.28), cx>0?30:-30]; p._y=r.top+r.height/2+scrollY; }); fly(); }
+      p._v=[cx/d*Math.max(210,innerWidth*.17), cy/d*Math.max(140,innerHeight*.18), cx>0?30:-30]; p._y=r.top+r.height/2+scrollY; }); fly(); }
   function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=reduce?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg)'; p.style.opacity=.25+.75*(1-m); }); }
+      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg)'; p.style.opacity=Math.max(0,1-1.6*m); }); }
   addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
   /* closing thought */
   var C=M.closing||{};

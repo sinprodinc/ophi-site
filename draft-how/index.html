@@ -182,7 +182,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
 .news .sheet{position:relative;max-width:980px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(22px,5vw,64px);text-align:center}
-.news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% 100% no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
+.news .sheet::before{content:"";position:absolute;inset:0;background:url(/assets/press/torn-paper-strip.webp) center/100% auto no-repeat;filter:drop-shadow(0 16px 22px rgba(22,19,16,.16));z-index:0}
 .news .sheet > *{position:relative;z-index:1}
 .news .tag{position:relative;display:inline-flex;margin-bottom:14px}
 .news .tag{align-items:center}
@@ -319,7 +319,9 @@ footer a{text-decoration:none}
   .chart .stage{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 var(--pad)}
   .chart .wheel{position:relative;left:auto;top:auto;transform:none;width:min(420px,86vw)}
   .chart .tag{position:relative;left:auto!important;top:auto!important;right:auto!important}
-  .chart .horizon{display:none}
+  .chart .stage{position:relative}
+  .chart .horizon{left:2%;right:2%;top:calc(min(420px,86vw) / 2);z-index:2}   /* Bri, 28 Nov: keep the horizon on phones, across the middle of the wheel */
+  .chart .horizon .up{top:-24px}.chart .horizon .dn{top:6px}
 }
 .beats{list-style:none;border-top:1px solid var(--ink)}
 .beat{border-bottom:1px solid rgba(22,19,16,.3)}
@@ -400,7 +402,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="chart" id="natal-chart">
   <div class="wrap"><div class="sec-h rv"><h2 class="h2">What Is a Natal Chart?</h2><span class="label" style="color:var(--red)">Hover the notes</span></div></div>
   <div class="stage">
-    <div class="horizon"><span class="up">↑ Above the horizon</span><span class="dn">↓ Beneath it</span></div>
+    <div class="horizon"><span class="up">↑ Above the horizon</span><span class="dn">↓ Below the horizon</span></div>
     <div class="wheel"><img src="/assets/press/chart-wheel.webp" alt="A natal chart wheel"></div>
     <div class="tag fly" style="left:6%;top:6%"><b>Snapshot of the sky</b><span>At the exact moment you were born.</span></div>
     <div class="tag fly" style="right:5%;top:10%"><b>Date, time, location</b><span>Your birth details map the Sun, Moon, planets and other significant points from your personal date, time and place of birth.</span></div>
@@ -495,9 +497,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
   function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
       var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(360,innerWidth*.3), cy/d*Math.max(240,innerHeight*.28), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
+      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
   function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=reduce?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=.25+.75*(1-m); }); }
+      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
   addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
   /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
   [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
