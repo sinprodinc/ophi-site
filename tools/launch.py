@@ -30,7 +30,21 @@ SEO = re.compile(r'<title>[^<]*</title>|<meta name="description"[^>]*>|<meta nam
 NEWS_CSS = ('<style>/* newsletter: the real EmailOctopus form inside the new paper sheet */'
             '.news .ophi-signup{width:100%;margin:6px 0 0}'
             '.news .ophi-signup .su-card{display:block;padding:0;background:none;border:0;box-shadow:none}'
-            '.news .ophi-signup .su-legal{margin-top:10px;font-size:10.5px}</style>')
+            '.news .ophi-signup .su-legal{margin-top:10px;font-size:10.5px}'
+            # Bri, 28 Nov: the open rising-sign list sits above the small print under the form
+            '.news .ophi-signup{z-index:3}'
+            # Bri, 28 Nov: black fields with a coral cursor and a black drop-down, like the Cast Your Chart form
+            '.news .emailoctopus-form input.form-control,.news [class*="_select-input_"]{background-color:#161310!important;color:#f5f1e8!important;'
+            'border-color:#161310!important;caret-color:#ef5334!important;color-scheme:dark}'
+            '.news .emailoctopus-form input.form-control::placeholder{color:rgba(245,241,232,.55)!important}'
+            '.news [class*="_select-input_"] *{color:#f5f1e8!important;caret-color:#ef5334!important}'
+            '.news [class*="_select-input_"] svg,.news [class*="_select-wrapper_"] svg{color:#f5f1e8!important;stroke:#f5f1e8!important}'
+            '.news [class*="_search_"]{background:transparent!important;color:#f5f1e8!important;caret-color:#ef5334!important}'
+            '.news [class*="_options_"]{background:#161310!important;border-color:#161310!important}'
+            '.news [class*="_option_"]{background:#161310!important;color:#f5f1e8!important}'
+            '.news [class*="_option_"][class*="_highlight_"],.news [class*="_option_"]:hover{background:#2e2924!important;color:#fff!important}'
+            '.news .emailoctopus-form input.form-control:focus,.news [class*="_focus_"] [class*="_select-input_"]{outline:2px solid #ef5334!important;outline-offset:2px}'
+            '</style>')
 
 
 def news_form(v):
