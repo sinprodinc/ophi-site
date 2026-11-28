@@ -34,16 +34,19 @@ NEWS_CSS = ('<style>/* newsletter: the real EmailOctopus form inside the new pap
             # Bri, 28 Nov: the open rising-sign list sits above the small print under the form
             '.news .ophi-signup{z-index:3}'
             # Bri, 28 Nov: black fields with a coral cursor and a black drop-down, like the Cast Your Chart form
-            '.news .emailoctopus-form input.form-control,.news [class*="_select-input_"]{background-color:#161310!important;color:#f5f1e8!important;'
+            'html body .news .ophi-signup .su-form.su-form.su-form input.form-control,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"]{background-color:#161310!important;color:#f5f1e8!important;'
             'border-color:#161310!important;caret-color:#ef5334!important;color-scheme:dark}'
-            '.news .emailoctopus-form input.form-control::placeholder{color:rgba(245,241,232,.55)!important}'
-            '.news [class*="_select-input_"] *{color:#f5f1e8!important;caret-color:#ef5334!important}'
-            '.news [class*="_select-input_"] svg,.news [class*="_select-wrapper_"] svg{color:#f5f1e8!important;stroke:#f5f1e8!important}'
-            '.news [class*="_search_"]{background:transparent!important;color:#f5f1e8!important;caret-color:#ef5334!important}'
-            '.news [class*="_options_"]{background:#161310!important;border-color:#161310!important}'
-            '.news [class*="_option_"]{background:#161310!important;color:#f5f1e8!important}'
-            '.news [class*="_option_"][class*="_highlight_"],.news [class*="_option_"]:hover{background:#2e2924!important;color:#fff!important}'
-            '.news .emailoctopus-form input.form-control:focus,.news [class*="_focus_"] [class*="_select-input_"]{outline:2px solid #ef5334!important;outline-offset:2px}'
+            'html body .news .ophi-signup .su-form.su-form.su-form input.form-control::placeholder,html body .news .ophi-signup .su-form.su-form.su-form [class*="_search_"]::placeholder{color:rgba(245,241,232,.55)!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] *{color:#f5f1e8!important;caret-color:#ef5334!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-input_"] svg,html body .news .ophi-signup .su-form.su-form.su-form [class*="_select-wrapper_"] svg{color:#f5f1e8!important;stroke:#f5f1e8!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form input[class*="_search_"]{background:transparent!important;color:#f5f1e8!important;caret-color:#ef5334!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_options_"]{background:#161310!important;border-color:#161310!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]{background:#161310!important;color:#f5f1e8!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"][class*="_highlight_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_option_"]:hover{background:#2e2924!important;color:#fff!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [class*="_focus_"] [class*="_select-input_"]{outline:2px solid #ef5334!important;outline-offset:2px}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_placeholder_"]{color:rgba(245,241,232,.55)!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form [class*="_content_"],html body .news .ophi-signup .su-form.su-form.su-form [class*="_chevron_"]{color:#f5f1e8!important}'
+            'html body .news .ophi-signup .su-form.su-form.su-form input.form-control:focus,html body .news .ophi-signup .su-form.su-form.su-form [role=combobox]:focus [class*="_select-input_"],html body .news .ophi-signup .su-form.su-form.su-form [role=combobox][aria-expanded=true] [class*="_select-input_"]{background-color:#161310!important}'
             '</style>')
 
 
