@@ -1,0 +1,168 @@
+import re
+ROOT='/home/claude/ophi-site/'
+C=open(ROOT+'chart/index.html').read()
+H=open(ROOT+'draft-home/index.html').read()
+hstyle=re.search(r'<style>(.*?)</style>',H,re.S).group(1)
+header=re.search(r'(<header class="mast">.*?<audio id="tune"[^>]*></audio>)',H,re.S).group(1)
+news=re.search(r'(<section class="news" id="newsletter">.*?</section>)',H,re.S).group(1)
+close=re.search(r'(<section class="close">.*?</section>)',H,re.S).group(1)
+footer=re.search(r'(<footer>.*?</footer>\n<div class="glow"[^>]*></div>)',H,re.S).group(1)
+cursor=re.search(r'(  /\* silver stars turn only while.*?)  /\* reveal \*/',H,re.S).group(1)
+ticker=re.search(r'(  /\* ticker \*/.*?)  /\* this season:',H,re.S).group(1)
+
+# --- the shared pieces' styles, scoped so they don't fight the chart's own rules ---
+def block(start):
+    i=hstyle.index('{',start); d=0
+    for j in range(i,len(hstyle)):
+        d+= hstyle[j]=='{'; d-= hstyle[j]=='}'
+        if d==0: return hstyle[start:j+1]
+_m=re.search(r'@media\(max-width:700px\)\{\s*\.masthead',hstyle)
+class _M:
+    def __init__(s,t): s.t=t
+    def group(s,n): return s.t
+MEDIA=_M(block(_m.start())) if _m else None
+def pick(pat): return '\n'.join(m.group(0) for m in re.finditer(pat,hstyle))
+shared='\n'.join([
+ pick(r'@font-face\{[^}]*\}'),
+ pick(r'\.wave-o(?:::after)?\{[^}]*\}'),
+ hstyle[hstyle.index('/* ---------- masthead'):hstyle.index('/* ---------- see your sky')],
+ '\n'.join(block(m.start()) for m in re.finditer(r'@keyframes (?:tick|relicf|spin)\b',hstyle)),
+ pick(r'\n(?:\.news|\.close|\.pan|footer|\.glow|\.spill|\.deco|\.spin|\.h2|\.label|\.tag)[^{]*\{[^}]*\}'),
+
+ hstyle[hstyle.index('/* ---------- newsletter'):hstyle.index('/* ---------- reveal') if '/* ---------- reveal' in hstyle else len(hstyle)],
+])
+VARS=":root{--title:'Modern Romance',Georgia,serif;--body:'KIN668',ui-monospace,monospace;--label:'Moms Typewriter','Courier New',monospace;--hand:'Ophi Cedarville',cursive;--pad:clamp(20px,5vw,72px);--max:1180px;--ease:cubic-bezier(.2,.7,.2,1);--cream:#ece7dc;--pencil:#413b32;--gray:#6b655c;--red:#ef5334;--card:#fffdf8}\n"
+shared=re.sub(r'(^|\n|,)\.tag(?=[ {:.])',lambda m:m.group(1)+'.news .tag',shared)
+def keep_media(m):
+    head=m[:m.index('{')+1]; body=m[m.index('{')+1:-1]
+    rules=re.findall(r'[^{}]+\{[^{}]*\}',body)
+    ok=[r.strip() for r in rules if re.match(r'\s*(\.d-near|\.spin|\.mast|\.masthead|\.ticker|\.news|\.close|\.pan|footer|\.relic|\.hide-sm|\.drift|\.lace)',r)]
+    return head+'\n'+'\n'.join(ok)+'\n}'
+def filt(css):
+    out='';i=0
+    while True:
+        j=css.find('@media',i)
+        if j<0: return out+css[i:]
+        k=css.index('{',j); d=0
+        for e in range(k,len(css)):
+            d+= css[e]=='{'; d-= css[e]=='}'
+            if d==0: break
+        out+=css[i:j]+keep_media(css[j:e+1]); i=e+1
+shared=filt(shared)
+OVR=VARS+shared+'\n'+(keep_media(MEDIA.group(1)) if MEDIA else '')+r'''
+/* ===== Bri, 27 Nov 2026: the chart page in the new press style. The chart is the visual; this only aligns paper, type, colour. ===== */
+:root{--paper:#f2f1ee;--paper-2:#e9e7e2;--paper-hi:#fffdf8;--lilac:#ef5334;--lilac-deep:#6b655c;--shadow:rgba(22,19,16,.0)}
+body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repeat}
+body::after{display:none}
+.news .btn{background:var(--ink);color:var(--paper-hi)}
+.news input,.news select{background:transparent!important;border:0!important;border-bottom:1.5px solid var(--ink)!important;box-shadow:none!important}
+.band{background:transparent}
+.band.ink{background:var(--ink)}
+.news .wrap,.close .wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.news .label{font-family:var(--label);text-transform:uppercase;letter-spacing:.16em;font-size:11.5px}
+/* cards: soft paper shadow instead of hard offset blocks */
+.card{border:1.5px solid var(--ink);background:var(--paper-hi);box-shadow:0 22px 36px -24px rgba(22,19,16,.45)}
+.asp-item.open{box-shadow:0 14px 24px -18px rgba(22,19,16,.4)}
+/* buttons: solid ink like every other page, coral on hover */
+.btn{background:var(--ink);color:var(--paper-hi);border:1.5px solid var(--ink);box-shadow:none;transition:background .25s,border-color .25s,color .25s}
+.btn:hover{transform:none;box-shadow:none;background:var(--red);border-color:var(--red)}
+.btn.ghost,.btn.small{background:transparent;color:var(--ink);box-shadow:none}
+.btn.ghost:hover,.btn.small:hover{background:var(--ink);color:var(--paper-hi);box-shadow:none}
+a.chip:hover{box-shadow:none}
+.sticker{box-shadow:none}
+input,select{background:var(--paper-hi)!important}
+/* section titles: bigger, tighter, the coral highlighter stroke */
+.sec-head h2{letter-spacing:-.025em}
+/* Go Deeper: the three ways in, matched to the booking page */
+.rd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.rd-grid .card{display:flex;flex-direction:column;gap:.6rem}
+.rd-grid .card .btn{margin-top:auto;align-self:flex-start}
+.rd-grid .price{font-family:var(--title);font-size:clamp(30px,3vw,40px);line-height:1}
+.rd-grid .price small{font-family:var(--label);font-size:11px;letter-spacing:.14em;margin-left:6px}
+@media(max-width:820px){.rd-grid{grid-template-columns:1fr}}
+.mast{font-family:var(--body)}
+.mast h1{margin:0!important}
+.headline em{background:none!important}
+body{cursor:auto!important}
+html body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repeat!important}
+/* birth details: black fields, white type */
+#castForm input[type=text],#castForm input[type=number],#castForm select{background-color:var(--ink)!important;color:var(--paper-hi);border-color:var(--ink);caret-color:var(--red);color-scheme:dark}
+#castForm input::placeholder{color:rgba(255,253,248,.45)}
+#castForm input:focus,#castForm select:focus{outline:2px solid var(--red);outline-offset:2px}
+#castForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fffdf8' stroke-width='1.6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px 8px!important;-webkit-appearance:none;appearance:none;padding-right:34px}
+/* Go Deeper: the booking page's own title blocks, small (tape, kicker, price), no cards */
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,64px);margin-top:clamp(34px,5vw,60px);align-items:start}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:var(--ink);transition:transform .5s var(--ease)}
+.gcard:hover{transform:translateY(-10px)}
+.ghand{font-family:var(--hand);color:var(--red);font-size:clamp(22px,2vw,28px);line-height:1;margin:0 0 6px;height:32px;display:flex;align-items:flex-end}
+.gk{display:flex;align-items:center;gap:10px;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil);margin:0 0 10px;min-height:28px}
+.gk::before{content:"";width:22px;height:1px;background:currentColor}
+.gt{position:relative;display:inline-block;font-family:var(--title);font-weight:400;font-size:clamp(34px,3.4vw,50px);line-height:.95;letter-spacing:-.025em;margin:0;padding:.12em .3em .04em;margin-left:-.3em;z-index:0}
+.gt span{position:relative;z-index:1}
+.gtape{position:absolute;z-index:0;pointer-events:none;max-width:none}
+.t-grey .gtape{left:-6%;top:-14%;width:114%;height:124%}
+.t-long .gtape{left:-8%;top:-6%;width:128%;height:112%;opacity:.9}
+.ghook{position:absolute;right:-.75em;top:-.2em;width:.6em;z-index:1}
+.gsub{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pencil);margin:10px 0 0}
+.gmeta{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.gp{font-family:var(--title);font-size:clamp(34px,3.2vw,46px);line-height:1}
+.gp small{font-family:var(--label);font-size:10px;letter-spacing:.12em;margin-left:5px}
+.gl{font-family:var(--label);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
+.gtag{font-family:var(--title);font-size:clamp(19px,1.7vw,23px);line-height:1.15;margin:12px 0 16px;text-wrap:balance}
+.gcard .go{margin-top:auto;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
+.gcard:hover .go{color:var(--red)}
+@media(max-width:860px){.ggrid{grid-template-columns:1fr;gap:54px;max-width:440px;margin-left:auto;margin-right:auto}}
+input[type=text],input[type=number],select,textarea{border-width:1.5px}
+.chip,.btn.small,.legend span,.leg{border-width:1.5px}
+#serpent .card,.band.ink .card{box-shadow:0 22px 36px -24px rgba(22,19,16,.55)}
+.cast::before{display:none}
+.asp-item.open{border-width:1.5px}
+.cast{box-shadow:0 22px 36px -24px rgba(22,19,16,.45)!important}
+.results{border-width:1.5px}
+.news .tag{border:0;padding:0;margin:0 0 14px;font-size:inherit;letter-spacing:0;text-transform:none;flex-direction:column}
+.news h2{color:var(--ink);font-family:var(--title);font-weight:400;letter-spacing:-.025em;line-height:.92;text-transform:none}
+.news .btn{font-family:var(--label);font-size:12px;letter-spacing:.14em;padding:13px 22px}
+.news label{margin:0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.mast a{color:inherit}
+'''
+c=C
+# header: the new masthead (with "This Is Your Sky." kept as the page title below it)
+a=c.index('<div class="band tight ink chart-mast">'); b=c.index('<div class="band" id="top"')
+c=c[:a]+header+'\n<div class="band tight"><div class="wrap"><div class="headline"><h1>This Is Your Sky.</h1><div class="byline">Your natal chart, cast free<span class="gl">&#x2726;</span>Whole sign houses<span class="gl">&#x2726;</span>Readings by Bri Godard</div></div></div></div>\n'+c[b:]
+# Go Deeper: the new offers
+a=c.index('  <div class="rd-grid">'); b=c.index('</div><!--/signup-->')+len('</div><!--/signup-->')
+c=c[:a]+'''  <div class="ggrid">
+    <a class="gcard rv" href="/draft-book/#meet-yourself"><p class="ghand">Start here</p><h3 class="gt t-grey"><img class="gtape" src="/assets/press/tape-grey.webp" alt=""><span>Meet Yourself</span><img class="ghook" src="/assets/press/arrow-hook.webp" alt=""></h3><div class="gmeta"><span class="gp">$69<small>+ GST</small></span><span class="gl">30-minute reading</span></div><p class="gtag">Your foundational chart reading.</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#growth-redirection"><p class="gk">Ready to work through something</p><h3 class="gt t-long"><img class="gtape" src="/assets/press/tape-long.webp" alt=""><span>Growth &amp; Redirection</span></h3><p class="gsub">Intake session</p><div class="gmeta"><span class="gp">$109<small>+ GST</small></span><span class="gl">55-minute session</span></div><p class="gtag">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#follow-up"><p class="gk">After your intake</p><h3 class="gt"><span>Follow-Up Session</span></h3><div class="gmeta"><span class="gp">$89<small>+ GST</small></span><span class="gl">45-minute session</span></div><p class="gtag">Building, session by session.</p><span class="go">Book &rarr;</span></a>
+  </div>'''+c[b:]
+c=c.replace('Go <em>Deeper</em></h2><div class="byline">Meet Yourself<span class="gl">&#x2726;</span>Quickie<span class="gl">&#x2726;</span>Growth &amp; Redirection','Go <em>Deeper</em></h2><div class="byline">Meet Yourself<span class="gl">&#x2726;</span>Growth &amp; Redirection<span class="gl">&#x2726;</span>Follow-Ups')
+# footer: newsletter, banner and footer from the other pages
+a=c.index('<div class="band ink foot">'); b=c.index('</div></div>',a)+len('</div></div>')
+c=c[:a]+news+'\n'+close+'\n'+footer+'\n'+c[b:]
+# lilac highlighter strokes become coral
+c=re.sub(r' data-hl="[a-z]"','',c)
+c=c.replace("'#6a4fb0'","'#6b655c'")
+c=c.replace('%239a7fd0','%23ef5334').replace('#9a7fd0','#ef5334')
+c=c.replace("PLACE_PARTS = ['cities-1.txt', 'cities-2.txt', 'cities-3.txt', 'cities-4.txt']","PLACE_PARTS = ['/chart/cities-1.txt', '/chart/cities-2.txt', '/chart/cities-3.txt', '/chart/cities-4.txt']").replace("get('cities.txt')","get('/chart/cities.txt')")
+# old page chrome scripts that the new header replaces
+for s in ['chart-music.js','trail.js','menu.js']:
+    c=re.sub(r'<script src="/assets/'+re.escape(s)+r'[^"]*"[^>]*></script>','',c)
+c=c.replace('</body>','<style>\n'+OVR+'\n</style>\n</body>')
+js='''<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+'''+ticker+'''
+'''+cursor+'''
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});} else document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+})();
+</script>
+<div class="draftnote" style="position:fixed;right:14px;bottom:14px;z-index:9999;background:#161310;color:#ece7dc;padding:8px 12px;font-family:'Moms Typewriter',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase">Draft chart page, not live</div>
+'''
+c=c.replace('</body>',js+'</body>')
+c=c.replace('<meta name="viewport"','<meta name="robots" content="noindex, nofollow">\n<meta name="viewport"',1)
+c=c.replace('href="/chart/">Your Chart</a>','href="/draft-chart/" aria-current="page">Your Chart</a>')
+open(ROOT+'draft-chart/index.html','w').write(c); print(len(c))
