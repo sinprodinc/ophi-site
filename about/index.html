@@ -361,7 +361,8 @@ footer a{text-decoration:none}
 .sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
 .sq blockquote{position:relative}
 .sq .th{position:relative;display:inline-block;width:0;height:0;vertical-align:top}   /* Bri, 28 Nov: the sequins sit behind the T and h */
-.sq .th .deco.spill{display:block}   /* phones too: they sit behind the words, never over them */
+.sq .th .deco.spill{display:block}
+.sq .th .spill img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}   /* Bri, 28 Nov: slower, softer gather */   /* phones too: they sit behind the words, never over them */
 .sq .sub{max-width:44ch;margin:26px auto 0;color:var(--pencil)}
 .sq .btn{margin-top:26px}
 @media(max-width:900px){
@@ -413,7 +414,7 @@ footer a{text-decoration:none}
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
+<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="abri" id="bri">
@@ -471,7 +472,7 @@ footer a{text-decoration:none}
 <section class="sq">
   <div class="wrap rv">
     <p class="k">Ophiuchus asks us to remember:</p>
-    <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather data-spread="60" data-rest=".05" style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
+    <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather data-spread="44" data-rest=".05" style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
     <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
     <a class="btn solid" href="/chart/">Find it in your chart →</a>
   </div>
@@ -517,8 +518,6 @@ footer a{text-decoration:none}
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
 
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   /* collage travels in from an outer ring as each section scrolls into view (same as How It Works) */
   var pcs=[].slice.call(document.querySelectorAll('main .fly'));
   pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
@@ -557,7 +556,7 @@ footer a{text-decoration:none}
   [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
     var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
     function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, c=(r.top+r.height/2)/vh, t=Math.max(0,Math.min(1,(0.62-c)/0.32));
-      if(sp.hasAttribute('data-gather')){ t=Math.max(0,Math.min(1,(1.05-c)/0.55)); }
+      if(sp.hasAttribute('data-gather')){ t=Math.max(0,Math.min(1,(1.25-c)/0.95)); t=t*t*(3-2*t); }
       var rest=parseFloat(sp.getAttribute('data-rest')||0), k=sp.hasAttribute('data-gather')?rest+(1-rest)*(1-t):(breathe?Math.sin(t*Math.PI):t);
       bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*(+sp.getAttribute('data-spread')||4))+'%,'+(b[2]*k*(+sp.getAttribute('data-spread')||4))+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
     addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });

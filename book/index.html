@@ -449,7 +449,7 @@ footer a{text-decoration:none}
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
+<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="bfront">
@@ -590,8 +590,6 @@ footer a{text-decoration:none}
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
 
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   document.querySelectorAll('.beat button').forEach(function(b){ b.addEventListener('click',function(){ var li=b.parentNode, on=li.hasAttribute('open-b'); if(on) li.removeAttribute('open-b'); else li.setAttribute('open-b',''); b.setAttribute('aria-expanded',!on); }); });
   /* Bri, 27 Nov: collage pieces start on an outer ring around each reading and travel in to their places,
      each on its own timing as it scrolls into view. Tape behind titles uses its own path (data-path). */

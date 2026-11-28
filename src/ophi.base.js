@@ -288,7 +288,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   }catch(e){}
 
   /* music: nothing plays until the visitor presses the button.
-     The track is a separate file (/assets/ophi-music.mp3) that streams when the button is pressed; nothing is saved to
+     The track is a separate file (/assets/ophi-music-signs.mp3) that streams when the button is pressed; nothing is saved to
      the visitor's device. Playback tries three routes in turn, because some embedded viewers block one or another:
      1) an audio element pointed at the file, 2) the same element fed from memory, 3) the Web Audio engine.
      Moving to another page of the site: if the music was playing, the next page picks it up where it left off
@@ -296,7 +296,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
   try{ (function(){
     var sBtn=document.querySelector('nav .sound'), sFab=document.querySelector('.sound-fab'), sTxt=sBtn&&sBtn.querySelector('.sound-txt');
     if(sBtn && sFab){
-      var SRC='/assets/ophi-music.mp3?v=binaural-1', KEY='ophi-music', VOL=.75, on=false, started=false, navSeen=true, stage=0, token=0,
+      var SRC='/assets/ophi-music-signs.mp3?v=binaural-1', KEY='ophi-music', VOL=.75, on=false, started=false, navSeen=true, stage=0, token=0,
           bytes=null, el=null, fadeT=null, watch=null,
           AC=window.AudioContext||window.webkitAudioContext, elOK=false, ctx=null, gain=null, node=null, pcm=null, offset=0, t0=0, failT=null;
       var store=function(v){ try{ if(v===null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY,v); }catch(e){} };

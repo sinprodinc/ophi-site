@@ -13,7 +13,7 @@ before committing** so the published files match `src/`.
 | `assets/ophi.js` | `src/ophi.base.js` | Cursor, scroll reveal, floating stamps, music, testimonial carousel |
 | `assets/menu.js` | (edited directly) | Hamburger menu on every page. The page list is at its top |
 | `assets/fonts/` | | Modern Romance, KIN668, Mom's Typewriter |
-| `assets/ophi-music.mp3` | | Site music, streamed when the Music button is pressed |
+| `assets/ophi-music-signs.mp3` | | Site music, streamed when the Music button is pressed |
 | `_headers` | | Pre-launch `noindex`. Remove at launch |
 
 Shared pieces live in `src/partials/` (`top`, `nav`, `footer`). Pages use `{{top}}`, `{{nav}}` and `{{footer}}`.

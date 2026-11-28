@@ -101,6 +101,10 @@ html body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repea
 .gt span{position:relative;z-index:1}
 .gtape{position:absolute;z-index:0;pointer-events:none;max-width:none}
 .t-grey .gtape{left:-6%;top:-14%;width:114%;height:124%}
+.t-crumple .gtape{left:-7%;top:-22%;width:116%;height:150%;transform:rotate(7deg)}   /* Bri, 28 Nov: Follow-Up gets its tape too (still) */
+/* Bri, 28 Nov: kicker, title, price, line, Intake label and Book sit on the same rows in all three */
+@supports (grid-template-rows:subgrid){.ggrid{grid-template-rows:repeat(6,auto);row-gap:0}@media(max-width:860px){.gcard .go{margin-bottom:54px}}.gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;justify-items:start;align-content:start}.gcard .ghand,.gcard .gk{align-self:end}.gcard .go{align-self:start;margin-top:14px}}
+.gsub{margin:12px 0 0!important}
 .t-long .gtape{left:-8%;top:-6%;width:128%;height:112%;opacity:.9}
 .ghook{position:absolute;right:-.75em;top:-.2em;width:.6em;z-index:1}
 .gsub{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pencil);margin:10px 0 0}
@@ -134,9 +138,9 @@ c=c[:a]+header+'\n<div class="band tight"><div class="wrap"><div class="headline
 # Go Deeper: the new offers
 a=c.index('  <div class="rd-grid">'); b=c.index('</div><!--/signup-->')+len('</div><!--/signup-->')
 c=c[:a]+'''  <div class="ggrid">
-    <a class="gcard rv" href="/draft-book/#meet-yourself"><p class="ghand">Start here</p><h3 class="gt t-grey"><img class="gtape" src="/assets/press/tape-grey.webp" alt=""><span>Meet Yourself</span><img class="ghook" src="/assets/press/arrow-hook.webp" alt=""></h3><div class="gmeta"><span class="gp">$69<small>+ GST</small></span><span class="gl">30-minute reading</span></div><p class="gtag">Your foundational chart reading.</p><span class="go">Book &rarr;</span></a>
-    <a class="gcard rv" href="/draft-book/#growth-redirection"><p class="gk">Ready to work through something</p><h3 class="gt t-long"><img class="gtape" src="/assets/press/tape-long.webp" alt=""><span>Growth &amp; Redirection</span></h3><p class="gsub">Intake session</p><div class="gmeta"><span class="gp">$109<small>+ GST</small></span><span class="gl">55-minute session</span></div><p class="gtag">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p><span class="go">Book &rarr;</span></a>
-    <a class="gcard rv" href="/draft-book/#follow-up"><p class="gk">After your intake</p><h3 class="gt"><span>Follow-Up Session</span></h3><div class="gmeta"><span class="gp">$89<small>+ GST</small></span><span class="gl">45-minute session</span></div><p class="gtag">Building, session by session.</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#meet-yourself"><p class="ghand">Start here</p><h3 class="gt t-grey"><img class="gtape" src="/assets/press/tape-grey.webp" alt=""><span>Meet Yourself</span><img class="ghook" src="/assets/press/arrow-hook.webp" alt=""></h3><div class="gmeta"><span class="gp">$69<small>+ GST</small></span><span class="gl">30-minute reading</span></div><p class="gtag">Your foundational chart reading.</p><span class="gsub" aria-hidden="true"></span><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#growth-redirection"><p class="gk">Ready to work through something</p><h3 class="gt t-long"><img class="gtape" src="/assets/press/tape-long.webp" alt=""><span>Growth &amp; Redirection</span></h3><div class="gmeta"><span class="gp">$109<small>+ GST</small></span><span class="gl">55-minute session</span></div><p class="gtag">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p><p class="gsub">Intake session</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#follow-up"><p class="gk">After your intake</p><h3 class="gt t-crumple"><img class="gtape" src="/assets/press/tape.webp" alt=""><span>Follow-Up Session</span></h3><div class="gmeta"><span class="gp">$89<small>+ GST</small></span><span class="gl">45-minute session</span></div><p class="gtag">Building, session by session.</p><span class="gsub" aria-hidden="true"></span><span class="go">Book &rarr;</span></a>
   </div>'''+c[b:]
 c=c.replace('Go <em>Deeper</em></h2><div class="byline">Meet Yourself<span class="gl">&#x2726;</span>Quickie<span class="gl">&#x2726;</span>Growth &amp; Redirection','Go <em>Deeper</em></h2><div class="byline">Meet Yourself<span class="gl">&#x2726;</span>Growth &amp; Redirection<span class="gl">&#x2726;</span>Follow-Ups')
 # footer: newsletter, banner and footer from the other pages
@@ -144,13 +148,63 @@ a=c.index('<div class="band ink foot">'); b=c.index('</div></div>',a)+len('</div
 c=c[:a]+news+'\n'+close+'\n'+footer+'\n'+c[b:]
 # lilac highlighter strokes become coral
 c=re.sub(r' data-hl="[a-z]"','',c)
-c=c.replace("'#6a4fb0'","'#6b655c'")
+# Bri, 28 Nov 2026: trines and sextiles are lavender again (swatches keep #6a4fb0)
 c=c.replace('%239a7fd0','%23ef5334').replace('#9a7fd0','#ef5334')
 c=c.replace("PLACE_PARTS = ['cities-1.txt', 'cities-2.txt', 'cities-3.txt', 'cities-4.txt']","PLACE_PARTS = ['/chart/cities-1.txt', '/chart/cities-2.txt', '/chart/cities-3.txt', '/chart/cities-4.txt']").replace("get('cities.txt')","get('/chart/cities.txt')")
+
+# ===== Bri, 28 Nov 2026: lavender trines/sextiles, aspect-coloured dots, hover preview while "Show all aspects" is on =====
+def eng(a,b):
+    global c
+    assert c.count(a)==1, a[:80]; c=c.replace(a,b)
+eng("var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key,","var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
+eng("var hit = sv('line', { 'class': 'hit', 'data-key': as.key,","var hit = sv('line', { 'class': 'hit', 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
+eng("function applyWheelState() {\n  var f = state.focus, sel = state.userSel ? state.selected : null, linked = {};",
+"""/* Bri, 28 Nov 2026: with "Show all aspects" on and nothing clicked, hovering a planet (or its dot, or an angle) shows
+   only that point's aspects. Clicking a planet still isolates it; with Show all off, hovering does nothing. Dots on the
+   inner circle take the colour of their tightest aspect in view (lavender trines and sextiles, coral squares and
+   oppositions). */
+var HOV = null;
+function hoverWheel() {
+  var W = document.getElementById('wheel'); if (!W) return;
+  var f = state.focus, hov = (!f && state.showAll && !state.example && HOV) ? HOV : null, vis = visibleAspects(), shown = vis;
+  if (hov) { var ax = ANGLE_NAME[hov] ? (hov === 'asc' || hov === 'dsc' ? ['asc', 'dsc'] : ['mc', 'ic']) : [hov];
+    shown = vis.filter(function (a) { return ax.indexOf(a.a) >= 0 || ax.indexOf(a.b) >= 0; }); }
+  W.classList.toggle('hovering', !!hov);
+  var keys = {}, linked = {}, col = {}, skip = {}; shown.forEach(function (a) { keys[a.key] = 1; linked[a.a] = 1; linked[a.b] = 1; });
+  if (f) { skip[f] = 1; if (ANGLE_NAME[f]) skip[angleTwin(f)] = 1; } if (hov) { skip[hov] = 1; if (ANGLE_NAME[hov]) skip[angleTwin(hov)] = 1; }
+  shown.forEach(function (a) { [a.a, a.b].forEach(function (id) { if (!skip[id] && !col[id]) col[id] = a.type; }); });
+  $$('#wheel .asp, #wheel .hit').forEach(function (l) { l.classList.toggle('hv', !!keys[l.getAttribute('data-key')]); });
+  $$('#wheel .pl').forEach(function (g) { var id = g.getAttribute('data-id'); g.classList.toggle('hdim', !!hov && !linked[id]); });
+  $$('#wheel circle.dot[data-focus]').forEach(function (d) { var t = col[d.getAttribute('data-focus')];
+    ['conjunction', 'opposition', 'square', 'trine', 'sextile'].forEach(function (k) { d.classList.toggle('d-' + k, t === k); }); });
+}
+function applyWheelState() {
+  var f = state.focus, sel = state.userSel ? state.selected : null, linked = {};""")
+eng("$$('#wheel .asp').forEach(function (l) { var k = l.getAttribute('data-key'); l.classList.toggle('sel', k === sel); l.classList.toggle('dim', !!sel && k !== sel); });\n}",
+    "$$('#wheel .asp').forEach(function (l) { var k = l.getAttribute('data-key'); l.classList.toggle('sel', k === sel); l.classList.toggle('dim', !!sel && k !== sel); });\n  hoverWheel();\n}")
+eng("$('#focusClear').addEventListener(",
+"""(function () { var W = $('#wheel'); if (!W) return;
+    W.addEventListener('pointerover', function (ev) { if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      var t = ev.target.closest ? ev.target.closest('.pl[data-id], [data-focus]') : null, id = t ? (t.getAttribute('data-id') || t.getAttribute('data-focus')) : null;
+      if (id !== HOV) { HOV = id; hoverWheel(); } });
+    W.addEventListener('pointerleave', function () { if (HOV) { HOV = null; hoverWheel(); } });
+    W.addEventListener('click', function () { HOV = null; }, true); })();
+  $('#focusClear').addEventListener(""")
+LAV_CSS = """
+/* Bri, 28 Nov 2026: a little life back in the math. Lavender for trines and sextiles (lines, dots, aspect symbols). */
+:root{--lav:#6a4fb0}
+:is(#wheel,#boothWheel) .asp-trine,:is(#wheel,#boothWheel) .asp-sextile{stroke:var(--lav)}
+.t-trine,.t-sextile{color:var(--lav)!important}
+#wheel circle.dot.d-trine,#wheel circle.dot.d-sextile{fill:var(--lav)}
+#wheel circle.dot.d-square,#wheel circle.dot.d-opposition{fill:var(--coral)}
+#wheel.hovering .asp:not(.hv),#wheel.hovering .hit:not(.hv){opacity:0!important;pointer-events:none}
+#wheel.hovering .pl.hdim{opacity:.28}
+"""
 # old page chrome scripts that the new header replaces
 for s in ['chart-music.js','trail.js','menu.js']:
     c=re.sub(r'<script src="/assets/'+re.escape(s)+r'[^"]*"[^>]*></script>','',c)
 c=c.replace('</body>','<style>\n'+OVR+'\n</style>\n</body>')
+c=c.replace('</body>','<style>'+LAV_CSS+'</style>\n</body>')
 js='''<script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;

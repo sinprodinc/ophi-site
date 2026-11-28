@@ -96,6 +96,14 @@ def run(root):
         # 3. links to the drafts -> real addresses
         for a, b in PATHS.items():
             new = new.replace('"%s' % a, '"%s' % b)
+        # 3b. Bri, 28 Nov 2026: the Music button's click handler had been copied in twice on some pages, so one click
+        #     started the music and the second copy stopped it again. Keep only the first.
+        mus = re.compile(r"\n  var tune=document\.getElementById\('tune'\), mb=document\.getElementById\('music'\);\n  mb\.addEventListener\('click',function\(\)\{[^\n]*\}\);")
+        hits = mus.findall(new)
+        if len(hits) > 1:
+            parts = mus.split(new)
+            new = parts[0] + hits[0] + ''.join(parts[1:])
+        assert len(mus.findall(new)) <= 1, draft + ': Music button handler twice'
         # 4. the newsletter box: the real form in place of the mock-up
         mock = re.compile(r'<form onsubmit="event\.preventDefault\(\);this\.querySelector\(\'button\'\)\.textContent=\'Draft: not connected yet\'">.*?</form>', re.S)
         if mock.search(new):

@@ -390,7 +390,7 @@ footer a{text-decoration:none}
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
+<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="hfront">
@@ -504,8 +504,6 @@ footer a{text-decoration:none}
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
 
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   /* collage and notes travel in from an outer ring as each section scrolls into view */
   var pcs=[].slice.call(document.querySelectorAll('main .fly'));
   pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });

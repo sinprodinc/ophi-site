@@ -320,7 +320,7 @@ tr.pick{cursor:pointer}tr.pick:hover td,tr.pick.on td{background:var(--paper-2)}
 <script>/* Preview only (27 Nov 2026): until launch, links to the real page paths open the new draft pages, so the redesign can be clicked through end to end. Does nothing on ophibybri.com. */
 (function(){if(/(^|\.)ophibybri\.com$/.test(location.hostname))return;var M={'/':'/draft-home/','/book/':'/draft-book/','/readings/':'/draft-how/','/chart/':'/draft-chart/','/this-season/':'/draft-season/'};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin)return;var t=M[u.pathname];if(!t)return;e.preventDefault();location.href=t+'?quiet=1'+u.hash},true)})();</script>
-<audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
+<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 <div class="band tight"><div class="wrap"><div class="headline"><h1>This Is Your Sky.</h1><div class="byline">Your natal chart, cast free<span class="gl">&#x2726;</span>Whole sign houses<span class="gl">&#x2726;</span>Readings by Bri Godard</div></div></div></div>
 <div class="band" id="top" style="padding-top:1.6rem"><div class="wrap">
 
@@ -426,9 +426,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="band" id="readings"><div class="wrap">
   <div class="headline sec-head"><h2>Go <em>Deeper</em></h2><div class="byline">Meet Yourself<span class="gl">&#x2726;</span>Growth &amp; Redirection<span class="gl">&#x2726;</span>Follow-Ups</div></div>
   <div class="ggrid">
-    <a class="gcard rv" href="/draft-book/#meet-yourself"><p class="ghand">Start here</p><h3 class="gt t-grey"><img class="gtape" src="/assets/press/tape-grey.webp" alt=""><span>Meet Yourself</span><img class="ghook" src="/assets/press/arrow-hook.webp" alt=""></h3><div class="gmeta"><span class="gp">$69<small>+ GST</small></span><span class="gl">30-minute reading</span></div><p class="gtag">Your foundational chart reading.</p><span class="go">Book &rarr;</span></a>
-    <a class="gcard rv" href="/draft-book/#growth-redirection"><p class="gk">Ready to work through something</p><h3 class="gt t-long"><img class="gtape" src="/assets/press/tape-long.webp" alt=""><span>Growth &amp; Redirection</span></h3><p class="gsub">Intake session</p><div class="gmeta"><span class="gp">$109<small>+ GST</small></span><span class="gl">55-minute session</span></div><p class="gtag">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p><span class="go">Book &rarr;</span></a>
-    <a class="gcard rv" href="/draft-book/#follow-up"><p class="gk">After your intake</p><h3 class="gt"><span>Follow-Up Session</span></h3><div class="gmeta"><span class="gp">$89<small>+ GST</small></span><span class="gl">45-minute session</span></div><p class="gtag">Building, session by session.</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#meet-yourself"><p class="ghand">Start here</p><h3 class="gt t-grey"><img class="gtape" src="/assets/press/tape-grey.webp" alt=""><span>Meet Yourself</span><img class="ghook" src="/assets/press/arrow-hook.webp" alt=""></h3><div class="gmeta"><span class="gp">$69<small>+ GST</small></span><span class="gl">30-minute reading</span></div><p class="gtag">Your foundational chart reading.</p><span class="gsub" aria-hidden="true"></span><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#growth-redirection"><p class="gk">Ready to work through something</p><h3 class="gt t-long"><img class="gtape" src="/assets/press/tape-long.webp" alt=""><span>Growth &amp; Redirection</span></h3><div class="gmeta"><span class="gp">$109<small>+ GST</small></span><span class="gl">55-minute session</span></div><p class="gtag">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p><p class="gsub">Intake session</p><span class="go">Book &rarr;</span></a>
+    <a class="gcard rv" href="/draft-book/#follow-up"><p class="gk">After your intake</p><h3 class="gt t-crumple"><img class="gtape" src="/assets/press/tape.webp" alt=""><span>Follow-Up Session</span></h3><div class="gmeta"><span class="gp">$89<small>+ GST</small></span><span class="gl">45-minute session</span></div><p class="gtag">Building, session by session.</p><span class="gsub" aria-hidden="true"></span><span class="go">Book &rarr;</span></a>
   </div>
   </div>
 </div></div>
@@ -1186,9 +1186,9 @@ function drawWheel(fresh, target) {
   var lines = sv('g', {}, svg), lon = {}; allPoints(ch).forEach(function (x) { lon[x.id] = x.lon; }); if (ch.timeKnown) { lon.dsc = ch.dsc; lon.ic = ch.ic; }
   if (!state.example) visibleAspects().forEach(function (as, idx) {
     var p1 = pol(R_ASP, ang(lon[as.a])), p2 = pol(R_ASP, ang(lon[as.b]));
-    var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key, x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], 'stroke-width': (as.tier === 'wide' ? 1.3 : as.tier === 'close' ? 2.4 : 3.6).toFixed(2), opacity: (as.tier === 'wide' ? 0.42 : as.tier === 'close' ? 0.75 : 1).toFixed(2), style: '--i:' + idx }, lines);
+    var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key, 'data-a': as.a, 'data-b': as.b, x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], 'stroke-width': (as.tier === 'wide' ? 1.3 : as.tier === 'close' ? 2.4 : 3.6).toFixed(2), opacity: (as.tier === 'wide' ? 0.42 : as.tier === 'close' ? 0.75 : 1).toFixed(2), style: '--i:' + idx }, lines);
     if (as.type === 'conjunction') ln.setAttribute('stroke-width', as.tier === 'wide' ? 2.5 : 5);
-    var hit = sv('line', { 'class': 'hit', 'data-key': as.key, x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, lines); sv('title', {}, hit).textContent = C.breakdown(as).title;
+    var hit = sv('line', { 'class': 'hit', 'data-key': as.key, 'data-a': as.a, 'data-b': as.b, x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, lines); sv('title', {}, hit).textContent = C.breakdown(as).title;
   });
   /* planets */
   var items = ch.points.concat(shownExtras(ch)).map(function (x) { return { p: x, lon: x.lon, disp: x.lon }; }).sort(function (a, b) { return a.lon - b.lon; });
@@ -1216,11 +1216,31 @@ function sect(id) {
   if (id === 'mercury') { var d = ((pt('mercury').lon - pt('sun').lon + 540) % 360) - 180; return d < 0 ? 'diu' : 'noc'; }
   return null;
 }
+/* Bri, 28 Nov 2026: with "Show all aspects" on and nothing clicked, hovering a planet (or its dot, or an angle) shows
+   only that point's aspects. Clicking a planet still isolates it; with Show all off, hovering does nothing. Dots on the
+   inner circle take the colour of their tightest aspect in view (lavender trines and sextiles, coral squares and
+   oppositions). */
+var HOV = null;
+function hoverWheel() {
+  var W = document.getElementById('wheel'); if (!W) return;
+  var f = state.focus, hov = (!f && state.showAll && !state.example && HOV) ? HOV : null, vis = visibleAspects(), shown = vis;
+  if (hov) { var ax = ANGLE_NAME[hov] ? (hov === 'asc' || hov === 'dsc' ? ['asc', 'dsc'] : ['mc', 'ic']) : [hov];
+    shown = vis.filter(function (a) { return ax.indexOf(a.a) >= 0 || ax.indexOf(a.b) >= 0; }); }
+  W.classList.toggle('hovering', !!hov);
+  var keys = {}, linked = {}, col = {}, skip = {}; shown.forEach(function (a) { keys[a.key] = 1; linked[a.a] = 1; linked[a.b] = 1; });
+  if (f) { skip[f] = 1; if (ANGLE_NAME[f]) skip[angleTwin(f)] = 1; } if (hov) { skip[hov] = 1; if (ANGLE_NAME[hov]) skip[angleTwin(hov)] = 1; }
+  shown.forEach(function (a) { [a.a, a.b].forEach(function (id) { if (!skip[id] && !col[id]) col[id] = a.type; }); });
+  $$('#wheel .asp, #wheel .hit').forEach(function (l) { l.classList.toggle('hv', !!keys[l.getAttribute('data-key')]); });
+  $$('#wheel .pl').forEach(function (g) { var id = g.getAttribute('data-id'); g.classList.toggle('hdim', !!hov && !linked[id]); });
+  $$('#wheel circle.dot[data-focus]').forEach(function (d) { var t = col[d.getAttribute('data-focus')];
+    ['conjunction', 'opposition', 'square', 'trine', 'sextile'].forEach(function (k) { d.classList.toggle('d-' + k, t === k); }); });
+}
 function applyWheelState() {
   var f = state.focus, sel = state.userSel ? state.selected : null, linked = {};
   if (f) { linked[f] = 1; visibleAspects().forEach(function (a) { linked[a.a] = 1; linked[a.b] = 1; }); }
   $$('#wheel .pl').forEach(function (g) { var id = g.getAttribute('data-id'); g.classList.toggle('on', id === f); g.classList.toggle('dim', !!f && !linked[id]); });
   $$('#wheel .asp').forEach(function (l) { var k = l.getAttribute('data-key'); l.classList.toggle('sel', k === sel); l.classList.toggle('dim', !!sel && k !== sel); });
+  hoverWheel();
 }
 function angleTwin(id) { return { asc: 'dsc', dsc: 'asc', mc: 'ic', ic: 'mc' }[id]; }
 function isExtraId(id) { return !!id && state.chart.extras.some(function (p) { return p.id === id; }); }
@@ -1258,7 +1278,7 @@ function focusName(id) { var p = pt(id); return ANGLE_NAME[id] ? (id === 'asc' |
 
 /* ---------- aspect ledger ---------- */
 function swatch(type) {
-  var col = type === 'conjunction' ? '#161310' : (type === 'trine' || type === 'sextile') ? '#6b655c' : '#ef5334', dash = type === 'square' ? '6 4' : type === 'sextile' ? '1.5 5' : '';
+  var col = type === 'conjunction' ? '#161310' : (type === 'trine' || type === 'sextile') ? '#6a4fb0' : '#ef5334', dash = type === 'square' ? '6 4' : type === 'sextile' ? '1.5 5' : '';
   return '<svg viewBox="0 0 26 8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="' + col + '" stroke-width="' + (type === 'conjunction' ? 4 : 2.6) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/></svg>';
 }
 function drawToggles() {
@@ -1649,6 +1669,12 @@ function init() {
   $('#zoomOpen').addEventListener('click', openZoom);
   $('#zoomClose').addEventListener('click', closeZoom);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && state.zoomed) closeZoom(); });
+  (function () { var W = $('#wheel'); if (!W) return;
+    W.addEventListener('pointerover', function (ev) { if (ev.pointerType && ev.pointerType !== 'mouse') return;
+      var t = ev.target.closest ? ev.target.closest('.pl[data-id], [data-focus]') : null, id = t ? (t.getAttribute('data-id') || t.getAttribute('data-focus')) : null;
+      if (id !== HOV) { HOV = id; hoverWheel(); } });
+    W.addEventListener('pointerleave', function () { if (HOV) { HOV = null; hoverWheel(); } });
+    W.addEventListener('click', function () { HOV = null; }, true); })();
   $('#focusClear').addEventListener('click', function () { if (state.focus) setFocus(state.focus); });
   $('#aspList').addEventListener('click', function (ev) { var h = ev.target.closest('.asp-head'); if (h) selectAspect(h.parentNode.getAttribute('data-key'), false); });
   var wheel = $('#wheel');
@@ -1833,6 +1859,11 @@ footer a{text-decoration:none}
 .masthead nav a,.masthead nav button{font-size:12px}
 .news form{grid-template-columns:1fr 1fr}
 }
+/* Bri, 28 Nov 2026: tablets keep the full design, scaled down; the stacked layouts start at phone size */
+@media(max-width:640px){
+
+}
+
 @media(max-width:700px){
 .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
 .masthead h1{grid-column:1 / -1;grid-row:2}
@@ -1901,6 +1932,10 @@ html body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repea
 .gt span{position:relative;z-index:1}
 .gtape{position:absolute;z-index:0;pointer-events:none;max-width:none}
 .t-grey .gtape{left:-6%;top:-14%;width:114%;height:124%}
+.t-crumple .gtape{left:-7%;top:-22%;width:116%;height:150%;transform:rotate(7deg)}   /* Bri, 28 Nov: Follow-Up gets its tape too (still) */
+/* Bri, 28 Nov: kicker, title, price, line, Intake label and Book sit on the same rows in all three */
+@supports (grid-template-rows:subgrid){.ggrid{grid-template-rows:repeat(6,auto);row-gap:0}@media(max-width:860px){.gcard .go{margin-bottom:54px}}.gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;justify-items:start;align-content:start}.gcard .ghand,.gcard .gk{align-self:end}.gcard .go{align-self:start;margin-top:14px}}
+.gsub{margin:12px 0 0!important}
 .t-long .gtape{left:-8%;top:-6%;width:128%;height:112%;opacity:.9}
 .ghook{position:absolute;right:-.75em;top:-.2em;width:.6em;z-index:1}
 .gsub{font-family:var(--label);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--pencil);margin:10px 0 0}
@@ -1927,6 +1962,16 @@ input[type=text],input[type=number],select,textarea{border-width:1.5px}
 .rv.in{opacity:1;transform:none}
 .mast a{color:inherit}
 
+</style>
+<style>
+/* Bri, 28 Nov 2026: a little life back in the math. Lavender for trines and sextiles (lines, dots, aspect symbols). */
+:root{--lav:#6a4fb0}
+:is(#wheel,#boothWheel) .asp-trine,:is(#wheel,#boothWheel) .asp-sextile{stroke:var(--lav)}
+.t-trine,.t-sextile{color:var(--lav)!important}
+#wheel circle.dot.d-trine,#wheel circle.dot.d-sextile{fill:var(--lav)}
+#wheel circle.dot.d-square,#wheel circle.dot.d-opposition{fill:var(--coral)}
+#wheel.hovering .asp:not(.hv),#wheel.hovering .hit:not(.hv){opacity:0!important;pointer-events:none}
+#wheel.hovering .pl.hdim{opacity:.28}
 </style>
 <script>
 (function(){

@@ -422,7 +422,7 @@ footer a{text-decoration:none}
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
+<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="front">
@@ -513,8 +513,6 @@ footer a{text-decoration:none}
 
 
   /* music */
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
   /* which month: the one open in Los Angeles (12 hours early); ?m= for others; drafts can look ahead */
   var D=window.OPHI_SEASON||{}, MON='January February March April May June July August September October November December'.split(' ');

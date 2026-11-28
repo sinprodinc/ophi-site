@@ -6,7 +6,7 @@ try{ if(/[?&]quiet(=|&|$)/.test(location.search)){ sessionStorage.setItem('ophi-
    (sessionStorage 'ophi-music' = the play position while it is on), so the music carries on
    arriving here and carries on again when you go back to the other pages. */
 (function () {
-  var SRC = '/assets/ophi-music.mp3?v=binaural-1', KEY = 'ophi-music', VOL = .75;
+  var SRC = '/assets/ophi-music-signs.mp3?v=binaural-1', KEY = 'ophi-music', VOL = .75;
   var store = function (v) { try { if (v === null) sessionStorage.removeItem(KEY); else sessionStorage.setItem(KEY, v); } catch (e) {} };
   var stored = function () { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };
 

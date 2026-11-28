@@ -125,7 +125,8 @@ CSS = r'''
 .sq blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:13ch;margin:18px auto 0}
 .sq blockquote{position:relative}
 .sq .th{position:relative;display:inline-block;width:0;height:0;vertical-align:top}   /* Bri, 28 Nov: the sequins sit behind the T and h */
-.sq .th .deco.spill{display:block}   /* phones too: they sit behind the words, never over them */
+.sq .th .deco.spill{display:block}
+.sq .th .spill img{transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}   /* Bri, 28 Nov: slower, softer gather */   /* phones too: they sit behind the words, never over them */
 .sq .sub{max-width:44ch;margin:26px auto 0;color:var(--pencil)}
 .sq .btn{margin-top:26px}
 @media(max-width:900px){
@@ -205,7 +206,7 @@ MAIN = f'''
 </section>
 ''' + news + '\n' + close + '\n</main>\n'
 MAIN = MAIN.replace('SPILLBRI', spill('sequins-silver-black', 'width:26%;left:2%;bottom:2%', 'hide-sm'))
-MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1', '', ' data-gather data-spread="60" data-rest=".05"'))
+MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1', '', ' data-gather data-spread="44" data-rest=".05"'))
 
 SCRIPT = r'''
 <script>
@@ -249,7 +250,7 @@ SCRIPT = r'''
     }
     if(msg){ t.textContent=msg; s.classList.toggle('live',live); }
   }catch(err){}
-''' + seqjs.replace("var k=sp.hasAttribute('data-gather')?1-t:","var rest=parseFloat(sp.getAttribute('data-rest')||0), k=sp.hasAttribute('data-gather')?rest+(1-rest)*(1-t):").replace("b[1]*k*4","b[1]*k*(+sp.getAttribute('data-spread')||4)").replace("b[2]*k*4","b[2]*k*(+sp.getAttribute('data-spread')||4)") + cursor + reveal + '\n})();\n</script>'
+''' + seqjs.replace("var k=sp.hasAttribute('data-gather')?1-t:","var rest=parseFloat(sp.getAttribute('data-rest')||0), k=sp.hasAttribute('data-gather')?rest+(1-rest)*(1-t):").replace("t=Math.max(0,Math.min(1,(1.05-c)/0.55));","t=Math.max(0,Math.min(1,(1.25-c)/0.95)); t=t*t*(3-2*t);").replace("b[1]*k*4","b[1]*k*(+sp.getAttribute('data-spread')||4)").replace("b[2]*k*4","b[2]*k*(+sp.getAttribute('data-spread')||4)") + cursor + reveal + '\n})();\n</script>'
 
 page = ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n'
         '<title>About Bri and Ophiuchus | Ophi by Bri</title>\n'
