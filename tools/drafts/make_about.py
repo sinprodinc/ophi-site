@@ -28,14 +28,14 @@ LI = 'https://www.linkedin.com/in/bri-godard-15874915a/'
 BRI = ["I've been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I've always had my hands in many creative pots, chasing one idea, vision, or fascination after another.",
        "But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.",
        "I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me."]
-WHY = "While it doesn't belong to astrology's traditional twelve zodiac signs, I like what it represents: there's always more to the story than what we first see. And sometimes, the most interesting discoveries come from what's been overlooked for too long."
+WHY = "While it doesn't belong to astrology's traditional 12 zodiac, it's still a constellation along the Sun's path. This is also a reminder to look beyond what we know."   # Bri, 28 Nov 2026, word for word
 
 # Claude's draft for the Ophiuchus story (for Bri to edit): number, title, body, closing line
 BEATS = [
- ('01', 'The thirteenth.', "The Sun passes through Ophiuchus every year, from about November 29 to December 17, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn't fit.", 'Left out, never gone.'),
+ ('01', 'The thirteenth.', "The Sun passes through Ophiuchus every year, from about November 29 to December 18, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn't fit.", 'Left out, never gone.'),
  ('02', 'The healer.', "In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.", 'Too good at his job.'),
- ('03', 'The symbol.', "His staff, a single snake wrapped around a rod, is still the symbol of medicine. You've probably seen it on an ambulance this week.", 'Healing, hiding in plain sight.'),
- ('04', 'Why Ophi.', WHY, ''),
+ ('03', 'The symbol.', "His staff, a single snake wrapped around a rod, is still the symbol of medicine. You've probably seen it on an ambulance this week.", 'Part of our everyday life, our everyday world.'),
+ ('04', 'Why Ophi.', WHY, 'This is Ophi by Bri.'),
 ]
 
 CSS = r'''
@@ -69,6 +69,10 @@ CSS = r'''
 /* 2. Follow along */
 .follow{position:relative;padding:clamp(60px,8vw,120px) 0;text-align:center;overflow:hidden}
 .follow .handle{display:inline-block;font-family:var(--title);font-weight:400;font-size:clamp(58px,11.5vw,176px);line-height:.9;letter-spacing:-.035em;text-decoration:none;margin-top:18px;white-space:nowrap}
+.follow .handle{position:relative}
+.follow .handle .spark{position:absolute;width:.42em;height:auto;left:-.4em;top:-.22em;transform:rotate(-12deg);pointer-events:none;animation:sparkb 5s ease-in-out infinite}
+@keyframes sparkb{50%{transform:rotate(-6deg) translate(-.03em,-.06em)}}
+@media (prefers-reduced-motion:reduce){.follow .handle .spark{animation:none}}
 .follow .handle i{display:inline-block;font-style:normal;transition:transform .45s var(--ease),color .3s}
 .follow .handle:hover i,.follow .handle:focus-visible i{transform:translateY(-.08em) rotate(var(--t,-4deg));color:var(--red)}
 .follow .handle:hover i:nth-child(odd){--t:4deg}
@@ -97,6 +101,7 @@ CSS = r'''
 .beat-s h3{font-family:var(--title);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:8px}
 .beat-s p{margin-top:16px;color:var(--pencil);max-width:46ch}
 .beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:14px}
+.beat-s .end.sign-red{font-family:var(--hand);color:var(--red);font-size:clamp(28px,2.8vw,38px)}  /* Bri, 28 Nov: coral sign-off */
 .beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
 @media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
 .sq{position:relative;padding:clamp(50px,8vw,120px) 0;text-align:center}
@@ -141,12 +146,11 @@ MAIN = f'''
 <img class="lace-strip" src="/assets/eph/lace-trim-ink.webp" alt="" aria-hidden="true">
 
 <section class="follow" id="follow">
-  <img class="deco fly hide-sm" src="/assets/press/red-sparkles.webp" alt="" style="width:clamp(70px,7vw,110px);left:calc(50% - min(46vw,560px));top:22%;transform:rotate(-12deg)">
   <img class="deco fly hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(130px,13vw,200px);right:calc(50% - min(48vw,600px));top:44%">
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:44px;right:18%;top:12%">
   <div class="wrap rv">
     <p class="label kicker" style="justify-content:center">Off the page ✦ Follow along</p>
-    <a class="handle" href="{IG}" target="_blank" rel="noopener" aria-label="Follow @brigodard on Instagram">{handle}</a>
+    <a class="handle" href="{IG}" target="_blank" rel="noopener" aria-label="Follow @brigodard on Instagram"><img class="spark" src="/assets/press/red-sparkles.webp" alt="" aria-hidden="true">{handle}</a>
     <p class="sub">Come say hi on Instagram. DMs are open.</p>
     <div class="row">
       <a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Instagram</a>
@@ -164,10 +168,10 @@ MAIN = f'''
       <figure class="splate rv">
         <div class="print"><img class="pl" src="/assets/ophiuchus-plate.webp" width="820" height="462" alt="Old star-atlas illustration of Ophiuchus: a figure holding a long serpent, surrounded by stars."><img class="tp" src="/assets/eph/tape-x.webp" alt=""></div>
         <figcaption class="cap"><span class="label">Ophiuchus</span><span class="label">oh-fee-YOO-kus</span></figcaption>
-        <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun visits Nov 29 to Dec 17</span></p>
+        <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun transits through Ophiuchus Nov 29 to Dec 18</span></p>
       </figure>
       <ol class="beats-s">
-        {''.join(f'<li class="beat-s rv"><span class="n">{n}</span><h3>{e(t)}</h3><p>{e(b)}</p>{f'<p class="end">{e(c)}</p>' if c else ''}</li>' for n,t,b,c in BEATS)}
+        {''.join(f'<li class="beat-s rv"><span class="n">{n}</span><h3>{e(t)}</h3><p>{e(b)}</p>{f'<p class="end{" sign-red" if n=="04" else ""}">{e(c)}</p>' if c else ''}</li>' for n,t,b,c in BEATS)}
       </ol>
     </div>
   </div>
@@ -207,12 +211,26 @@ SCRIPT = r'''
   var bs=[].slice.call(document.querySelectorAll('.beat-s'));
   function mark(){ var mid=innerHeight*.5,best=null,bd=1e9; bs.forEach(function(b){var r=b.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=b;}}); bs.forEach(function(b){b.classList.toggle('on',b===best);}); }
   addEventListener('scroll',mark,{passive:true}); addEventListener('resize',mark); mark();
-  /* is the Sun in Ophiuchus right now? (Los Angeles date; about Nov 29 to Dec 17) */
-  try{ var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'numeric',day:'numeric'}).formatToParts(new Date()),mo=0,dy=0;
-    p.forEach(function(x){if(x.type==='month')mo=+x.value;if(x.type==='day')dy=+x.value;});
-    var s=document.getElementById('sunnow'),t=s.querySelector('span:last-child');
-    if((mo===11&&dy>=29)||(mo===12&&dy<=17)){s.classList.add('live');t.textContent='The Sun is in Ophiuchus right now';}
-    else if(mo===11&&dy===28){s.classList.add('live');t.textContent='The Sun arrives in Ophiuchus tomorrow';}
+  /* Bri, 28 Nov 2026: the Sun's transit through Ophiuchus, tracked to the minute (IAU constellation boundaries,
+     worked out with astropy for 2026-2040; Los Angeles dates). Entry and exit times in UTC. */
+  var OPH=[["2026-11-30T05:37+00:00", "2026-12-18T13:03+00:00"], ["2027-11-30T11:44+00:00", "2027-12-18T19:18+00:00"], ["2028-11-29T17:47+00:00", "2028-12-18T01:17+00:00"], ["2029-11-30T00:03+00:00", "2029-12-18T07:29+00:00"], ["2030-11-30T06:12+00:00", "2030-12-18T13:46+00:00"], ["2031-11-30T12:25+00:00", "2031-12-18T19:50+00:00"], ["2032-11-29T18:39+00:00", "2032-12-18T02:07+00:00"], ["2033-11-30T00:40+00:00", "2033-12-18T08:17+00:00"], ["2034-11-30T06:53+00:00", "2034-12-18T14:20+00:00"], ["2035-11-30T13:02+00:00", "2035-12-18T20:35+00:00"], ["2036-11-29T19:05+00:00", "2036-12-18T02:37+00:00"], ["2037-11-30T01:20+00:00", "2037-12-18T08:47+00:00"], ["2038-11-30T07:26+00:00", "2038-12-18T15:03+00:00"], ["2039-11-30T13:33+00:00", "2039-12-18T21:02+00:00"], ["2040-11-29T19:45+00:00", "2040-12-18T03:13+00:00"]];
+  try{
+    var s=document.getElementById('sunnow'),t=s.querySelector('span:last-child'),now=new Date();
+    var fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+    var day=function(d){return Date.parse(fmt.format(d)+'T00:00:00Z')/864e5;};   /* Los Angeles calendar day number */
+    var md=function(d,y){return new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',year:y?'numeric':undefined}).format(d);};
+    var today=day(now),msg='',live=true;
+    for(var i=0;i<OPH.length;i++){
+      var a=new Date(OPH[i][0]),b=new Date(OPH[i][1]),da=day(a),db=day(b);
+      if(today<da-1||(today>db)||(today===db&&now>=b)){ if(now<a){ var yr=a.getFullYear()!==now.getFullYear(); msg='The Sun transits through Ophiuchus '+md(a,false)+' to '+md(b,yr); live=false; break;} continue; }
+      if(today===da-1) msg='The Sun arrives in Ophiuchus tomorrow';
+      else if(today===da) msg=now<a?'The Sun arrives in Ophiuchus today':'The Sun arrived in Ophiuchus today';
+      else if(today===db-1) msg='The Sun leaves Ophiuchus tomorrow';
+      else if(today===db) msg='The Sun leaves Ophiuchus today';
+      else msg='The Sun is currently transiting through Ophiuchus';
+      break;
+    }
+    if(msg){ t.textContent=msg; s.classList.toggle('live',live); }
   }catch(err){}
 ''' + seqjs + cursor + reveal + '\n})();\n</script>'
 
