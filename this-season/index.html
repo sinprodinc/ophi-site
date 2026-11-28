@@ -549,7 +549,7 @@ footer a{text-decoration:none}
   var html='';
   (P.dates||[]).forEach(function(d){ var t=String(d.text||''), c=(function(){var dep=0;for(var j=0;j<t.length;j++){var ch=t[j];if(ch==='(')dep++;else if(ch===')')dep--;else if(ch===':'&&dep===0)return j;}return -1;})(), ev=c>0?t.slice(0,c):t, rest=c>0?t.slice(c+1).trim():'';
     var tm=(ev.match(/\(([^)]*\d[^)]*)\)\s*$/)||[])[1]; if(tm) ev=ev.replace(/\s*\([^)]*\)\s*$/,'');
-    html+='<div class="stop rv"><span class="d">'+esc(d.date)+'</span><span class="ev">'+esc(ev)+'</span>'+(tm?'<span class="tm">'+esc(tm)+'</span>':'')+'<p>'+esc(rest)+'</p></div>'; });   /* Bri, 28 Nov: time under the red label, so every label lines up */
+    html+='<div class="stop"><span class="d">'+esc(d.date)+'</span><span class="ev">'+esc(ev)+'</span>'+(tm?'<span class="tm">'+esc(tm)+'</span>':'')+'<p>'+esc(rest)+'</p></div>'; });   /* Bri, 28 Nov: time under the red label, so every label lines up */
   document.getElementById('line').innerHTML=html;
   function lw(){var l=document.getElementById('line');l.style.setProperty('--lw',l.scrollWidth+'px');} addEventListener('resize',lw); setTimeout(lw,50);
 
