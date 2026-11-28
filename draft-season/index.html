@@ -348,6 +348,7 @@ footer a{text-decoration:none}
 
 /* closing thought */
 .final{position:relative;padding:clamp(50px,7vw,100px) 0;text-align:center}
+.spill img{position:absolute;height:auto;will-change:transform;transition:transform .15s linear}
 .final h2{font-size:clamp(40px,5vw,72px)}
 .final #c-body{font-family:var(--title);font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.01em;max-width:30ch;margin:26px auto 0}
 .final .by{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:26px;color:var(--pencil)}
@@ -444,7 +445,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="final" id="final">
-  <img class="deco hide-sm" src="/assets/press/sequins-silver.webp" alt="" style="width:clamp(110px,12vw,170px);left:calc(50% - min(39vw,470px));top:44%;transform:rotate(60deg)">
+  <div class="deco hide-sm spill" aria-hidden="true" style="width:clamp(110px,12vw,170px);aspect-ratio:280/376;left:calc(50% - min(39vw,470px));top:44%;transform:rotate(60deg)"><img src="/assets/press/sequin-0.webp" alt="" style="left:4.6%;top:0.0%;width:16.1%"><img src="/assets/press/sequin-1.webp" alt="" style="left:21.1%;top:9.6%;width:16.1%"><img src="/assets/press/sequin-2.webp" alt="" style="left:34.6%;top:35.1%;width:27.1%"><img src="/assets/press/sequin-3.webp" alt="" style="left:72.9%;top:47.6%;width:15.7%"><img src="/assets/press/sequin-4.webp" alt="" style="left:55.4%;top:51.1%;width:15.7%"><img src="/assets/press/sequin-5.webp" alt="" style="left:81.4%;top:60.1%;width:16.1%"><img src="/assets/press/sequin-6.webp" alt="" style="left:42.9%;top:62.5%;width:16.4%"><img src="/assets/press/sequin-7.webp" alt="" style="left:64.6%;top:69.1%;width:16.1%"><img src="/assets/press/sequin-8.webp" alt="" style="left:84.6%;top:71.5%;width:15.4%"><img src="/assets/press/sequin-9.webp" alt="" style="left:40.0%;top:77.1%;width:15.7%"><img src="/assets/press/sequin-10.webp" alt="" style="left:0.0%;top:85.6%;width:15.7%"><img src="/assets/press/sequin-11.webp" alt="" style="left:60.0%;top:90.4%;width:15.7%"></div>
   <img class="deco spin" src="/assets/journal/chrome-star-4.webp" alt="" style="width:50px;right:12%;bottom:18%">
   <div class="wrap rv"><p class="label kicker" style="justify-content:center">The takeaway</p><h2 class="h2" id="c-title" style="margin-top:12px"></h2><p id="c-body"></p><p class="by" id="c-by"></p></div>
 </section>
@@ -555,7 +556,7 @@ footer a{text-decoration:none}
       return '<div class="pad" style="--ar:'+n[0]+'/'+n[1]+';width:'+Math.min(100,125*n[0]/n[1])+'%"><img src="/assets/notes/note-'+no+'.webp" alt="" loading="lazy"><div class="in" style="left:'+n[2]+'%;top:'+n[3]+'%;width:'+n[4]+'%;height:'+n[5]+'%"><span class="k">Remember</span><span class="t">'+esc(c.note)+'</span></div></div>'; }
     return ''; }
   document.getElementById('signs').innerHTML=SIGNS.map(function(s,i){ var c=(M.signs||{})[s]||{};
-    return '<button type="button" id="'+s+'" data-i="'+i+'" class="rv"><div class="q">'+art(s,i)+'</div><div class="sign el-'+EL[i%4]+'"><h3>'+orb(i)+'<span class="nm">'+NAMES[i]+'</span></h3><span class="label">Rising →</span></div><span class="archetype">'+EL[i%4].replace(/^./,function(c){return c.toUpperCase()})+' ✦ '+ARCH[i]+'</span>'+(c.teaser?'<p class="teaser">'+esc(plain(c.teaser))+'</p>':'')+'</button>'; }).join('');
+    return '<button type="button" id="'+s+'" data-i="'+i+'" class="rv"><div class="q">'+art(s,i)+'</div><div class="sign el-'+EL[i%4]+'"><h3><span class="nm">'+NAMES[i]+'</span></h3><span class="label">Rising →</span></div><span class="archetype">'+EL[i%4].replace(/^./,function(c){return c.toUpperCase()})+' ✦ '+ARCH[i]+'</span>'+(c.teaser?'<p class="teaser">'+esc(plain(c.teaser))+'</p>':'')+'</button>'; }).join('');
   function fit(){ document.querySelectorAll('.pad .in').forEach(function(box){ var t=box.querySelector('.t'), fs=26; t.style.fontSize=fs+'px';
     while(fs>10 && (box.scrollHeight>box.clientHeight+1 || t.scrollWidth>box.clientWidth+1)){ fs-=1; t.style.fontSize=fs+'px'; } }); }
   addEventListener('load',fit); addEventListener('resize',fit); document.fonts&&document.fonts.ready.then(fit);
@@ -577,6 +578,12 @@ footer a{text-decoration:none}
   document.querySelectorAll('#signs button').forEach(function(b){ b.addEventListener('click',function(){ last=b; openSign(+b.getAttribute('data-i')); }); });
   var h=location.hash.slice(1); if(SIGNS.indexOf(h)>=0) setTimeout(function(){ openSign(SIGNS.indexOf(h)); },60);
 
+  /* the sequins by the takeaway drift apart as you scroll (Bri, 27 Nov) */
+  var spill=document.querySelector('.spill');
+  if(spill && !reduce){ var bits=[].slice.call(spill.querySelectorAll('img')).map(function(im){ var l=parseFloat(im.style.left)+parseFloat(im.style.width)/2-50, t=parseFloat(im.style.top)+6-50; return [im,l,t]; });
+    var go=function(){ var r=spill.parentNode.getBoundingClientRect(), k=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.5)));
+      bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2)+'deg)'; }); };
+    addEventListener('scroll',go,{passive:true}); go(); }
   /* closing thought */
   var C=M.closing||{};
   document.getElementById('c-title').innerHTML=rich(C.title||('A final thought for *'+MON[mi]+'*'));
