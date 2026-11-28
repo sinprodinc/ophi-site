@@ -277,13 +277,15 @@ footer a{text-decoration:none}
 .offer .txt{z-index:2}
 .hand-k{font-family:var(--hand);color:var(--red);font-size:clamp(24px,2.4vw,32px);line-height:1;margin-bottom:-4px}
 .strip{position:relative;display:inline-block;padding:.12em .32em .02em;margin-left:-.18em}
-.strip.s-tape-grey::before{background-image:url(/assets/press/tape-grey.webp);inset:-14% -8% -10% -6%}
-.strip.s-tape-long::before{background-image:url(/assets/press/tape-long.webp);inset:-8% -14% -6% -10%;opacity:.9}
+.strip::before{display:none}
+.strip .sbg{position:absolute;z-index:-1;pointer-events:none;width:auto;max-width:none}
+.s-tape-grey .sbg{left:-6%;top:-14%;width:114%;height:124%}
+.s-tape-long .sbg{left:-10%;top:-8%;width:124%;height:114%;opacity:.9}
 .strip .arrowh{position:absolute;right:-.85em;top:-.25em;width:.7em}
 .blabel{position:absolute;left:50%;bottom:22%;width:38%;transform:translateX(-40%) rotate(-4deg);z-index:2}
 .lnote{position:absolute;right:-1%;bottom:-3%;width:min(22%,280px);z-index:0;pointer-events:none}
 .lnote img{width:100%;display:block}
-.lnote span{position:absolute;left:18%;top:34%;width:70%;font-family:var(--hand);color:var(--red);font-size:clamp(18px,1.8vw,24px);line-height:1.1;transform:rotate(-38deg)}
+.lnote span{position:absolute;left:50%;top:50%;width:92%;font-family:var(--hand);color:var(--red);font-size:clamp(15px,1.5vw,21px);line-height:1.45;text-align:center;white-space:nowrap;transform:translate(-50%,-50%) rotate(62deg)}
 .strip::before{content:"";position:absolute;inset:-6% -5%;background:url(/assets/press/torn-paper-strip.webp) center/100% 100% no-repeat;z-index:-1;filter:drop-shadow(0 6px 10px rgba(22,19,16,.12))}
 .strip span{position:relative}
 .offer .sub{display:block;font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;color:var(--pencil)}
@@ -365,7 +367,14 @@ footer a{text-decoration:none}
 .sec-h .label{color:var(--pencil)}
 @media(max-width:900px){
   .offer{grid-template-columns:1fr}
-  .offer > .fly,.lnote{display:none}.offer.flip .pic{order:0}.offer .pic{max-width:420px;margin:0 auto;width:100%}
+  .offer{padding-top:30px;padding-bottom:60px}
+  .offer > .fly.b0{left:-6%!important;top:0!important;width:62%!important}
+  .offer > .fly.b1{left:auto!important;right:-6%!important;top:auto!important;bottom:-2%!important;width:42%!important}
+  #growth-redirection > .fly.b0{left:auto!important;right:-6%!important;top:0!important;bottom:auto!important;width:46%!important}
+  #growth-redirection > .fly.b1{left:auto!important;right:12%!important;top:2%!important;bottom:auto!important;width:20%!important}
+  #follow-up > .fly.b0{left:-8%!important;top:2%!important;width:66%!important}
+  #follow-up > .fly.b1{left:58%!important;top:0!important;width:16%!important}
+  .lnote{width:38%;right:-4%;bottom:-2%}.offer.flip .pic{order:0}.offer .pic{max-width:420px;margin:0 auto;width:100%}
   .path ol{grid-template-columns:1fr}.path li::after{display:none}
   .gcards{grid-template-columns:minmax(0,420px)}
   .faq .grid{grid-template-columns:1fr}.faq .aside{position:static}
@@ -432,11 +441,11 @@ footer a{text-decoration:none}
 </section>
 
 <article class="offer" id="meet-yourself">
-  <img class="fly" data-from="-300,-60,-8" src="/assets/press/newsprint-torn-wide.webp" alt="" aria-hidden="true" style="left:-3%;top:4%;width:min(44%,560px)"><img class="fly" data-from="260,140,12" src="/assets/press/newsprint-crumpled.webp" alt="" aria-hidden="true" style="right:-2%;bottom:-2%;width:min(26%,320px)">
+  <img class="fly b0" data-from="-300,-60,-8" src="/assets/press/newsprint-torn-wide.webp" alt="" aria-hidden="true" style="left:-3%;top:4%;width:min(44%,560px)"><img class="fly b1" data-from="260,140,12" src="/assets/press/newsprint-crumpled.webp" alt="" aria-hidden="true" style="right:-2%;bottom:-2%;width:min(26%,320px)">
   <div class="pic rv"><div class="deco spill " aria-hidden="true" style="aspect-ratio:482/300;width:46%;right:-6%;bottom:-4%"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div><a href="https://cal.com/ophibybri/meet-yourself" target="_blank" rel="noopener" aria-label="Book Meet Yourself"><img class="art" src="/assets/press/chart-wheel.webp" alt="" aria-hidden="true" style="width:80%;height:80%"></a></div>
   <div class="txt rv">
     <p class="hand-k">Start here</p>
-    <h2 class="h2 strip s-tape-grey"><span>Meet Yourself</span><img class="arrowh" src="/assets/press/arrow-hook.webp" alt="" aria-hidden="true"></h2>
+    <h2 class="h2 strip s-tape-grey"><img class="fly sbg" data-from="-240,0,-6" src="/assets/press/tape-grey.webp" alt="" aria-hidden="true"><span>Meet Yourself</span><img class="fly arrowh" data-from="160,-60,40" src="/assets/press/arrow-hook.webp" alt="" aria-hidden="true"></h2>
     <div class="meta"><span class="price">$69<small>+ GST</small></span><span class="label">30-minute reading</span></div>
     <p class="tagl">Your foundational chart reading.</p>
     <ul class="pts"><li>Your Sun, Moon and Rising</li><li>Your Ascendant ruler</li><li>A first look at the energy you carry</li></ul>
@@ -445,11 +454,11 @@ footer a{text-decoration:none}
   </div>
 </article>
 <article class="offer flip" id="growth-redirection">
-  <img class="fly" data-from="300,-120,14" src="/assets/press/newsprint-diagonal.webp" alt="" aria-hidden="true" style="right:-3%;top:2%;width:min(32%,400px)"><img class="fly" data-from="220,-200,40" src="/assets/press/tape-cream.webp" alt="" aria-hidden="true" style="right:max(10%,calc(50% - 470px));top:6%;width:min(13%,150px);transform:rotate(78deg)">
-  <div class="pic rv"><div class="deco spill " aria-hidden="true" data-breathe style="aspect-ratio:170/270;width:46%;left:-6%;bottom:-4%"><img src="/assets/press/sequins-glass-0.webp" alt="" style="left:47.06%;top:5.19%;width:12.94%"><img src="/assets/press/sequins-glass-1.webp" alt="" style="left:38.82%;top:14.44%;width:12.94%"><img src="/assets/press/sequins-glass-2.webp" alt="" style="left:54.71%;top:24.07%;width:13.53%"><img src="/assets/press/sequins-glass-3.webp" alt="" style="left:82.35%;top:28.15%;width:12.94%"><img src="/assets/press/sequins-glass-4.webp" alt="" style="left:20.59%;top:32.59%;width:12.35%"><img src="/assets/press/sequins-glass-5.webp" alt="" style="left:5.29%;top:33.33%;width:12.94%"><img src="/assets/press/sequins-glass-6.webp" alt="" style="left:55.88%;top:45.56%;width:12.94%"><img src="/assets/press/sequins-glass-7.webp" alt="" style="left:37.06%;top:52.59%;width:12.94%"><img src="/assets/press/sequins-glass-8.webp" alt="" style="left:31.76%;top:73.33%;width:12.94%"><img src="/assets/press/sequins-glass-9.webp" alt="" style="left:44.71%;top:87.04%;width:12.94%"></div><a href="https://cal.com/ophibybri/growth-redirection" target="_blank" rel="noopener" aria-label="Book Growth &amp; Redirection"><img class="art" src="/assets/press/saturn-doodle.webp" alt="" aria-hidden="true" style="width:86%;height:86%"><img class="blabel" src="/assets/press/label-buzzing.webp" alt="" aria-hidden="true"></a></div>
+  <img class="fly b0" data-from="300,-120,14" src="/assets/press/newsprint-diagonal.webp" alt="" aria-hidden="true" style="right:-3%;top:2%;width:min(32%,400px)"><img class="fly b1" data-from="220,-200,40" src="/assets/press/tape-cream.webp" alt="" aria-hidden="true" style="right:max(10%,calc(50% - 470px));top:6%;width:min(13%,150px);transform:rotate(78deg)">
+  <div class="pic rv"><div class="deco spill " aria-hidden="true" style="aspect-ratio:170/270;width:46%;left:-6%;bottom:-4%"><img src="/assets/press/sequins-glass-0.webp" alt="" style="left:47.06%;top:5.19%;width:12.94%"><img src="/assets/press/sequins-glass-1.webp" alt="" style="left:38.82%;top:14.44%;width:12.94%"><img src="/assets/press/sequins-glass-2.webp" alt="" style="left:54.71%;top:24.07%;width:13.53%"><img src="/assets/press/sequins-glass-3.webp" alt="" style="left:82.35%;top:28.15%;width:12.94%"><img src="/assets/press/sequins-glass-4.webp" alt="" style="left:20.59%;top:32.59%;width:12.35%"><img src="/assets/press/sequins-glass-5.webp" alt="" style="left:5.29%;top:33.33%;width:12.94%"><img src="/assets/press/sequins-glass-6.webp" alt="" style="left:55.88%;top:45.56%;width:12.94%"><img src="/assets/press/sequins-glass-7.webp" alt="" style="left:37.06%;top:52.59%;width:12.94%"><img src="/assets/press/sequins-glass-8.webp" alt="" style="left:31.76%;top:73.33%;width:12.94%"><img src="/assets/press/sequins-glass-9.webp" alt="" style="left:44.71%;top:87.04%;width:12.94%"></div><a href="https://cal.com/ophibybri/growth-redirection" target="_blank" rel="noopener" aria-label="Book Growth &amp; Redirection"><img class="art" src="/assets/press/saturn-doodle.webp" alt="" aria-hidden="true" style="width:86%;height:86%"><img class="blabel" src="/assets/press/label-buzzing.webp" alt="" aria-hidden="true"></a></div>
   <div class="txt rv">
     <p class="label kicker">Ready to work through something</p>
-    <h2 class="h2 strip s-tape-long"><span>Growth &amp; Redirection</span></h2><span class="sub">Intake session</span>
+    <h2 class="h2 strip s-tape-long"><img class="fly sbg" data-from="-240,0,-6" src="/assets/press/tape-long.webp" alt="" aria-hidden="true"><span>Growth &amp; Redirection</span></h2><span class="sub">Intake session</span>
     <div class="meta"><span class="price">$109<small>+ GST</small></span><span class="label">55-minute session</span></div>
     <p class="tagl">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p>
     <ul class="pts"><li>Bring the challenges coming up for you</li><li>Your birth chart and the transits ahead</li><li>A plan of 3–4 follow-up sessions</li></ul>
@@ -458,7 +467,7 @@ footer a{text-decoration:none}
   </div>
 </article>
 <article class="offer" id="follow-up">
-  <img class="fly" data-from="-320,-80,-10" src="/assets/press/newsprint-ribbon.webp" alt="" aria-hidden="true" style="left:-4%;top:6%;width:min(46%,560px);transform:rotate(-8deg)"><img class="fly" data-from="-60,-220,40" src="/assets/press/newsprint-star.webp" alt="" aria-hidden="true" style="left:max(18%,calc(50% - 400px));top:5%;width:min(9%,110px)"><div class="lnote fly" data-from="240,160,18"><img src="/assets/press/lined-paper.webp" alt=""><span>you’re doing great, sweetie</span></div>
+  <img class="fly b0" data-from="-320,-80,-10" src="/assets/press/newsprint-ribbon.webp" alt="" aria-hidden="true" style="left:-4%;top:6%;width:min(46%,560px);transform:rotate(-8deg)"><img class="fly b1" data-from="-60,-220,40" src="/assets/press/newsprint-star.webp" alt="" aria-hidden="true" style="left:max(18%,calc(50% - 400px));top:5%;width:min(9%,110px)"><div class="lnote fly" data-from="240,160,18"><img src="/assets/press/lined-paper.webp" alt=""><span>you’re doing<br>great, sweetie</span></div>
   <div class="pic rv"><div class="deco spill " aria-hidden="true" style="aspect-ratio:310/468;width:46%;right:-6%;bottom:-4%"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div><a href="https://cal.com/ophibybri" target="_blank" rel="noopener" aria-label="Book Follow-Up Session"><img class="art" src="/assets/press/relic-hourglass.svg" alt="" aria-hidden="true" style="width:62%;height:62%"></a></div>
   <div class="txt rv">
     <p class="label kicker">After your intake</p>
@@ -603,8 +612,8 @@ footer a{text-decoration:none}
   /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
   [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
     var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
-    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, t=(vh-r.top)/(vh+r.height); t=Math.max(0,Math.min(1,t));
-      var k=breathe?Math.sin(t*Math.PI):Math.min(1,t*1.4);
+    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, c=(r.top+r.height/2)/vh, t=Math.max(0,Math.min(1,(0.62-c)/0.32));
+      var k=breathe?Math.sin(t*Math.PI):t;
       bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
     addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* reveal */

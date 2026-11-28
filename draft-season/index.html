@@ -616,8 +616,8 @@ footer a{text-decoration:none}
   /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
   [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
     var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
-    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, t=(vh-r.top)/(vh+r.height); t=Math.max(0,Math.min(1,t));
-      var k=breathe?Math.sin(t*Math.PI):Math.min(1,t*1.4);
+    function go(){ var r=sp.getBoundingClientRect(), vh=innerHeight, c=(r.top+r.height/2)/vh, t=Math.max(0,Math.min(1,(0.62-c)/0.32));
+      var k=breathe?Math.sin(t*Math.PI):t;
       bits.forEach(function(b){ b[0].style.transform='translate('+(b[1]*k*4)+'%,'+(b[2]*k*4)+'%) rotate('+(b[1]*k*2.4)+'deg)'; }); }
     addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); go(); });
   /* reveal */
