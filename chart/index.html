@@ -404,6 +404,7 @@ tr.pick{cursor:pointer}tr.pick:hover td,tr.pick.on td{background:var(--paper-2)}
 
 <div class="band" id="ruler" style="padding-top:0"><div class="wrap">
   <div class="headline sec-head"><h2>Meet Your <em>Chart Ruler</em></h2><div class="byline">The planet that steers the whole chart</div></div>
+  <div class="mr-intro"><span class="label">What's a chart ruler?</span><p>Your chart ruler is the planet that rules your Rising sign. Where it sits in your chart shows where your life keeps steering you.</p></div>
   <div class="card mr-card" id="rulerCard"></div>
 </div></div>
 <div class="pl-serp">
@@ -1978,6 +1979,16 @@ input[type=text],input[type=number],select,textarea{border-width:1.5px}
 #wheel circle.dot.d-square,#wheel circle.dot.d-opposition{fill:var(--coral)}
 #wheel.hovering .asp:not(.hv),#wheel.hovering .hit:not(.hv){opacity:0!important;pointer-events:none}
 #wheel.hovering .pl.hdim{opacity:.28}
+/* Bri, 28 Nov 2026: bigger glyphs so people can actually read them */
+.asp-gl{font-size:1.9rem!important;letter-spacing:.06em!important;line-height:1}
+.asp-gl .t{font-size:.9em!important}
+td .gl{font-size:1.55rem!important;width:1.3em!important}
+@media (max-width:480px){.asp-gl{font-size:1.5rem!important}td .gl{font-size:1.3rem!important}}
+/* "What's a chart ruler?" sits above the ruler card */
+.mr-intro{max-width:60rem;margin:0 auto 22px}
+.mr-intro p{max-width:62ch}
+.mr-intro .label{display:block;font-family:var(--font-button);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.mr-intro p{margin:0;color:#413b32}
 </style>
 <script>
 (function(){

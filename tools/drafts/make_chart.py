@@ -152,10 +152,13 @@ c=re.sub(r' data-hl="[a-z]"','',c)
 c=c.replace('%239a7fd0','%23ef5334').replace('#9a7fd0','#ef5334')
 c=c.replace("PLACE_PARTS = ['cities-1.txt', 'cities-2.txt', 'cities-3.txt', 'cities-4.txt']","PLACE_PARTS = ['/chart/cities-1.txt', '/chart/cities-2.txt', '/chart/cities-3.txt', '/chart/cities-4.txt']").replace("get('cities.txt')","get('/chart/cities.txt')")
 
+eng_intro = ('<div class="card mr-card" id="rulerCard"></div>',
+  '<div class="mr-intro"><span class="label">What\'s a chart ruler?</span><p>Your chart ruler is the planet that rules your Rising sign. Where it sits in your chart shows where your life keeps steering you.</p></div>\n  <div class="card mr-card" id="rulerCard"></div>')
 # ===== Bri, 28 Nov 2026: lavender trines/sextiles, aspect-coloured dots, hover preview while "Show all aspects" is on =====
 def eng(a,b):
     global c
     assert c.count(a)==1, a[:80]; c=c.replace(a,b)
+eng(*eng_intro)
 eng("var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key,","var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
 eng("var hit = sv('line', { 'class': 'hit', 'data-key': as.key,","var hit = sv('line', { 'class': 'hit', 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
 eng("function applyWheelState() {\n  var f = state.focus, sel = state.userSel ? state.selected : null, linked = {};",
@@ -199,6 +202,16 @@ LAV_CSS = """
 #wheel circle.dot.d-square,#wheel circle.dot.d-opposition{fill:var(--coral)}
 #wheel.hovering .asp:not(.hv),#wheel.hovering .hit:not(.hv){opacity:0!important;pointer-events:none}
 #wheel.hovering .pl.hdim{opacity:.28}
+/* Bri, 28 Nov 2026: bigger glyphs so people can actually read them */
+.asp-gl{font-size:1.9rem!important;letter-spacing:.06em!important;line-height:1}
+.asp-gl .t{font-size:.9em!important}
+td .gl{font-size:1.55rem!important;width:1.3em!important}
+@media (max-width:480px){.asp-gl{font-size:1.5rem!important}td .gl{font-size:1.3rem!important}}
+/* "What's a chart ruler?" sits above the ruler card */
+.mr-intro{max-width:60rem;margin:0 auto 22px}
+.mr-intro p{max-width:62ch}
+.mr-intro .label{display:block;font-family:var(--font-button);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+.mr-intro p{margin:0;color:#413b32}
 """
 # old page chrome scripts that the new header replaces
 for s in ['chart-music.js','trail.js','menu.js']:
