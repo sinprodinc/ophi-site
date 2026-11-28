@@ -1,0 +1,6 @@
+# Redesign launch (27 Nov 2026): the draft addresses now live at the real ones.
+/draft-home/*    /                301
+/draft-how/*     /readings/       301
+/draft-book/*    /book/           301
+/draft-chart/*   /chart/          301
+/draft-season/*  /this-season/    301

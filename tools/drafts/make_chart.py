@@ -1,6 +1,6 @@
 import re
 ROOT='/home/claude/ophi-site/'
-C=open(ROOT+'chart/index.html').read()
+C=open(ROOT+'src/chart-source.html').read()  # the chart engine (since launch, /chart/ is the redesign)
 H=open(ROOT+'draft-home/index.html').read()
 hstyle=re.search(r'<style>(.*?)</style>',H,re.S).group(1)
 header=re.search(r'(<header class="mast">.*?<audio id="tune"[^>]*></audio>)',H,re.S).group(1)

@@ -1,0 +1,75 @@
+"""Publishes the redesign (Bri, 27 Nov 2026).
+
+build.py still builds the old pages from src/ first (so the monthly This Season job keeps working), then calls run():
+each new page in draft-*/ is copied to its real address, with
+- the old page's search tags (title, description, canonical, link previews, structured data, Pinterest tag),
+- links to /draft-*/ pointed at the real addresses,
+- the "noindex" tag and the preview-only click script removed,
+- the mock newsletter box swapped for the real EmailOctopus form (same form as src/partials/signup.html).
+
+To change a page, edit its draft (or its generator in tools/drafts/), then run python3 build.py.
+"""
+import os, re, hashlib
+
+PAGES = {                       # draft folder -> published file
+    'draft-home':   'index.html',
+    'draft-how':    'readings/index.html',
+    'draft-book':   'book/index.html',
+    'draft-chart':  'chart/index.html',
+    'draft-season': 'this-season/index.html',
+}
+PATHS = {'/draft-home/': '/', '/draft-how/': '/readings/', '/draft-book/': '/book/',
+         '/draft-chart/': '/chart/', '/draft-season/': '/this-season/'}
+FORM_ID = '246a440a-d889-11f1-b4fe-036fb995253d'   # EmailOctopus form "Basic"
+
+# Search tags carried over from the old page at the same address.
+SEO = re.compile(r'<title>[^<]*</title>|<meta name="description"[^>]*>|<meta name="p:domain_verify"[^>]*>|'
+                 r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|'
+                 r'<link rel="apple-touch-icon"[^>]*>|<script type="application/ld\+json">.*?</script>', re.S)
+
+NEWS_CSS = ('<style>/* newsletter: the real EmailOctopus form inside the new paper sheet */'
+            '.news .ophi-signup{width:100%;margin:6px 0 0}'
+            '.news .ophi-signup .su-card{display:block;padding:0;background:none;border:0;box-shadow:none}'
+            '.news .ophi-signup .su-legal{margin-top:10px;font-size:10.5px}</style>')
+
+
+def news_form(v):
+    return ('<div class="ophi-signup su-news" id="signup-news"><div class="su-card">'
+            '<div class="su-form"><script async src="https://eomail5.com/form/%s.js" data-form="%s"></script></div>'
+            '<p class="su-legal">This site is protected by reCAPTCHA and the Google '
+            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and '
+            '<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.</p>'
+            '</div></div>\n<link rel="stylesheet" href="/assets/signup.css?v=%s">\n'
+            '<script src="/assets/signup.js?v=%s" defer></script>' % (FORM_ID, FORM_ID, v, v))
+
+
+def run(root):
+    rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
+    v = hashlib.sha1((rd('assets/signup.css') + rd('assets/signup.js')).encode()).hexdigest()[:8]
+    for draft, out in PAGES.items():
+        new = rd(draft + '/index.html')
+        old = rd(out) if os.path.exists(os.path.join(root, out)) else ''
+        # 1. search tags: drop the draft's own, take the old page's (the chart draft keeps its own if there is no old page)
+        tags = SEO.findall(old) if old else []
+        if tags:
+            new = SEO.sub('', new)
+            head = '\n'.join(tags)
+            new = new.replace('</head>', head + '\n</head>', 1)
+        new = re.sub(r'<meta name="robots" content="noindex, nofollow">\n?', '', new)
+        new = re.sub(r'<div class="draftnote[^>]*>[^<]*</div>\n?', '', new)   # the "Draft, not live" label
+        # 2. preview-only click script
+        new = re.sub(r'<script>/\* Preview only \(27 Nov 2026\).*?</script>\n?', '', new, flags=re.S)
+        # 3. links to the drafts -> real addresses
+        for a, b in PATHS.items():
+            new = new.replace('"%s' % a, '"%s' % b)
+        # 4. the newsletter box: the real form in place of the mock-up
+        mock = re.compile(r'<form onsubmit="event\.preventDefault\(\);this\.querySelector\(\'button\'\)\.textContent=\'Draft: not connected yet\'">.*?</form>', re.S)
+        if mock.search(new):
+            new = mock.sub(lambda m: news_form(v), new, count=1)
+            new = new.replace('</head>', NEWS_CSS + '\n</head>', 1)
+        assert 'Draft: not connected yet' not in new, draft + ': mock form left'
+        assert 'draftnote"' not in new and 'not live<' not in new, draft + ': draft label left'
+        assert '/draft-' not in new, draft + ': draft link left'
+        p = os.path.join(root, out); os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'w', encoding='utf-8').write(new)
+    print('launch: published', ', '.join(PAGES.values()))

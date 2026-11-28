@@ -7,6 +7,8 @@
 - assets/ophi.js    = src/ophi.base.js
 - index.html, readings/, this-season/  = src/pages/*.html with the shared partials filled in
 - chart/index.html  gets the shared menu script added (the chart itself is built from the chart source zip)
+- Redesign (live 27 Nov 2026): after the old pages are built, tools/launch.py publishes the new pages from draft-*/
+  at /, /readings/, /book/, /chart/ and /this-season/, keeping each old page's search tags. Edit the drafts, not src/pages.
 
 Cloudflare serves the output as-is; there is no build step on their side, so run this before every commit.
 """
@@ -295,7 +297,7 @@ def main():
     wr('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % '\n'.join(locs))
     wr('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     # chart page: add the shared menu once
-    ch = rd('chart/index.html')
+    ch = rd('src/chart-source.html')   # the chart engine; the published /chart/ is the redesign (tools/launch.py)
     ch = re.sub(r'<script src="/assets/menu\.js[^"]*" defer></script>\n?', '', ch)
     ch = re.sub(r'<script src="/assets/trail\.js[^"]*" defer></script>\n?', '', ch)
     ch = re.sub(r'<script src="/assets/chart-music\.js[^"]*" defer></script>\n?', '', ch)
@@ -322,7 +324,9 @@ def main():
     # Bri, 4 Nov evening: it lives in Go Deeper, as the fourth card, as wide as Meet Yourself
     ch = ch.replace('<!--signup-slot-->', '<!--signup-slot-->\n' + signup('chart', '#top', 'su-grid', '', [('/assets/journal/chrome-star-5.webp', 'tr'), ('/assets/journal/chrome-star-2.webp', 'bl')]), 1)
     assert '<!--signup-->' in ch, 'chart: sign-up anchor not found'
-    wr('chart/index.html', ch)
+    wr('src/chart-source.html', ch)
+    # Redesign launch (Bri, 27 Nov 2026): the new pages replace Home, How It Works, Book, Your Chart and This Season.
+    import launch; launch.run(ROOT)
     print('built', ', '.join(o for o in PAGES if o.split('/')[0] not in SHELVED), '+ chart menu; shelved:', ', '.join(sorted(SHELVED)) or 'none', '; version', v)
 
 if __name__ == '__main__':
