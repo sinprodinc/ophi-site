@@ -317,6 +317,9 @@ tr.pick{cursor:pointer}tr.pick:hover td,tr.pick.on td{background:var(--paper-2)}
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
+<script>/* Preview only (27 Nov 2026): until launch, links to the real page paths open the new draft pages, so the redesign can be clicked through end to end. Does nothing on ophibybri.com. */
+(function(){if(/(^|\.)ophibybri\.com$/.test(location.hostname))return;var M={'/':'/draft-home/','/book/':'/draft-book/','/readings/':'/draft-how/','/chart/':'/draft-chart/','/this-season/':'/draft-season/'};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin)return;var t=M[u.pathname];if(!t)return;e.preventDefault();location.href=t+'?quiet=1'+u.hash},true)})();</script>
 <audio id="tune" src="/assets/ophi-music.mp3" loop preload="none"></audio>
 <div class="band tight"><div class="wrap"><div class="headline"><h1>This Is Your Sky.</h1><div class="byline">Your natal chart, cast free<span class="gl">&#x2726;</span>Whole sign houses<span class="gl">&#x2726;</span>Readings by Bri Godard</div></div></div></div>
 <div class="band" id="top" style="padding-top:1.6rem"><div class="wrap">
