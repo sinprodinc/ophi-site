@@ -46,7 +46,7 @@ CSS=r'''
 .chart .stage{position:relative;max-width:1180px;margin:clamp(20px,3vw,40px) auto 0;aspect-ratio:16/10}
 .chart .wheel{position:absolute;left:50%;top:50%;width:min(56%,560px);aspect-ratio:1;transform:translate(-50%,-50%)}
 .chart .wheel img{width:100%;height:100%;animation:spin 160s linear infinite}
-@media (max-width:1180px){.big-q .spill{display:none}}   /* Bri, 28 Nov: the sequins next to "ever-changing conversation" sat on the heading on tablets */
+@media (max-width:1279px){.big-q .spill{display:none}}   /* Bri, 28 Nov: the sequins next to "ever-changing conversation" sat on the heading on tablets */
 .on-touch{display:none}@media (hover:none){.on-hover{display:none}.on-touch{display:inline}}
 .chart .horizon{position:absolute;left:12%;right:12%;top:50%;border-top:1.5px dashed var(--ink)}
 .chart .horizon span{position:absolute;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--paper);padding:2px 8px}
@@ -175,7 +175,7 @@ MAIN=f'''
 </section>
 '''+news+'\n'+close+'\n</main>\n'
 MAIN=MAIN.replace('SPILLHIST',spill('sequins-silver','width:34%;right:0;bottom:0'))
-MAIN=MAIN.replace('SPILLQ',spill('sequins-red-pink','width:clamp(240px,25vw,360px);right:calc(50% - min(38vw,490px));top:20%;transform:rotate(-24deg)','hide-sm',' data-gather'))
+MAIN=MAIN.replace('SPILLQ',spill('sequins-red-pink','width:clamp(200px,17vw,300px);right:max(16px,calc(50% - 720px));top:14%;transform:rotate(-24deg)','hide-sm',' data-gather'))
 
 SCRIPT=r'''
 <script>
