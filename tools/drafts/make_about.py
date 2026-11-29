@@ -60,8 +60,10 @@ CSS = r'''
 .abri .print:hover{transform:rotate(-1deg) scale(1.03)}
 .abri .print img.ph{width:100%;height:auto;aspect-ratio:880/1100;object-fit:cover;filter:grayscale(1) contrast(1.05);border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
 .abri .print .clip{position:absolute;width:24%;left:38%;top:-11%;z-index:3}
-.abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(5deg);transition:transform .5s var(--ease)}
-.abri .note:hover{transform:rotate(1deg) translateY(-6px)}
+.abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(calc(5deg + var(--sw,0deg)));transition:transform .5s var(--ease)}
+.abri .note:hover{transform:rotate(calc(1deg + var(--sw,0deg))) translateY(-6px)}
+/* Bri, 29 Nov 2026: the Gemini and the "typical Gemini" note turn a little as you scroll past */
+.abri .note{transition:transform .25s linear}
 .abri .note img{width:100%;height:auto}
 .abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:var(--red);font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
 .abri .note .pin{position:absolute;width:22%;left:6%;top:6%}
@@ -147,9 +149,9 @@ MAIN = f'''
 <section class="abri" id="bri">
   <div class="wrap grid">
     <div class="pics rv">
-      <div class="gem fly" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
+      <div class="gem fly" data-sway="9" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
       <div class="print"><img class="clip" src="/assets/cork/binder-gold.webp" alt=""><img class="ph" src="/assets/bri-portrait.webp" width="880" height="1100" alt="Bri, the astrologer behind Ophi: a black-and-white portrait."></div>
-      <div class="note"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
+      <div class="note" data-sway="-6"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
       SPILLBRI
     </div>
     <div class="rv">
@@ -209,6 +211,7 @@ MAIN = MAIN.replace('SPILLBRI', spill('sequins-silver-black', 'width:26%;left:2%
 MAIN = MAIN.replace('SPILLQ', spill('sequins-red-pink', 'width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1', '', ' data-gather data-spread="44" data-rest=".05"'))
 
 SCRIPT = r'''
+<script src="/assets/motion.js"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -217,14 +220,8 @@ SCRIPT = r'''
   var tune=document.getElementById('tune'), mb=document.getElementById('music');
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   /* collage travels in from an outer ring as each section scrolls into view (same as How It Works) */
-  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
-  pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
-  function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  /* Bri, 29 Nov 2026: shared motion (assets/motion.js), smooth on phones too */
+  if(window.ophiFly) ophiFly('main .fly',{rot:24});
   /* the Serpent Bearer: the beat in the middle of the screen is read, the others rest */
   var bs=[].slice.call(document.querySelectorAll('.beat-s'));
   function mark(){ var mid=innerHeight*.5,best=null,bd=1e9; bs.forEach(function(b){var r=b.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=b;}}); bs.forEach(function(b){b.classList.toggle('on',b===best);}); }

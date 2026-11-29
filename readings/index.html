@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/music.js?v=96cac58b" data-ophi-music></script>
+<style data-ophi-music>.masthead nav button#music.mu{display:inline-flex;align-items:center;gap:7px;padding:5px 13px 4px;border:1.5px solid #ef5334;border-radius:999px;opacity:1;color:var(--cream,#f2f1ee);line-height:1.2;transition:background .2s,color .2s,box-shadow .2s}.masthead nav button#music.mu:hover,.masthead nav button#music.mu:focus-visible{background:#ef5334;color:#161310;border-color:#ef5334}.masthead nav button#music.mu:hover svg{fill:#161310}.masthead nav button#music.mu svg{width:9px;height:9px;fill:#ef5334;flex:none;transition:fill .2s}.masthead nav button#music.mu .mu-pause{display:none}.masthead nav button#music.mu[aria-pressed=true] .mu-play{display:none}.masthead nav button#music.mu[aria-pressed=true] .mu-pause{display:block}.masthead nav button#music.mu[aria-pressed=true]{color:#ef5334}@keyframes mu-ring{0%,70%,100%{box-shadow:0 0 0 0 rgba(239,83,52,0)}80%{box-shadow:0 0 0 5px rgba(239,83,52,.28)}}.masthead nav button#music.mu[aria-pressed=false]{animation:mu-ring 4.5s ease-out 1.5s infinite}.masthead nav button#music.mu.mu-wait{animation-duration:1.8s}@media (prefers-reduced-motion:reduce){.masthead nav button#music.mu{animation:none!important}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link rel="icon" href="/assets/favicon.png">
@@ -90,6 +92,16 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .arch img{width:100%;height:100%;animation:spin 160s linear infinite;transition:scale .8s var(--ease)}
 .arch a:hover img{scale:1.04}
 .sky .copy{padding-bottom:clamp(30px,5vw,70px)}
+/* Bri, 28 Nov 2026: on phones the chart arch (upper half only) sits under the title and text, full width; then Cast my chart, then the newsletter button */
+@media (max-width:900px){
+  .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
+  .sky .copy{display:contents}
+  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky .arch{order:4;width:100%;margin:22px 0 26px}   /* the upper half of the wheel only (Bri's arch), as wide as the page */
+  .sky .copy .btn{order:5;justify-self:start}
+  .sky .copy .hand{order:6}
+  .sky .copy .ix-news{order:7;justify-self:start;margin-bottom:clamp(30px,8vw,50px)}
+}
 .ix-news{position:relative;display:inline-flex;align-items:center;gap:10px;margin:26px 0 0 18px;padding:11px 16px 10px;font-family:var(--label);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--paper);text-decoration:none;white-space:normal;max-width:calc(100% - 22px);background:var(--ink);border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(22,19,16,.25);transition:transform .15s,box-shadow .15s}
 .ix-news svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ix-news:hover,.ix-news:focus-visible{transform:translate(-1px,-1px);background:var(--red);border-color:var(--red)}
@@ -119,6 +131,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 /* ---------- ophiuchus ---------- */
 .ophi{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(10px,2vw,30px);overflow:hidden}
 .ophi .stage{position:relative;max-width:1480px;margin:0 auto;height:clamp(700px,78vw,1040px)}
+.ophi img.pc{height:auto!important;max-height:none;flex:none;object-fit:contain}   /* Bri, 28 Nov: graphics only ever scale, never squash */
 .pc{position:absolute;will-change:transform}
 .ophi h2{position:absolute;z-index:4;left:48%;top:13%;font-size:clamp(64px,9vw,128px);letter-spacing:-.035em;line-height:.9}
 .tag{position:absolute;z-index:5;display:inline-flex;flex-direction:column;align-items:flex-start;cursor:default}
@@ -145,6 +158,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .card .front .art{flex:0 0 auto;height:28%;width:70%;display:flex;align-items:center;justify-content:center}
 .card .front .art img{max-height:100%;max-width:100%;object-fit:contain}
 .card .front h3{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1}
+.card{height:clamp(224px,28.8vw,361.6px);flex:none;align-self:flex-start}
+.card .front .art,.card .front h3{flex:none}
+.card .front p{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:2px}
 .card .front p{font-size:12px;line-height:1.5;letter-spacing:-.01em;color:var(--pencil);text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto;width:100%}
 .pull .again{margin-top:34px;opacity:0;transition:opacity .4s}
 .pull.done .again{opacity:1}
@@ -222,9 +238,12 @@ footer a{text-decoration:none}
 }
 @media(max-width:900px){
   .masthead nav a,.masthead nav button{font-size:12px}
-  .toc{grid-template-columns:repeat(2,1fr)}
   .season .top{grid-template-columns:1fr}
   .news form{grid-template-columns:1fr 1fr}
+}
+/* Bri, 28 Nov 2026: tablets keep the full design, scaled down; the stacked layouts start at phone size */
+@media(max-width:640px){
+  .toc{grid-template-columns:repeat(2,1fr)}
   .ophi .stage{height:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 var(--pad)}
   .ophi .pc,.ophi h2,.ophi .tag{position:relative;left:auto!important;top:auto!important;right:auto!important;width:auto}
   .ophi .eng,.ophi h2{z-index:3}
@@ -236,6 +255,7 @@ footer a{text-decoration:none}
   .ophi .hide-sm{display:none}
   .ophi .eng{width:min(360px,80vw)!important}
 }
+
 @media(max-width:700px){
   .masthead{grid-template-columns:1fr 1fr;row-gap:20px}
   .masthead h1{grid-column:1 / -1;grid-row:2}
@@ -243,7 +263,7 @@ footer a{text-decoration:none}
 }
 @media(max-width:560px){
   .masthead nav a,.masthead nav button{font-size:11.5px}
-  .card{width:40vw;aspect-ratio:5/9}
+  .card{width:40vw;aspect-ratio:5/9;height:72vw}
   .card .front{padding:14px 10px;gap:7px}
   .hide-sm{display:none}
   .d-near{display:none}
@@ -385,12 +405,11 @@ footer a{text-decoration:none}
     </nav>
     <h1><a href="/" aria-label="Ophi by Bri, home"><span class="wave-o">O</span>phi</a></h1>
     <nav class="r" aria-label="More">
-      <a href="/chart/">Your Chart</a><a href="/this-season/">This Season</a><button type="button" id="music" aria-pressed="false">Music</button>
+      <a href="/chart/">Your Chart</a><a href="/this-season/">This Season</a><button type="button" id="music" class="mu" aria-pressed="false" aria-label="Play music"><svg class="mu-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8l7 4.2-7 4.2z"/></svg><svg class="mu-pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg><span>Music</span></button>
     </nav>
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="hfront">
@@ -492,6 +511,7 @@ footer a{text-decoration:none}
 </footer>
 <div class="glow" aria-hidden="true"></div>
 
+<script src="/assets/motion.js?v=d5b17fbe"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -500,19 +520,11 @@ footer a{text-decoration:none}
   document.getElementById('tick').innerHTML=new Array(8).join(bit);
 
   /* music: off until pressed; ?quiet keeps it off */
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
 
   /* collage and notes travel in from an outer ring as each section scrolls into view */
-  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
-  pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
-  function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  /* Bri, 29 Nov 2026: shared motion (assets/motion.js), smooth on phones too */
+  if(window.ophiFly) ophiFly('main .fly',{rot:24});
   /* Bri, 27 Nov: sequins drift apart from each other as you scroll down (data-breathe: they spread, then gather again) */
   [].slice.call(document.querySelectorAll('.spill')).forEach(function(sp){ if(reduce) return;
     var bits=[].slice.call(sp.querySelectorAll('img')).map(function(im){ return [im,parseFloat(im.style.left)+parseFloat(im.style.width)/2-50,parseFloat(im.style.top)+5-50]; }), breathe=sp.hasAttribute('data-breathe');
