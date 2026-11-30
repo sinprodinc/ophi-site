@@ -175,6 +175,7 @@ MAIN=r'''
 
 SCRIPT=r'''
 <script src="/assets/season-data.js"></script>
+<script src="/assets/motion.js"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -272,13 +273,7 @@ SCRIPT=r'''
   var h=location.hash.slice(1); if(SIGNS.indexOf(h)>=0) setTimeout(function(){ openSign(SIGNS.indexOf(h)); },60);
 
   /* graphics travel in from an outer ring (Bri, 27 Nov) */
-  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
-  function measure(){ pcs.forEach(function(p){ p.style.transform=''; var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(210,innerWidth*.17), cy/d*Math.max(140,innerHeight*.18), cx>0?30:-30]; p._y=r.top+r.height/2+scrollY; }); fly(); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg)'; p.style.opacity=Math.max(0,1-1.6*m); }); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  if(window.ophiFly) ophiFly('main .fly',{rot:30,x0:210,xk:.17,y0:140,yk:.18});   /* Bri, 29 Nov 2026: shared motion, smooth on phones too */
   /* closing thought */
   var C=M.closing||{};
   document.getElementById('c-title').innerHTML=rich(C.title||('A final thought for *'+MON[mi]+'*'));

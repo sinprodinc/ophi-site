@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/music.js?v=96cac58b" data-ophi-music></script>
+<style data-ophi-music>.masthead nav button#music.mu{display:inline-flex;align-items:center;gap:7px;padding:5px 13px 4px;border:1.5px solid #ef5334;border-radius:999px;opacity:1;color:var(--cream,#f2f1ee);line-height:1.2;transition:background .2s,color .2s,box-shadow .2s}.masthead nav button#music.mu:hover,.masthead nav button#music.mu:focus-visible{background:#ef5334;color:#161310;border-color:#ef5334}.masthead nav button#music.mu:hover svg{fill:#161310}.masthead nav button#music.mu svg{width:9px;height:9px;fill:#ef5334;flex:none;transition:fill .2s}.masthead nav button#music.mu .mu-pause{display:none}.masthead nav button#music.mu[aria-pressed=true] .mu-play{display:none}.masthead nav button#music.mu[aria-pressed=true] .mu-pause{display:block}.masthead nav button#music.mu[aria-pressed=true]{color:#ef5334}@keyframes mu-ring{0%,70%,100%{box-shadow:0 0 0 0 rgba(239,83,52,0)}80%{box-shadow:0 0 0 5px rgba(239,83,52,.28)}}.masthead nav button#music.mu[aria-pressed=false]{animation:mu-ring 4.5s ease-out 1.5s infinite}.masthead nav button#music.mu.mu-wait{animation-duration:1.8s}@media (prefers-reduced-motion:reduce){.masthead nav button#music.mu{animation:none!important}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <link rel="icon" href="/assets/favicon.png">
@@ -320,12 +322,11 @@ footer a{text-decoration:none}
     </nav>
     <h1><a href="/" aria-label="Ophi by Bri, home"><span class="wave-o">O</span>phi</a></h1>
     <nav class="r" aria-label="More">
-      <a href="/chart/">Your Chart</a><a href="/this-season/">This Season</a><button type="button" id="music" aria-pressed="false">Music</button>
+      <a href="/chart/">Your Chart</a><a href="/this-season/">This Season</a><button type="button" id="music" class="mu" aria-pressed="false" aria-label="Play music"><svg class="mu-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8l7 4.2-7 4.2z"/></svg><svg class="mu-pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg><span>Music</span></button>
     </nav>
   </div>
 </header>
 <div class="lace" aria-hidden="true"></div>
-<audio id="tune" src="/assets/ophi-music-signs.mp3" loop preload="none"></audio>
 
 <main>
 <section class="sky" id="chart"><!-- Bri, 28 Nov 2026: silver stars removed here, by the newsletter button, by the card deck and by the This Season title -->
@@ -459,8 +460,6 @@ footer a{text-decoration:none}
   document.getElementById('tick').innerHTML=new Array(8).join(bit);
 
   /* music: off until pressed; ?quiet keeps it off */
-  var tune=document.getElementById('tune'), mb=document.getElementById('music');
-  mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
 
   /* this season: the month that's open (Los Angeles time, 12 hours early) */
   var D=window.OPHI_SEASON||{}, key;

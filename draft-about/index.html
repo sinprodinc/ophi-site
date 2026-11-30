@@ -297,8 +297,10 @@ footer a{text-decoration:none}
 .abri .print:hover{transform:rotate(-1deg) scale(1.03)}
 .abri .print img.ph{width:100%;height:auto;aspect-ratio:880/1100;object-fit:cover;filter:grayscale(1) contrast(1.05);border:10px solid var(--card);box-shadow:0 18px 30px -16px rgba(22,19,16,.45)}
 .abri .print .clip{position:absolute;width:24%;left:38%;top:-11%;z-index:3}
-.abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(5deg);transition:transform .5s var(--ease)}
-.abri .note:hover{transform:rotate(1deg) translateY(-6px)}
+.abri .note{position:absolute;right:0;bottom:6%;width:44%;z-index:4;transform:rotate(calc(5deg + var(--sw,0deg)));transition:transform .5s var(--ease)}
+.abri .note:hover{transform:rotate(calc(1deg + var(--sw,0deg))) translateY(-6px)}
+/* Bri, 29 Nov 2026: the Gemini and the "typical Gemini" note turn a little as you scroll past */
+.abri .note{transition:transform .25s linear}
 .abri .note img{width:100%;height:auto}
 .abri .note span{position:absolute;left:18%;right:10%;top:44%;font-family:var(--hand);color:var(--red);font-size:clamp(20px,2.2vw,30px);line-height:1;transform:rotate(-4deg)}
 .abri .note .pin{position:absolute;width:22%;left:6%;top:6%}
@@ -416,9 +418,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="abri" id="bri">
   <div class="wrap grid">
     <div class="pics rv">
-      <div class="gem fly" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
+      <div class="gem fly" data-sway="9" aria-hidden="true"><img src="/assets/press/gemini-constellation.webp" alt=""></div>
       <div class="print"><img class="clip" src="/assets/cork/binder-gold.webp" alt=""><img class="ph" src="/assets/bri-portrait.webp" width="880" height="1100" alt="Bri, the astrologer behind Ophi: a black-and-white portrait."></div>
-      <div class="note"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
+      <div class="note" data-sway="-6"><img src="/assets/cork/note-lined-clip.webp" alt=""><img class="pin" src="/assets/cork/pin-black.webp" alt=""><span>typical Gemini</span></div>
       <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:310/468;width:26%;left:2%;bottom:2%"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div>
     </div>
     <div class="rv">
@@ -505,6 +507,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="glow" aria-hidden="true"></div>
 <div class="draftnote label">Draft About, not live</div>
 
+<script src="/assets/motion.js"></script>
 <script>
 (function(){
   document.documentElement.classList.add('js');
@@ -521,14 +524,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var tune=document.getElementById('tune'), mb=document.getElementById('music');
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   /* collage travels in from an outer ring as each section scrolls into view (same as How It Works) */
-  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
-  pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
-  function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  /* Bri, 29 Nov 2026: shared motion (assets/motion.js), smooth on phones too */
+  if(window.ophiFly) ophiFly('main .fly',{rot:24});
   /* the Serpent Bearer: the beat in the middle of the screen is read, the others rest */
   var bs=[].slice.call(document.querySelectorAll('.beat-s'));
   function mark(){ var mid=innerHeight*.5,best=null,bd=1e9; bs.forEach(function(b){var r=b.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid); if(d<bd){bd=d;best=b;}}); bs.forEach(function(b){b.classList.toggle('on',b===best);}); }

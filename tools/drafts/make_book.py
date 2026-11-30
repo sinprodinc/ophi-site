@@ -271,6 +271,7 @@ NEWS
 '''
 
 SCRIPT=r'''
+<script src="/assets/motion.js"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -280,20 +281,7 @@ SCRIPT=r'''
   document.querySelectorAll('.beat button').forEach(function(b){ b.addEventListener('click',function(){ var li=b.parentNode, on=li.hasAttribute('open-b'); if(on) li.removeAttribute('open-b'); else li.setAttribute('open-b',''); b.setAttribute('aria-expanded',!on); }); });
   /* Bri, 27 Nov: collage pieces start on an outer ring around each reading and travel in to their places,
      each on its own timing as it scrolls into view. Tape behind titles uses its own path (data-path). */
-  var pcs=[].slice.call(document.querySelectorAll('.offer .fly'));
-  function measure(){ pcs.forEach(function(p){ var keep=p.style.transform; p.style.transform=p.getAttribute('data-base')||'';
-      var o=p.closest('.offer').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1, f=(p.getAttribute('data-from')||'0,0,0').split(',').map(Number);
-      var path=p.getAttribute('data-path');
-      p._v=path?path.split(',').map(Number):[cx/d*Math.max(230,innerWidth*.19), cy/d*Math.max(160,innerHeight*.19), (f[2]||12)*2];
-      p._y=r.top+r.height/2+scrollY; p.style.transform=keep; }); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return;
-      var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t)); var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:1-(1-Math.pow(1-t,2.2)), v=p._v;
-      p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+(p.getAttribute('data-base')||'');
-      p.style.opacity=Math.max(0,1-1.6*m); }); }
-  pcs.forEach(function(p){ if(p.getAttribute('data-base')===null) p.setAttribute('data-base',p.style.transform||''); });
-  function all(){ measure(); fly(); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',all); addEventListener('load',all); all();
+  if(window.ophiFly) ophiFly('.offer .fly',{scope:'.offer',x0:230,xk:.19,y0:160,yk:.19});   /* Bri, 29 Nov 2026: shared motion, smooth on phones too */
   var h=location.hash.slice(1), t=h&&document.getElementById(h); if(t&&t.classList.contains('beat')) t.setAttribute('open-b','');
 '''+cursor+reveal+'\n})();\n</script>'
 MAIN=MAIN.replace('POLICYTITLE',e(BC.POLICY_TITLE)).replace('POLICYITEMS','<li><b>Rescheduling</b>%s</li><li><b>More than 24 hours before</b>%s</li><li><b>Less than 24 hours before</b>%s</li>'%(e(pol[0]),e(pol[1].split('? ',1)[-1]),e(pol[2].split('? ',1)[-1]))).replace('FAQITEMS',faq).replace('NEWS',news)

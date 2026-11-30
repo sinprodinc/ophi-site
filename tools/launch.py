@@ -23,6 +23,26 @@ PATHS = {'/draft-home/': '/', '/draft-how/': '/readings/', '/draft-book/': '/boo
          '/draft-chart/': '/chart/', '/draft-season/': '/this-season/', '/draft-about/': '/about/'}
 FORM_ID = '246a440a-d889-11f1-b4fe-036fb995253d'   # EmailOctopus form "Basic"
 
+# Bri, 29 Nov 2026: the Music chip, a play sign in a coral ring so people notice it; it turns to a pause sign while playing
+MUSIC_BTN = ('<button type="button" id="music" class="mu" aria-pressed="false" aria-label="Play music">'
+             '<svg class="mu-play" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 .8l7 4.2-7 4.2z"/></svg>'
+             '<svg class="mu-pause" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2.2v8H2zM5.8 1H8v8H5.8z"/></svg>'
+             '<span>Music</span></button>')
+MUSIC_HEAD = ('<script src="/assets/music.js?v={MV}" data-ophi-music></script>\n'
+              '<style data-ophi-music>'
+              '.masthead nav button#music.mu{display:inline-flex;align-items:center;gap:7px;padding:5px 13px 4px;border:1.5px solid #ef5334;border-radius:999px;opacity:1;color:var(--cream,#f2f1ee);line-height:1.2;transition:background .2s,color .2s,box-shadow .2s}'
+              '.masthead nav button#music.mu:hover,.masthead nav button#music.mu:focus-visible{background:#ef5334;color:#161310;border-color:#ef5334}'
+              '.masthead nav button#music.mu:hover svg{fill:#161310}'
+              '.masthead nav button#music.mu svg{width:9px;height:9px;fill:#ef5334;flex:none;transition:fill .2s}'
+              '.masthead nav button#music.mu .mu-pause{display:none}'
+              '.masthead nav button#music.mu[aria-pressed=true] .mu-play{display:none}.masthead nav button#music.mu[aria-pressed=true] .mu-pause{display:block}'
+              '.masthead nav button#music.mu[aria-pressed=true]{color:#ef5334}'
+              '@keyframes mu-ring{0%,70%,100%{box-shadow:0 0 0 0 rgba(239,83,52,0)}80%{box-shadow:0 0 0 5px rgba(239,83,52,.28)}}'
+              '.masthead nav button#music.mu[aria-pressed=false]{animation:mu-ring 4.5s ease-out 1.5s infinite}'
+              '.masthead nav button#music.mu.mu-wait{animation-duration:1.8s}'
+              '@media (prefers-reduced-motion:reduce){.masthead nav button#music.mu{animation:none!important}}'
+              '</style>')
+
 # Search tags carried over from the old page at the same address.
 SEO = re.compile(r'<title>[^<]*</title>|<meta name="description"[^>]*>|<meta name="p:domain_verify"[^>]*>|'
                  r'<link rel="canonical"[^>]*>|<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|'
@@ -80,6 +100,8 @@ def news_form(v):
 def run(root):
     rd = lambda p: open(os.path.join(root, p), encoding='utf-8').read()
     v = hashlib.sha1((rd('assets/signup.css') + rd('assets/signup.js')).encode()).hexdigest()[:8]
+    mv = hashlib.sha1(rd('assets/music.js').encode()).hexdigest()[:8]
+    mov = hashlib.sha1(rd('assets/motion.js').encode()).hexdigest()[:8]
     for draft, out in PAGES.items():
         new = rd(draft + '/index.html')
         old = rd(out) if os.path.exists(os.path.join(root, out)) else ''
@@ -96,14 +118,18 @@ def run(root):
         # 3. links to the drafts -> real addresses
         for a, b in PATHS.items():
             new = new.replace('"%s' % a, '"%s' % b)
-        # 3b. Bri, 28 Nov 2026: the Music button's click handler had been copied in twice on some pages, so one click
-        #     started the music and the second copy stopped it again. Keep only the first.
+        # 3b. Bri, 29 Nov 2026: the music is run by assets/music.js on every page (it keeps playing from page to page),
+        #     so the pages' own Music click handlers and <audio> tags come out, and the Music chip gets its play sign
+        #     and coral ring. (Before this, some pages had the handler twice, so one click started and stopped it.)
         mus = re.compile(r"\n  var tune=document\.getElementById\('tune'\), mb=document\.getElementById\('music'\);\n  mb\.addEventListener\('click',function\(\)\{[^\n]*\}\);")
-        hits = mus.findall(new)
-        if len(hits) > 1:
-            parts = mus.split(new)
-            new = parts[0] + hits[0] + ''.join(parts[1:])
-        assert len(mus.findall(new)) <= 1, draft + ': Music button handler twice'
+        new = mus.sub('', new)
+        assert "getElementById('tune')" not in new, draft + ': old Music handler left'
+        new = re.sub(r'<audio id="tune"[^>]*></audio>\n?', '', new)
+        new, n = re.subn(r'<button type="button" id="music" aria-pressed="false">Music</button>', MUSIC_BTN, new)
+        assert n == 1, draft + ': Music button not found'
+        new = new.replace('<meta name="viewport"', MUSIC_HEAD.replace('{MV}', mv) + '\n<meta name="viewport"', 1)
+        assert 'data-ophi-music' in new, draft + ': music script not added'
+        new = new.replace('src="/assets/motion.js"', 'src="/assets/motion.js?v=%s"' % mov)
         # 4. the newsletter box: the real form in place of the mock-up
         mock = re.compile(r'<form onsubmit="event\.preventDefault\(\);this\.querySelector\(\'button\'\)\.textContent=\'Draft: not connected yet\'">.*?</form>', re.S)
         if mock.search(new):

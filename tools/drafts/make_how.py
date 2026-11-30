@@ -178,6 +178,7 @@ MAIN=MAIN.replace('SPILLHIST',spill('sequins-silver','width:34%;right:0;bottom:0
 MAIN=MAIN.replace('SPILLQ',spill('sequins-red-pink','width:clamp(200px,17vw,300px);right:max(16px,calc(50% - 720px));top:14%;transform:rotate(-24deg)','hide-sm',' data-gather'))
 
 SCRIPT=r'''
+<script src="/assets/motion.js"></script>
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,14 +186,8 @@ SCRIPT=r'''
   var tune=document.getElementById('tune'), mb=document.getElementById('music');
   mb.addEventListener('click',function(){ if(tune.paused){tune.play();mb.setAttribute('aria-pressed','true');mb.textContent='Music ♪';} else {tune.pause();mb.setAttribute('aria-pressed','false');mb.textContent='Music';} });
   /* collage and notes travel in from an outer ring as each section scrolls into view */
-  var pcs=[].slice.call(document.querySelectorAll('main .fly'));
-  pcs.forEach(function(p){ p.setAttribute('data-base',p.style.transform||''); });
-  function measure(){ pcs.forEach(function(p){ p.style.transform=p.getAttribute('data-base'); var o=p.closest('section').getBoundingClientRect(), r=p.getBoundingClientRect();
-      var cx=r.left+r.width/2-(o.left+o.width/2), cy=r.top+r.height/2-(o.top+o.height/2), d=Math.hypot(cx,cy)||1;
-      p._v=[cx/d*Math.max(220,innerWidth*.18), cy/d*Math.max(150,innerHeight*.18), cx>0?24:-24]; p._y=r.top+r.height/2+scrollY; }); fly(); }
-  function fly(){ var vh=innerHeight; pcs.forEach(function(p){ if(!p._v) return; var t=(vh*1.08-(p._y-scrollY))/(vh*.62); t=Math.max(0,Math.min(1,t));
-      var m=(reduce||innerWidth<=900||matchMedia("(pointer:coarse)").matches)?0:Math.pow(1-t,2.2), v=p._v; p.style.transform='translate('+(v[0]*m)+'px,'+(v[1]*m)+'px) rotate('+(v[2]*m)+'deg) '+p.getAttribute('data-base'); p.style.opacity=Math.max(0,1-1.6*m); }); }
-  addEventListener('scroll',fly,{passive:true}); addEventListener('resize',measure); addEventListener('load',measure); measure();
+  /* Bri, 29 Nov 2026: shared motion (assets/motion.js), smooth on phones too */
+  if(window.ophiFly) ophiFly('main .fly',{rot:24});
 '''+seqjs+cursor+reveal+'\n})();\n</script>'
 
 CLIPJS='<script>\n/* Bri, 27 Nov 2026: the torn paper keeps its shape. "Read more" just shows the text; the paper only scales with the page. */\n(function(){var cl=[].slice.call(document.querySelectorAll(\'.clip\'));\n  function fit(){cl.forEach(function(c){var d=c.querySelector(\'details\'),w=c.offsetWidth;\n    if(!d||!d.open){c._r=c.offsetHeight/w;} c.style.setProperty(\'--ph\',Math.round(w*(c._r||0.6))+\'px\');});}\n  addEventListener(\'resize\',fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit); fit();\n})();\n</script>\n'
