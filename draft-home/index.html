@@ -500,8 +500,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     pcs.forEach(function(p){var f=(p.getAttribute('data-from')||'0,0,0').split(',').map(Number), k=1-e;
       p.style.transform='translate('+(f[0]*k)+'px,'+(f[1]*k)+'px) rotate('+(f[2]*k)+'deg)'; p.style.opacity=Math.min(1,e*1.6);}); }
   window.addEventListener('scroll',drift,{passive:true}); window.addEventListener('resize',drift); drift();
-  /* Bri, 2 Dec 2026: on phones the collage pieces and the Inside This Edition pictures gather in from the screen edges, like the other pages */
-  if(PHONE && window.ophiFly) ophiFly('.ophi .pc, .inside .toc .pic',{rot:24});
+  /* Bri, 2 Dec 2026: on phones the Ophiuchus collage pieces gather in from the screen edges, like the other pages (Inside This Edition keeps its fade-in) */
+  if(PHONE && window.ophiFly) ophiFly('.ophi .pc',{rot:24});
 
 
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
