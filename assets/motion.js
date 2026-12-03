@@ -5,7 +5,7 @@
    - a phone's address bar showing or hiding (a height-only resize) is ignored, so pieces don't jump mid-scroll;
    - each piece follows its section's live position, so images loading late can't make it arrive at the wrong moment;
    - updates run once per screen frame;
-   - on phones the ring is small and nothing fades: pieces stay on the page and simply gather in.
+   - on phones pieces start at the edge of the screen (the page itself never widens) and glide in over a longer stretch, no fading.
    data-base   = the piece's own resting transform (kept after the motion)
    data-from   = "x,y,turn": Book page pieces, the turn sets their spin
    data-path   = "x,y,turn": a fixed path instead of the ring (tape behind titles)
@@ -43,10 +43,10 @@
         var cx = a[0] + pw / 2 - (b[0] + s.offsetWidth / 2), cy = a[1] + ph / 2 - (b[1] + s.offsetHeight / 2), d = Math.hypot(cx, cy) || 1;
         var f = (p.getAttribute('data-from') || '').split(',').map(Number), path = p.getAttribute('data-path');
         var turn = o.rot != null ? (cx > 0 ? o.rot : -o.rot) : (f[2] || 12) * 2, v;
-        if (path) { v = path.split(',').map(Number); if (PH) v = [v[0] * .4, v[1] * .4, v[2] * .4]; }
+        if (path) { v = path.split(',').map(Number); if (PH) v = [v[0] * .7, v[1] * .7, v[2] * .7]; }
         else if (PH) {   // phones: in from the nearer side (pieces stacked down the middle alternate sides), a short way, a small turn
           var sx = Math.abs(cx) > W * .08 ? (cx > 0 ? 1 : -1) : (i % 2 ? 1 : -1);
-          v = [sx * W * .17, cy / d * VH * .05, sx * Math.abs(turn) * .4];
+          v = [sx * W * .5, cy / d * VH * .06, sx * Math.abs(turn) * .7];   // Bri, 2 Dec 2026: from the edge of the screen, clearly visible
         }
         else v = [cx / d * Math.max(o.x0 || 220, W * (o.xk || .18)), cy / d * Math.max(o.y0 || 150, VH * (o.yk || .18)), turn];
         p._v = v; p._s = s; p._dy = a[1] + ph / 2 - b[1]; p._tr = null;
@@ -59,7 +59,7 @@
       pcs.forEach(function (p) {
         if (!p._v) return;
         var r = rects.get(p._s); if (!r) { r = p._s.getBoundingClientRect(); rects.set(p._s, r); }
-        var t = (VH * 1.08 - (r.top + p._dy)) / (VH * .62); t = t < 0 ? 0 : t > 1 ? 1 : t;
+        var t = PH ? (VH * 1.12 - (r.top + p._dy)) / (VH * .78) : (VH * 1.08 - (r.top + p._dy)) / (VH * .62); t = t < 0 ? 0 : t > 1 ? 1 : t;   // phones: a longer, easier glide
         var m = reduce ? 0 : Math.pow(1 - t, 2.2), v = p._v;
         var tr = 'translate3d(' + (v[0] * m).toFixed(1) + 'px,' + (v[1] * m).toFixed(1) + 'px,0) rotate(' + (v[2] * m).toFixed(2) + 'deg)' +
           (p.hasAttribute('data-sway') ? ' rotate(var(--sw,0deg))' : '') + ' ' + p.getAttribute('data-base');
