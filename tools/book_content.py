@@ -16,7 +16,7 @@ READINGS = [  # Bri, 27 Nov 2026: new structure, matches Cal.com
     ('Growth & Redirection', 109, 'A 55-minute intake session for growth and big changes, such as a Saturn return, a breakup, a job loss or a career change: your birth chart and the transits ahead, built into a plan of follow-up sessions.',
      'https://cal.com/ophibybri/growth-redirection'),
     ('Follow-Up Session', 89, 'A 45-minute session after your intake, going deep on one topic from your plan and its transits.',
-     'https://cal.com/ophibybri/quickie'),
+     'https://cal.com/ophibybri/follow-up'),
 ]
 TOPIC = 'Growth & Redirection'
 

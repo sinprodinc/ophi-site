@@ -34,7 +34,7 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
    tag="Building, session by session.",
    body="After your intake session. Covering major chart patterns and current/future transits, picked from the plan we built during your intake. Whether you're looking to address love, work, family, we go deep in specific sections, and talk through what to actually do with what's in front of you. You leave each session with your recording and takeaways, and the next session builds on the last. Built to achieve a goal.",
    pts=['Built on your intake and your goals','One topic and its transits each session','Book them at your own pace'],
-   cal='https://cal.com/ophibybri/quickie',gift=None,
+   cal='https://cal.com/ophibybri/follow-up',gift=None,
    art='/assets/press/relic-hourglass.svg',seq='sequins-silver-black',breathe=False,art_w='62%',strip=None,note="you\u2019re doing<br>great, sweetie",
    bits=[('newsprint-ribbon','left:-4%;top:6%;width:min(46%,560px);transform:rotate(-8deg)','-320,-80,-10'),('newsprint-star','left:max(18%,calc(50% - 400px));top:5%;width:min(9%,110px)','-60,-220,40')]),
 ]
