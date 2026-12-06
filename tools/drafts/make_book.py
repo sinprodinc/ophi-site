@@ -37,6 +37,14 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
    cal='https://cal.com/ophibybri/follow-up',gift=None,
    art='/assets/press/relic-hourglass.svg',seq='sequins-silver-black',breathe=False,art_w='62%',strip=None,note="you\u2019re doing<br>great, sweetie",
    bits=[('newsprint-ribbon','left:-4%;top:6%;width:min(46%,560px);transform:rotate(-8deg)','-320,-80,-10'),('newsprint-star','left:max(18%,calc(50% - 400px));top:5%;width:min(9%,110px)','-60,-220,40')]),
+ dict(id='personal-edition',name='The Personal Edition',kick='Not ready for a call?',price='24',total='$25.20',time='3-page chart edition',
+   btn='Get your Personal Edition',
+   tag="Your chart, in print.",
+   body="Three pages made for one person: your birth chart drawn with your Big Three circled in pencil, your Sun, Moon and Rising, your chart ruler, the aspects that shape you, questions to journal on and your Ophiuchus placement.\n\nEnter your birth date, time and place at checkout. Bri prepares it by hand and it arrives in your inbox within 3 days. If you'd like to go further, it's a lovely way in before a Meet Yourself reading.",
+   pts=['Your birth chart, drawn','Sun, Moon, Rising and your chart ruler','Questions to journal on'],
+   cal='https://buy.stripe.com/9B66oI7T34b29T3cla4c805',gift=None,
+   art='/assets/press/ophiuchus-engraving.webp',seq='sequins-coral-lilac',breathe=False,art_w='70%',strip=None,
+   bits=[('newsprint-strip-long','left:-3%;bottom:2%;width:min(34%,420px);transform:rotate(-4deg)','-300,-60,-8'),('newsprint-star','right:max(14%,calc(50% - 420px));top:4%;width:min(8%,100px)','60,-220,40')]),
 ]
 from spill import spill
 def offer(r,i):
@@ -61,7 +69,7 @@ def offer(r,i):
     <p class="tagl">{e(r['tag'])}</p>
     <ul class="pts">{''.join('<li>'+e(x)+'</li>' for x in r['pts'])}</ul>
     <details class="more"><summary class="label">Read more</summary>{para(r['body'])}</details>
-    <div class="acts"><a class="btn solid" href="{r['cal']}" target="_blank" rel="noopener">Book {r['name']} →</a>{gift}</div>
+    <div class="acts"><a class="btn solid" href="{r['cal']}" target="_blank" rel="noopener">{r.get('btn','Book '+r['name'])} →</a>{gift}</div>
   </div>
 </article>'''
 
