@@ -103,7 +103,7 @@ html body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repea
 .t-grey .gtape{left:-6%;top:-14%;width:114%;height:124%}
 .t-crumple .gtape{left:-7%;top:-22%;width:116%;height:150%;transform:rotate(7deg)}   /* Bri, 28 Nov: Follow-Up gets its tape too (still) */
 /* Bri, 28 Nov: kicker, title, price, line, Intake label and Book sit on the same rows in all three */
-@supports (grid-template-rows:subgrid){.ggrid{grid-template-rows:repeat(6,auto);row-gap:0}@media(max-width:860px){.gcard .go{margin-bottom:54px}}.gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;justify-items:start;align-content:start}.gcard .ghand,.gcard .gk{align-self:end}.gcard .go{align-self:start;margin-top:14px}}
+@supports (grid-template-rows:subgrid){.ggrid{grid-template-rows:repeat(6,auto);row-gap:0}.gcard{display:grid;grid-row:span 6;grid-template-rows:subgrid;justify-items:start;align-content:start}.gcard .ghand,.gcard .gk{align-self:end}.gcard .go{align-self:start;margin-top:14px}}
 .gsub{margin:12px 0 0!important}
 .t-long .gtape{left:-8%;top:-6%;width:128%;height:112%;opacity:.9}
 .ghook{position:absolute;right:-.75em;top:-.2em;width:.6em;z-index:1}
@@ -115,7 +115,12 @@ html body{background:#f2f1ee url(/assets/press/paper.webp) 0 0/1280px auto repea
 .gtag{font-family:var(--title);font-size:clamp(19px,1.7vw,23px);line-height:1.15;margin:12px 0 16px;text-wrap:balance}
 .gcard .go{margin-top:auto;font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px}
 .gcard:hover .go{color:var(--red)}
-@media(max-width:860px){.ggrid{grid-template-columns:1fr;gap:54px;max-width:440px;margin-left:auto;margin-right:auto}}
+/* Bri, 6 Dec 2026: tablets keep the three columns, scaled down; phones stack the three with even spacing
+   (the stacked grid used to put a 54px gap between every line inside each reading) */
+@media(max-width:999px){.ggrid{gap:clamp(18px,3vw,32px)}.gt{font-size:max(22px,3.4vw)}.gp{font-size:max(22px,3.4vw)}.gtag{font-size:max(15px,1.9vw)}.gmeta{flex-direction:column;align-items:flex-start;gap:6px}.ghook{display:none}}
+@media(max-width:640px){.ggrid{display:flex;flex-direction:column;gap:52px;max-width:440px;margin-left:auto;margin-right:auto}
+  .gcard{display:flex}.gcard .ghand,.gcard .gk{align-self:flex-start}.gcard .ghand{height:auto;margin-bottom:4px}.gcard .gk{min-height:0}.gmeta{flex-direction:row;align-items:baseline;gap:10px}.gsub:empty{display:none}.gcard .go{margin-top:18px}
+  .gt{font-size:clamp(32px,9vw,42px)}.gp{font-size:clamp(30px,8.5vw,38px)}.gtag{font-size:19px;margin:10px 0 0}.ghook{display:block}}
 input[type=text],input[type=number],select,textarea{border-width:1.5px}
 .chip,.btn.small,.legend span,.leg{border-width:1.5px}
 #serpent .card,.band.ink .card{box-shadow:0 22px 36px -24px rgba(22,19,16,.55)}
@@ -159,6 +164,30 @@ def eng(a,b):
     global c
     assert c.count(a)==1, a[:80]; c=c.replace(a,b)
 eng(*eng_intro)
+# Bri, 6 Dec 2026: the Big Three back at the top of the wheel, as three boxes
+eng('<div class="meta" id="meta"></div>', '<div class="meta" id="meta"></div>\n  <div class="big3" id="bigThree" aria-label="Your Big Three" hidden></div>')
+eng("  $('#meta').innerHTML = bits.join('');\n", """  $('#meta').innerHTML = bits.join('');
+  drawBigThree();
+""")
+eng("function drawMeta() {", """function drawBigThree() {
+  var el = $('#bigThree'); if (!el) return;
+  var ch = state.chart;
+  if (!ch || state.example) { el.hidden = true; el.innerHTML = ''; return; }
+  var sun = ch.points.filter(function (p) { return p.id === 'sun'; })[0], moon = ch.points.filter(function (p) { return p.id === 'moon'; })[0],
+      asc = ch.timeKnown ? ch.angles.filter(function (a) { return a.id === 'asc'; })[0] : null;
+  function box(label, id, p, note) {
+    var sign = p ? '<span class="b3-gl" aria-hidden="true">' + SGL[p.sign] + '</span>' + p.signName : 'Unknown';
+    var sub = p ? E.fmtDeg(p.deg) + (p.house ? '<span class="b3-dot" aria-hidden="true">&#x2726;</span>' + ord(p.house) + ' house' : '') : '';
+    return '<div class="b3" data-id="' + id + '"><p class="b3-k">' + label + '</p><p class="b3-s">' + sign + '</p>' +
+      (sub ? '<p class="b3-d">' + sub + '</p>' : '') + (note ? '<p class="b3-n">' + note + '</p>' : '') + '</div>';
+  }
+  var edge = function (p, w) { return p && (p.deg < w || p.deg > 30 - w); };
+  el.innerHTML = box('Sun', 'sun', sun) +
+    box('Moon', 'moon', moon, !ch.timeKnown && edge(moon, 7) ? 'Near a sign edge. A birth time would confirm it.' : '') +
+    box('Rising', 'asc', asc, !ch.timeKnown ? 'Needs a birth time' : edge(asc, 1) ? 'On a sign edge. Double-check the birth time.' : '');
+  el.hidden = false;
+}
+function drawMeta() {""")
 eng("var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key,","var ln = sv('line', { 'class': 'asp asp-' + as.type, 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
 eng("var hit = sv('line', { 'class': 'hit', 'data-key': as.key,","var hit = sv('line', { 'class': 'hit', 'data-key': as.key, 'data-a': as.a, 'data-b': as.b,")
 eng("function applyWheelState() {\n  var f = state.focus, sel = state.userSel ? state.selected : null, linked = {};",
@@ -194,6 +223,18 @@ eng("$('#focusClear').addEventListener(",
     W.addEventListener('click', function () { HOV = null; }, true); })();
   $('#focusClear').addEventListener(""")
 LAV_CSS = """
+/* Bri, 6 Dec 2026: the Big Three, three press boxes under the birth details; three across at every width */
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,18px);max-width:760px;margin:-.4rem auto clamp(1.4rem,3vw,2.2rem)}
+.big3[hidden]{display:none}
+.b3{border:1.5px solid var(--ink);background:var(--paper-hi);padding:clamp(10px,1.6vw,16px) clamp(8px,1.6vw,18px) clamp(10px,1.4vw,14px);text-align:center;box-shadow:0 18px 30px -24px rgba(22,19,16,.45)}
+.b3 p{margin:0}
+.b3-k{font-family:var(--label);font-size:clamp(9.5px,1vw,11px);letter-spacing:.18em;text-transform:uppercase;color:var(--pencil,#6b655c)}
+.b3-s{font-family:var(--title);font-size:clamp(21px,3.6vw,36px);line-height:1;letter-spacing:-.02em;margin:clamp(6px,.9vw,10px) 0 clamp(5px,.7vw,8px)!important;white-space:nowrap}
+.b3-gl{color:var(--coral,#ef5334);font-family:var(--body);font-size:.62em;margin-right:.22em;vertical-align:.12em}
+.b3-d{font-family:var(--label);font-size:clamp(9px,.95vw,10.5px);letter-spacing:.12em;text-transform:uppercase}
+.b3-dot{color:var(--coral,#ef5334);margin:0 .5em}
+.b3-n{font-family:var(--body);font-size:clamp(10.5px,1vw,12px);line-height:1.35;color:#413b32;margin-top:6px!important}
+@media(max-width:420px){.b3-s{font-size:clamp(17px,5.4vw,21px)}.b3-d .b3-dot{display:block;height:2px;overflow:hidden;visibility:hidden;margin:0}.b3-d{line-height:1.5}}
 /* Bri, 28 Nov 2026: a little life back in the math. Lavender for trines and sextiles (lines, dots, aspect symbols). */
 :root{--lav:#6a4fb0}
 :is(#wheel,#boothWheel) .asp-trine,:is(#wheel,#boothWheel) .asp-sextile{stroke:var(--lav)}
