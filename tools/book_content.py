@@ -111,8 +111,7 @@ def ld_offers():
     return [{'@context': 'https://schema.org', '@type': 'Service', 'name': n, 'serviceType': 'Astrology reading',
              'description': d, 'areaServed': 'Worldwide (online)',
              'provider': {'@type': 'ProfessionalService', 'name': 'Ophi by Bri', 'url': SITE + '/'},
-             'offers': {'@type': 'Offer', 'price': '%d.00' % p, 'priceCurrency': 'CAD', 'url': u,
-                        'availability': 'https://schema.org/InStock'}} for n, p, d, u in READINGS]
+             'url': u} for n, p, d, u in READINGS]   # Bri, 18 Dec 2026: prices only at checkout, not on the site or in search
 
 
 LD_PERSON = {'@context': 'https://schema.org', '@type': 'Person', '@id': SITE + '/#bri', 'name': 'Bri Godard',
@@ -124,7 +123,6 @@ LD_BUSINESS = {'@context': 'https://schema.org', '@type': 'ProfessionalService',
                'name': 'Ophi by Bri', 'slogan': 'Awakening Astrology', 'url': SITE + '/',
                'logo': SITE + '/assets/apple-touch-icon.png', 'image': SITE + '/assets/og/ophi-share.jpg',
                'founder': {'@id': SITE + '/#bri'}, 'areaServed': ['Canada', 'Worldwide (online)'],
-               'priceRange': '$69 to $109 CAD',
                'sameAs': ['https://www.instagram.com/brigodard/']}
 
 

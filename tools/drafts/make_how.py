@@ -15,10 +15,11 @@ seqjs=re.search(r'(  /\* Bri, 27 Nov: sequins drift apart.*?go\(\); \}\);\n)',H,
 e=H_.escape
 
 HELP=[ # Bri's corkboard notes, verbatim
- ("Kind of like soul therapy","Sometimes, you just need a place to talk things through.","Who you are, where you've been, and where you're headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself."),
+ ("Kind of like soul therapy","It's just more human.","Who you are, where you've been, and where you're headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through."),  # Bri, 18 Dec 2026
  ("Seeing your own strengths","The funny thing about your natural gifts is that you might not even recognize them as gifts.","They've always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use."),
- ("Living with intention","Once you understand why you move through life the way you do, autopilot doesn't feel quite so automatic anymore.","Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it."),
- ("Making peace with your contradictions","Not every part of you is going to get along.","We're complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it's useful, and when it might be getting in your way."),
+ ("Living with intention","Because autopilot is for cars.",  # Bri, 18 Dec 2026
+  "Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it."),
+ ("Making peace with your contradictions","Not every part of you is going to get along.","We're complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it's useful, and when it might be getting in the way."),
 ]
 PARTS=[('☉︎','Planets','what','Each planet represents a different part of the human experience.','/assets/press/relic-moon.png'),
        ('♈︎','Signs','how','The signs describe how those themes may express themselves.','/assets/stamps/zodiac-wheel.webp'),
@@ -67,7 +68,7 @@ CSS=r'''
 .part p{font-size:13px;color:var(--pencil);max-width:24ch}
 .big-q{position:relative;padding:clamp(60px,9vw,130px) 0;text-align:center}
 .big-q p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
-.big-q blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:14ch;margin:18px auto 0}
+.big-q blockquote{font-family:var(--title);font-size:clamp(44px,6.4vw,100px);line-height:.95;letter-spacing:-.035em;max-width:19ch;margin:18px auto 0;text-wrap:balance}   /* Bri, 18 Dec 2026: longer line, so a touch smaller and wider */
 .big-q blockquote em{font-style:italic}
 .big-q .sub{max-width:52ch;margin:24px auto 0;color:var(--pencil)}
 .helps{position:relative;padding:clamp(50px,7vw,100px) 0;overflow:hidden}
@@ -86,7 +87,7 @@ CSS=r'''
 .seen{position:relative;padding:clamp(60px,8vw,120px) 0;text-align:center;overflow:hidden}
 .seen h2{font-size:clamp(56px,8.6vw,130px);max-width:11ch;margin:0 auto;line-height:.9}
 .seen p{max-width:50ch;margin:24px auto 0;color:var(--pencil)}
-.seen .hand{font-family:var(--hand);font-size:clamp(24px,2.4vw,32px);color:var(--red);margin-top:18px}
+.seen .hand{font-family:var(--hand);font-size:clamp(24px,2.4vw,32px);color:var(--red);margin-top:28px}
 @media(max-width:900px){
   .hist .grid{grid-template-columns:1fr}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -150,9 +151,9 @@ MAIN=f'''
 <section class="big-q">
   SPILLQ
   <div class="wrap rv">
-    <p class="k">The big picture ✦ Your potential, mapped</p>
-    <blockquote>Your chart is an ever&#8209;changing <em>conversation.</em></blockquote>
-    <p class="sub">Together, these placements create a picture of your potential: your strengths, your challenges, your instincts, and the patterns you may encounter along the way.</p>
+    <p class="k">The big picture ✦ Your potential</p>
+    <blockquote>Your chart speaks to the evolving circumstance of your life.</blockquote>
+    <p class="sub">Together, these placements create a picture of your potential, your strengths, your challenges, your instincts, and the patterns you may encounter along the way. Your chart may reveal solutions as well as raise new questions.</p>
   </div>
 </section>
 
@@ -168,7 +169,6 @@ MAIN=f'''
   <div class="wrap rv">
     <p class="label" style="color:var(--red)">05 ✦ The part no one expects</p>
     <h2 class="h2" style="margin-top:14px">Being seen changes everything.</h2>
-    <p>There's something pretty extraordinary about hearing a truth about yourself spoken by someone else, especially when it's something you've always felt but never quite had the words for.</p>
     <p class="hand">I can't wait for you to experience it.</p>
     <p style="margin-top:26px"><a class="btn solid" href="/draft-book/">Book a reading →</a></p>
   </div>
