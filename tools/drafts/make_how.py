@@ -15,7 +15,7 @@ seqjs=re.search(r'(  /\* Bri, 27 Nov: sequins drift apart.*?go\(\); \}\);\n)',H,
 e=H_.escape
 
 HELP=[ # Bri's corkboard notes, verbatim
- ("Kind of like soul therapy","It's just more human.","Who you are, where you've been, and where you're headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through."),  # Bri, 18 Dec 2026
+ ("Kind of like soul therapy","But it's not therapy.","Who you are, where you've been, and where you're headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through."),  # Bri, 18 Dec 2026
  ("Seeing your own strengths","The funny thing about your natural gifts is that you might not even recognize them as gifts.","They've always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use."),
  ("Living with intention","Because autopilot is for cars.",  # Bri, 18 Dec 2026
   "Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it."),

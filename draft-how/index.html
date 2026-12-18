@@ -85,6 +85,10 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .sky h2{font-size:clamp(64px,8vw,116px);margin-top:16px}
 .sky h2 em{font-style:italic}
 .sky p.lede{max-width:32ch;margin:22px 0 28px;color:var(--pencil)}
+/* Bri, 18 Dec 2026: what the free chart shows, as a list */
+.sky ul.sees{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid var(--ink);max-width:300px}
+.sky ul.sees li{padding:9px 0 8px 24px;border-bottom:1px solid rgba(22,19,16,.25);position:relative;font-family:var(--label);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.sky ul.sees li::before{content:"✦";position:absolute;left:2px;color:var(--red)}
 .hand{font-family:var(--hand);color:#2b2927;font-size:24px;line-height:1.1}
 .arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end;width:100%;margin-bottom:clamp(30px,5vw,70px)}
 .arch a{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:block}
@@ -95,7 +99,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 @media (max-width:900px){
   .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
   .sky .copy{display:contents}
-  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky h2{order:2}.sky .lede{order:3;margin-bottom:6px}
   .sky .arch{order:4;width:100%;margin:22px 0 26px}   /* the upper half of the wheel only (Bri's arch), as wide as the page */
   .sky .copy .btn{order:5;justify-self:start}
   .sky .copy .hand{order:6}
@@ -108,7 +112,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .ix-news img{position:absolute;pointer-events:none;height:auto}
 .ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
 .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
-@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em}}
+/* Bri, 18 Dec 2026: the box fits the words (one line, a size up) */
+.ix-news{font-size:12px;letter-spacing:.1em;padding:13px 18px 12px;white-space:nowrap;max-width:none}
+@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em;font-size:11px;max-width:calc(100% - 22px)}}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
@@ -192,6 +198,19 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .words blockquote{font-family:var(--title);font-size:clamp(56px,9vw,140px);line-height:.88;letter-spacing:-.035em;max-width:12ch;margin:0 auto;position:relative;z-index:3}
 .words .rest{max-width:52ch;margin:30px auto 0;color:var(--pencil);position:relative;z-index:3}
 .words .who{margin-top:22px}
+/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds, pauses while hovered or focused, arrows and dots to move by hand; reduced motion = no auto-turn */
+.tslides{display:grid}
+.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.tslide.out{transform:translateX(-40px)}
+.words .tslide blockquote{font-size:clamp(46px,6.6vw,104px);max-width:13ch;text-wrap:balance}
+.words .tslide .rest{margin-top:18px}.words .tslide .rest:first-of-type{margin-top:30px}
+.tnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+.tarrow{font:inherit;font-size:22px;line-height:1;background:none;border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
+.tarrow:hover,.tarrow:focus-visible{background:var(--ink);color:var(--paper)}
+.tdots{display:flex;gap:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer}
+.tdots button[aria-current]{background:var(--red);border-color:var(--red)}
+@media(prefers-reduced-motion:reduce){.tslide,.tslide.on{transition:none;transform:none}}
 
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
@@ -452,7 +471,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="helps">
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">How a Reading Can Help</h2><span class="label">From the editor's board</span></div>
-    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">It&#x27;s just more human.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Because autopilot is for cars.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in the way.</p></details></div></div>
+    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">But it&#x27;s not therapy.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Because autopilot is for cars.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in the way.</p></details></div></div>
   </div>
   <img class="divide fly" src="/assets/press/newsprint-strip-long.webp" alt="" aria-hidden="true">
 </section>
@@ -526,6 +545,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
   function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* Bri, 18 Dec 2026: testimonials carousel */
+  (function(){ var c=document.getElementById('tcar'); if(!c) return; var sl=[].slice.call(c.querySelectorAll('.tslide')), dots=[].slice.call(c.querySelectorAll('.tdots button')), i=0, hold=false, t;
+    function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
+      i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
+    document.getElementById('tprev').onclick=function(){go(i-1);tick();}; document.getElementById('tnext').onclick=function(){go(i+1);tick();};
+    dots.forEach(function(d,k){ d.onclick=function(){go(k);tick();}; });
+    c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
+    c.addEventListener('focusin',function(){hold=true;}); c.addEventListener('focusout',function(){hold=false;});
+    tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');
   function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));

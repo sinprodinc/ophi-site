@@ -91,6 +91,10 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .sky h2{font-size:clamp(64px,8vw,116px);margin-top:16px}
 .sky h2 em{font-style:italic}
 .sky p.lede{max-width:32ch;margin:22px 0 28px;color:var(--pencil)}
+/* Bri, 18 Dec 2026: what the free chart shows, as a list */
+.sky ul.sees{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid var(--ink);max-width:300px}
+.sky ul.sees li{padding:9px 0 8px 24px;border-bottom:1px solid rgba(22,19,16,.25);position:relative;font-family:var(--label);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.sky ul.sees li::before{content:"✦";position:absolute;left:2px;color:var(--red)}
 .hand{font-family:var(--hand);color:#2b2927;font-size:24px;line-height:1.1}
 .arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end;width:100%;margin-bottom:clamp(30px,5vw,70px)}
 .arch a{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:block}
@@ -101,7 +105,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 @media (max-width:900px){
   .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
   .sky .copy{display:contents}
-  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky h2{order:2}.sky .lede{order:3;margin-bottom:6px}
   .sky .arch{order:4;width:100%;margin:22px 0 26px}   /* the upper half of the wheel only (Bri's arch), as wide as the page */
   .sky .copy .btn{order:5;justify-self:start}
   .sky .copy .hand{order:6}
@@ -114,7 +118,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .ix-news img{position:absolute;pointer-events:none;height:auto}
 .ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
 .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
-@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em}}
+/* Bri, 18 Dec 2026: the box fits the words (one line, a size up) */
+.ix-news{font-size:12px;letter-spacing:.1em;padding:13px 18px 12px;white-space:nowrap;max-width:none}
+@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em;font-size:11px;max-width:calc(100% - 22px)}}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
@@ -198,6 +204,19 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .words blockquote{font-family:var(--title);font-size:clamp(56px,9vw,140px);line-height:.88;letter-spacing:-.035em;max-width:12ch;margin:0 auto;position:relative;z-index:3}
 .words .rest{max-width:52ch;margin:30px auto 0;color:var(--pencil);position:relative;z-index:3}
 .words .who{margin-top:22px}
+/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds, pauses while hovered or focused, arrows and dots to move by hand; reduced motion = no auto-turn */
+.tslides{display:grid}
+.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.tslide.out{transform:translateX(-40px)}
+.words .tslide blockquote{font-size:clamp(46px,6.6vw,104px);max-width:13ch;text-wrap:balance}
+.words .tslide .rest{margin-top:18px}.words .tslide .rest:first-of-type{margin-top:30px}
+.tnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+.tarrow{font:inherit;font-size:22px;line-height:1;background:none;border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
+.tarrow:hover,.tarrow:focus-visible{background:var(--ink);color:var(--paper)}
+.tdots{display:flex;gap:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer}
+.tdots button[aria-current]{background:var(--red);border-color:var(--red)}
+@media(prefers-reduced-motion:reduce){.tslide,.tslide.on{transition:none;transform:none}}
 
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
@@ -355,7 +374,8 @@ footer a{text-decoration:none}
 .beat-s .n{display:inline-block;font-family:var(--label);font-size:12px;letter-spacing:.16em;color:var(--ink);background:var(--red);padding:4px 8px 3px}
 .beat-s h3{font-family:var(--title);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:8px}
 .beat-s p{margin-top:16px;color:var(--pencil);max-width:46ch}
-.beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:14px}
+.beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:12px}   /* Bri, 18 Dec 2026: subheader sits under the title */
+.beat-s .end + p{margin-top:12px}
 .beat-s .end.sign-red{font-family:var(--hand);color:var(--red);font-size:clamp(28px,2.8vw,38px)}  /* Bri, 28 Nov: coral sign-off */
 .beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
 @media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
@@ -424,10 +444,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="deco spill hide-sm" aria-hidden="true" style="aspect-ratio:310/468;width:26%;left:2%;bottom:2%"><img src="/assets/press/sequins-silver-black-0.webp" alt="" style="left:33.87%;top:0.0%;width:13.23%"><img src="/assets/press/sequins-silver-black-1.webp" alt="" style="left:0.0%;top:8.55%;width:13.55%"><img src="/assets/press/sequins-silver-black-2.webp" alt="" style="left:88.39%;top:18.59%;width:11.61%"><img src="/assets/press/sequins-silver-black-3.webp" alt="" style="left:52.58%;top:33.33%;width:13.55%"><img src="/assets/press/sequins-silver-black-4.webp" alt="" style="left:33.23%;top:33.97%;width:13.23%"><img src="/assets/press/sequins-silver-black-5.webp" alt="" style="left:55.81%;top:43.59%;width:13.23%"><img src="/assets/press/sequins-silver-black-6.webp" alt="" style="left:19.35%;top:57.05%;width:13.87%"><img src="/assets/press/sequins-silver-black-7.webp" alt="" style="left:30.32%;top:82.05%;width:12.9%"><img src="/assets/press/sequins-silver-black-8.webp" alt="" style="left:43.87%;top:91.45%;width:13.23%"></div>
     </div>
     <div class="rv">
-      <p class="label kicker">From the editor ✦ About</p>
+      <p class="label kicker">From the editor</p>
       <h1>About Bri.</h1>
-      <p class="lede">Ophi is <em>Awakening Astrology</em>. For anyone standing on the edge of a new chapter, get curious, be daring, question what you know.</p>
-      <p class="b drop"><span class="cap">I</span>&#x27;ve been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I&#x27;ve always had my hands in many creative pots, chasing one idea, vision, or fascination after another.</p><p class="b">But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.</p><p class="b">I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me.</p>
+      <p class="b drop"><span class="cap">I</span>&#x27;ve been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I&#x27;ve always had my hands in many creative pots, chasing one idea, vision, or fascination after another.</p><p class="b">But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.</p><p class="b">I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me. Ophi is Awakening Astrology for anyone standing on the edge of a new chapter. Get curious, be daring, and question what you know.</p>
       <p class="sign">This is Ophi by Bri.</p>
     </div>
   </div>
@@ -439,12 +458,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <img class="deco fly hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(130px,13vw,200px);right:calc(50% - min(48vw,600px));top:44%">
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:44px;right:18%;top:12%">
   <div class="wrap rv">
-    <p class="label kicker" style="justify-content:center">Off the page ✦ Follow along</p>
     <a class="handle" href="https://www.instagram.com/brigodard/" target="_blank" rel="noopener" aria-label="Follow @brigodard on Instagram"><img class="spark" src="/assets/press/red-sparkles.webp" alt="" aria-hidden="true"><i style="--n:0">@</i><i style="--n:1">b</i><i style="--n:2">r</i><i style="--n:3">i</i><i style="--n:4">g</i><i style="--n:5">o</i><i style="--n:6">d</i><i style="--n:7">a</i><i style="--n:8">r</i><i style="--n:9">d</i></a>
     <p class="sub">Come say hi on Instagram. DMs are open.</p>
     <div class="row">
       <a class="btn solid" href="https://www.instagram.com/brigodard/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</a>
-      <a class="btn" href="https://www.linkedin.com/in/bri-godard-15874915a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+      <a class="btn" href="https://www.tiktok.com/@brigodard" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.9"/></svg>TikTok</a>
       <a class="btn" href="#newsletter">The newsletter ↓</a>
     </div>
   </div>
@@ -461,7 +479,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun transits through Ophiuchus Nov 29 to Dec 18</span></p>
       </figure>
       <ol class="beats-s">
-        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p>The Sun passes through Ophiuchus every year, from about November 29 to December 18, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn&#x27;t fit.</p><p class="end">Left out, never gone.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p>In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.</p><p class="end">Too good at his job.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p>His staff, a single snake wrapped around a rod, is still the symbol of medicine. You&#x27;ve probably seen it on an ambulance this week.</p><p class="end">Part of our everyday.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it&#x27;s still a constellation along the Sun&#x27;s path. This is also a reminder to look beyond what we know.</p><p class="end sign-red">This is Ophi by Bri.</p></li>
+        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p class="end">Left out, never gone.</p><p>The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. It is not included in the zodiacal belt as we know it, and there&#x27;s still debate on whether it belongs there. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p class="end">Too good at his job.</p><p>Ophiuchus is the constellation for the god Asclepius, a healer who learned his craft from the snake. He became so good that he brought the dead back to life. Threatened by his powers, Zeus struck him down, then placed him in the stars as the constellation Ophiuchus.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p class="end">Part of our everyday.</p><p>Similar to modern medicine&#x27;s symbol, the healing staff is represented by the snake.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p class="end sign-red">This is Ophi by Bri.</p><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it is a significant constellation that can be seen along the Sun&#x27;s path. This is a great reminder to always look beyond.</p></li>
       </ol>
     </div>
   </div>
@@ -469,10 +487,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section class="sq">
   <div class="wrap rv">
-    <p class="k">Ophiuchus asks us to remember:</p>
     <blockquote><span class="th"><div class="deco spill " aria-hidden="true" data-gather data-spread="44" data-rest=".05" style="aspect-ratio:482/300;width:1.5em;left:-.35em;top:-.3em;transform:rotate(18deg);z-index:-1"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div></span>There is always more to the story.</blockquote>
-    <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
-    <a class="btn solid" href="/draft-chart/">Find it in your chart →</a>
+    <p class="sub">Ophiuchus shows up on your free chart as a coral arc. It does not replace any of your signs. It's an additional layer.</p>
+    <a class="btn solid" href="/draft-chart/">Cast my chart →</a>
   </div>
 </section>
 <section class="news" id="newsletter">
@@ -562,6 +579,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
   function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* Bri, 18 Dec 2026: testimonials carousel */
+  (function(){ var c=document.getElementById('tcar'); if(!c) return; var sl=[].slice.call(c.querySelectorAll('.tslide')), dots=[].slice.call(c.querySelectorAll('.tdots button')), i=0, hold=false, t;
+    function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
+      i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
+    document.getElementById('tprev').onclick=function(){go(i-1);tick();}; document.getElementById('tnext').onclick=function(){go(i+1);tick();};
+    dots.forEach(function(d,k){ d.onclick=function(){go(k);tick();}; });
+    c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
+    c.addEventListener('focusin',function(){hold=true;}); c.addEventListener('focusout',function(){hold=false;});
+    tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');
   function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
