@@ -119,8 +119,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
 .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
 /* Bri, 18 Dec 2026: the box fits the words (one line, a size up) */
-.ix-news{font-size:12px;letter-spacing:.1em;padding:13px 18px 12px;white-space:nowrap;max-width:none}
-@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em;font-size:11px;max-width:calc(100% - 22px)}}
+.ix-news{font-size:12px;letter-spacing:.1em;line-height:1.45;padding:12px 16px 11px 18px;gap:14px;white-space:nowrap;max-width:none}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
@@ -204,15 +203,20 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .words blockquote{font-family:var(--title);font-size:clamp(56px,9vw,140px);line-height:.88;letter-spacing:-.035em;max-width:12ch;margin:0 auto;position:relative;z-index:3}
 .words .rest{max-width:52ch;margin:30px auto 0;color:var(--pencil);position:relative;z-index:3}
 .words .who{margin-top:22px}
-/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds, pauses while hovered or focused, arrows and dots to move by hand; reduced motion = no auto-turn */
+/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds (pauses while hovered) so people see there is more than one; the first click on an arrow or dot stops it for good and the visitor is in control; reduced motion = no auto-turn */
 .tslides{display:grid}
-.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
-.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease) .3s,transform .45s var(--ease) .3s,visibility 0s .3s}
 .tslide.out{transform:translateX(-40px)}
 .words .tslide blockquote{font-size:clamp(46px,6.6vw,104px);max-width:13ch;text-wrap:balance}
 .words .tslide .rest{margin-top:18px}.words .tslide .rest:first-of-type{margin-top:30px}
-.tnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
-.tarrow{font:inherit;font-size:22px;line-height:1;background:none;border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
+.tcar{position:relative;max-width:980px;margin:0 auto}
+.tnav{display:contents}
+.tarrow{position:absolute;top:clamp(40px,5vw,80px);z-index:4}#tprev{left:0}#tnext{right:0}
+.tdots{position:absolute;left:50%;top:-14px;transform:translateX(-50%)}
+.tarrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+@media(max-width:700px){.words .tcar{padding-top:56px;margin-top:-24px}.tarrow{top:0;width:38px;height:38px}#tprev{left:calc(50% - 96px)}#tnext{right:calc(50% - 96px)}.tdots{top:14px}}
+.tarrow{font:inherit;line-height:1;padding:0;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
 .tarrow:hover,.tarrow:focus-visible{background:var(--ink);color:var(--paper)}
 .tdots{display:flex;gap:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer}
 .tdots button[aria-current]{background:var(--red);border-color:var(--red)}
@@ -479,7 +483,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun transits through Ophiuchus Nov 29 to Dec 18</span></p>
       </figure>
       <ol class="beats-s">
-        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p class="end">Left out, never gone.</p><p>The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. It is not included in the zodiacal belt as we know it, and there&#x27;s still debate on whether it belongs there. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p class="end">Too good at his job.</p><p>Ophiuchus is the constellation for the god Asclepius, a healer who learned his craft from the snake. He became so good that he brought the dead back to life. Threatened by his powers, Zeus struck him down, then placed him in the stars as the constellation Ophiuchus.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p class="end">Part of our everyday.</p><p>Similar to modern medicine&#x27;s symbol, the healing staff is represented by the snake.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p class="end sign-red">This is Ophi by Bri.</p><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it is a significant constellation that can be seen along the Sun&#x27;s path. This is a great reminder to always look beyond.</p></li>
+        <li class="beat-s rv"><span class="n">01</span><h3>The thirteenth.</h3><p class="end">Left out, never gone.</p><p>The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. The Sun&#x27;s path crosses it every year, but it was left out of the zodiacal belt as we know it. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom.</p></li><li class="beat-s rv"><span class="n">02</span><h3>The healer.</h3><p class="end">Too good at his job.</p><p>Ophiuchus is the constellation for the god Asclepius, a healer who learned his craft from the snake. He became so good that he brought the dead back to life. Threatened by his powers, Zeus struck him down, then placed him in the stars as the constellation Ophiuchus.</p></li><li class="beat-s rv"><span class="n">03</span><h3>The symbol.</h3><p class="end">Part of our everyday.</p><p>Similar to modern medicine&#x27;s symbol, the healing staff is represented by the snake.</p></li><li class="beat-s rv"><span class="n">04</span><h3>Why Ophi.</h3><p class="end sign-red">This is Ophi by Bri.</p><p>While it doesn&#x27;t belong to astrology&#x27;s traditional 12 zodiac, it is a significant constellation that can be seen along the Sun&#x27;s path. This is a great reminder to always look beyond.</p></li>
       </ol>
     </div>
   </div>
@@ -584,10 +588,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
       i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
     function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
-    document.getElementById('tprev').onclick=function(){go(i-1);tick();}; document.getElementById('tnext').onclick=function(){go(i+1);tick();};
-    dots.forEach(function(d,k){ d.onclick=function(){go(k);tick();}; });
+    function mine(){ clearInterval(t); t=null; }   /* the visitor takes over */
+    document.getElementById('tprev').onclick=function(){mine();go(i-1);}; document.getElementById('tnext').onclick=function(){mine();go(i+1);};
+    dots.forEach(function(d,k){ d.onclick=function(){mine();go(k);}; });
     c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
-    c.addEventListener('focusin',function(){hold=true;}); c.addEventListener('focusout',function(){hold=false;});
     tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');

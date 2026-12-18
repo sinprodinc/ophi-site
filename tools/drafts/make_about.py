@@ -33,7 +33,7 @@ WHY = "While it doesn't belong to astrology's traditional 12 zodiac, it is a sig
 
 # Bri, 18 Dec 2026: the Ophiuchus story in Bri's words. Number, title, subheader (under the title), body
 BEATS = [
- ('01', 'The thirteenth.', 'Left out, never gone.', "The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. It is not included in the zodiacal belt as we know it, and there's still debate on whether it belongs there. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom."),
+ ('01', 'The thirteenth.', 'Left out, never gone.', "The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. The Sun's path crosses it every year, but it was left out of the zodiacal belt as we know it. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom."),
  ('02', 'The healer.', 'Too good at his job.', "Ophiuchus is the constellation for the god Asclepius, a healer who learned his craft from the snake. He became so good that he brought the dead back to life. Threatened by his powers, Zeus struck him down, then placed him in the stars as the constellation Ophiuchus."),
  ('03', 'The symbol.', 'Part of our everyday.', "Similar to modern medicine's symbol, the healing staff is represented by the snake."),
  ('04', 'Why Ophi.', 'This is Ophi by Bri.', WHY),
