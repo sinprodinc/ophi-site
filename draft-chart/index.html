@@ -396,7 +396,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <div class="band" id="ruler" style="padding-top:0"><div class="wrap">
   <div class="headline sec-head"><h2>Meet Your <em>Chart Ruler</em></h2><div class="byline">The planet that steers the whole chart</div></div>
-  <div class="mr-intro"><span class="label">What's a chart ruler?</span><p>Your chart ruler is the planet that rules your rising sign. Where that planet is in your chart shows where life steers you.</p></div>
+  <div class="mr-intro"><span class="label">What's a chart ruler?</span><p>Your chart ruler is the planet that rules your rising sign. Where that planet is in your chart shows where life steers you.<span class="mr-gen"> Generate your chart to find it.</span></p></div>
   <div class="card mr-card" id="rulerCard"></div>
 </div></div>
 <div class="pl-serp">
@@ -2016,6 +2016,8 @@ input[type=text],input[type=number],select,textarea{border-width:1.5px}
 td .gl{font-size:1.55rem!important;width:1.3em!important}
 @media (max-width:480px){.asp-gl{font-size:1.5rem!important}td .gl{font-size:1.3rem!important}}
 /* "What's a chart ruler?" sits above the ruler card */
+/* Bri, 18 Dec 2026: before a chart is cast, no example ruler card, just the prompt to generate */
+.mr-gen{display:none}body.empty-chart .mr-gen{display:inline}body.empty-chart #rulerCard{display:none}
 .mr-intro{max-width:60rem;margin:0 auto 22px}
 .mr-intro p{max-width:62ch}
 .mr-intro .label{display:block;font-family:var(--hand);text-transform:none;letter-spacing:0;font-weight:400;color:var(--coral);font-size:clamp(26px,2.4vw,32px);line-height:1.1;margin-bottom:6px}   /* Bri, 28 Nov: coral handwriting */
@@ -2036,6 +2038,16 @@ td .gl{font-size:1.55rem!important;width:1.3em!important}
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
   function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* Bri, 18 Dec 2026: testimonials carousel */
+  (function(){ var c=document.getElementById('tcar'); if(!c) return; var sl=[].slice.call(c.querySelectorAll('.tslide')), dots=[].slice.call(c.querySelectorAll('.tdots button')), i=0, hold=false, t;
+    function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
+      i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
+    function mine(){ clearInterval(t); t=null; }   /* the visitor takes over */
+    document.getElementById('tprev').onclick=function(){mine();go(i-1);}; document.getElementById('tnext').onclick=function(){mine();go(i+1);};
+    dots.forEach(function(d,k){ d.onclick=function(){mine();go(k);}; });
+    c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
+    tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');
   function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
