@@ -85,6 +85,10 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .sky h2{font-size:clamp(64px,8vw,116px);margin-top:16px}
 .sky h2 em{font-style:italic}
 .sky p.lede{max-width:32ch;margin:22px 0 28px;color:var(--pencil)}
+/* Bri, 18 Dec 2026: what the free chart shows, as a list */
+.sky ul.sees{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid var(--ink);max-width:300px}
+.sky ul.sees li{padding:9px 0 8px 24px;border-bottom:1px solid rgba(22,19,16,.25);position:relative;font-family:var(--label);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.sky ul.sees li::before{content:"✦";position:absolute;left:2px;color:var(--red)}
 .hand{font-family:var(--hand);color:#2b2927;font-size:24px;line-height:1.1}
 .arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end;width:100%;margin-bottom:clamp(30px,5vw,70px)}
 .arch a{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:block}
@@ -95,7 +99,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 @media (max-width:900px){
   .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
   .sky .copy{display:contents}
-  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky h2{order:2}.sky .lede{order:3;margin-bottom:6px}
   .sky .arch{order:4;width:100%;margin:22px 0 26px}   /* the upper half of the wheel only (Bri's arch), as wide as the page */
   .sky .copy .btn{order:5;justify-self:start}
   .sky .copy .hand{order:6}
@@ -108,7 +112,8 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .ix-news img{position:absolute;pointer-events:none;height:auto}
 .ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
 .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
-@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em}}
+/* Bri, 18 Dec 2026: the box fits the words (one line, a size up) */
+.ix-news{font-size:12px;letter-spacing:.1em;line-height:1.45;padding:12px 16px 11px 18px;gap:14px;white-space:nowrap;max-width:none}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
@@ -192,6 +197,24 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .words blockquote{font-family:var(--title);font-size:clamp(56px,9vw,140px);line-height:.88;letter-spacing:-.035em;max-width:12ch;margin:0 auto;position:relative;z-index:3}
 .words .rest{max-width:52ch;margin:30px auto 0;color:var(--pencil);position:relative;z-index:3}
 .words .who{margin-top:22px}
+/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds (pauses while hovered) so people see there is more than one; the first click on an arrow or dot stops it for good and the visitor is in control; reduced motion = no auto-turn */
+.tslides{display:grid}
+.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease) .3s,transform .45s var(--ease) .3s,visibility 0s .3s}
+.tslide.out{transform:translateX(-40px)}
+.words .tslide blockquote{font-size:clamp(46px,6.6vw,104px);max-width:13ch;text-wrap:balance}
+.words .tslide .rest{margin-top:18px}.words .tslide .rest:first-of-type{margin-top:30px}
+.tcar{position:relative;max-width:980px;margin:0 auto}
+.tnav{display:contents}
+.tarrow{position:absolute;top:clamp(40px,5vw,80px);z-index:4}#tprev{left:0}#tnext{right:0}
+.tdots{position:absolute;left:50%;top:-14px;transform:translateX(-50%)}
+.tarrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+@media(max-width:700px){.words .tcar{padding-top:56px;margin-top:-24px}.tarrow{top:0;width:38px;height:38px}#tprev{left:calc(50% - 96px)}#tnext{right:calc(50% - 96px)}.tdots{top:14px}}
+.tarrow{font:inherit;line-height:1;padding:0;background:var(--paper);border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
+.tarrow:hover,.tarrow:focus-visible{background:var(--ink);color:var(--paper)}
+.tdots{display:flex;gap:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer}
+.tdots button[aria-current]{background:var(--red);border-color:var(--red)}
+@media(prefers-reduced-motion:reduce){.tslide,.tslide.on{transition:none;transform:none}}
 
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
@@ -313,12 +336,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="sky" id="chart"><!-- Bri, 28 Nov 2026: silver stars removed here, by the newsletter button, by the card deck and by the This Season title -->
   <div class="wrap grid">
     <div class="copy rv">
-      <p class="label kicker">Your chart</p>
       <h2 class="h2">See your<br><em>sky.</em></h2>
-      <p class="lede">Every planet, right where it was the minute you arrived. Tap any of them to meet it.</p>
+      <ul class="lede sees"><li>Your planets</li><li>The aspects</li><li>The transits</li></ul>
       <a class="btn solid" href="/chart/">Cast my chart →</a>
       <p class="hand" style="margin-top:24px">it's free, promise</p>
-      <a class="ix-news" href="#newsletter"><img class="ixn-s1 spin" src="/assets/journal/chrome-star-0.webp" alt="" aria-hidden="true"><span>Sign up for your new favorite newsletter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="ix-news" href="#newsletter"><img class="ixn-s1 spin" src="/assets/journal/chrome-star-0.webp" alt="" aria-hidden="true"><span>Sign up for your new<br>favorite newsletter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <div class="arch"><a href="/chart/" aria-label="Cast my chart"><img src="/assets/press/chart-wheel.webp" alt=""></a></div>
   </div>
@@ -331,12 +353,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <h2 class="h2 rv">Inside This Edition</h2>
   <div class="toc">
     <a class="rv" href="/about/" style="--r:-3deg"><div class="pic"><img src="/assets/press/snake.webp" alt="" loading="lazy" style="inset:6% 12%;width:76%;height:88%"></div>
-      <span class="label no">I.</span><h3>About</h3><p>What is Ophi, and who is Bri?</p></a>
+      <span class="label no">I.</span><h3>About</h3><p>Who is Bri, and what is Ophi?</p></a>
     <a class="rv" href="/readings/" style="--r:3deg"><div class="pic"><img src="/assets/press/chart-wheel.webp" alt="" loading="lazy" style="filter:sepia(.35)"></div>
       <span class="label no">II.</span><h3>How It Works</h3><p>What a natal chart is, and why astrology is so precious.</p></a>
     <a class="rv" href="/this-season/" style="--r:-3deg"><div class="pic"><img id="toc-season" src="/assets/season/2026-12/quote-taurus.webp" alt="" loading="lazy"></div>
       <span class="label no">III.</span><h3>This Season</h3><p>The monthlies, including personal forecasts.</p></a>
-    <a class="rv" href="/book/" style="--r:3deg"><div class="pic photo"><img src="/assets/bri-portrait.webp" alt="" loading="lazy"></div>
+    <a class="rv" href="/book/" style="--r:3deg"><div class="pic photo"><img src="/assets/bri-portrait-cutout.webp" alt="" loading="lazy"></div>
       <span class="label no">IV.</span><h3>Book a Reading</h3><p>One on one astrology for personal guidance. Bound to awake.</p></a>
   </div>
 </section>
@@ -357,9 +379,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <img class="pc" data-from="0,40,-30" src="/assets/press/ophiuchus-glyph.webp" alt="The Ophiuchus glyph" style="left:38%;top:36%;width:6%;z-index:3">
     <img class="pc m-ribbon" data-from="300,-80,10" src="/assets/press/newsprint-ribbon.webp" alt="" style="right:-1%;top:21%;width:62%;z-index:1">
     <div class="tag pc" data-from="160,0,6" style="left:56%;top:31%"><b>Ophiuchus</b><span>Pronounced (Oh-fee-you-kus)</span></div>
-    <div class="tag pc" data-from="-120,30,-6" style="left:37%;top:51%"><b>Thirteen</b><span>The 13<sup>th</sup> constellation in the zodiac belt</span></div>
+    <div class="tag pc" data-from="-120,30,-6" style="left:37%;top:51%"><b>Thirteen</b><span>A significant constellation that adds another layer</span></div>
     <div class="tag pc" data-from="180,40,8" style="left:64%;top:49%"><b>U</b><span>The glyph is represented by a U with a wave across the middle, representing the snake</span></div>
-    <div class="tag pc" data-from="-160,60,-4" style="left:24%;top:76%"><b>Healing</b><span>Ophiuchus represents higher wisdom, and healing frequencies</span></div>
+    <div class="tag pc" data-from="-160,60,-4" style="left:24%;top:76%"><b>Healing</b><span>Ophiuchus represents higher wisdom and healing magic</span></div>
   </div>
 </section>
 
@@ -392,10 +414,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <img class="deco" src="/assets/press/newsprint-star.webp" alt="" style="width:clamp(60px,7vw,96px);right:10%;top:44%;transform:rotate(14deg)">
   <img class="deco spin" src="/assets/journal/chrome-star-3.webp" alt="" style="width:52px;right:22%;top:12%">
   <div class="wrap">
-    <p class="label kicker" style="justify-content:center;margin-bottom:26px">From a reading</p>
-    <blockquote class="rv">“How did you know that?!”</blockquote>
-    <p class="rest rv">I really appreciated how thoughtfully she explained both the challenges and strengths in my chart, and how she framed everything as something that can evolve rather than something permanent.</p>
-    <p class="who label rv">Iza <span class="red">✦</span> Meet Yourself</p>
+    <p class="label kicker" style="justify-content:center;margin-bottom:44px">Testimonials</p>
+    <div class="tcar rv" id="tcar" aria-roledescription="carousel" aria-label="Testimonials">
+      <div class="tslides" aria-live="polite"><figure class="tslide on" aria-roledescription="slide" aria-label="1 of 3"><blockquote>“How did you know that?!”</blockquote><p class="rest">I really appreciated how thoughtfully she explained both the challenges and strengths in my chart, and how she framed everything as something that can evolve rather than something permanent.</p><figcaption class="who label">Iza <span class="red">✦</span> Meet Yourself</figcaption></figure><figure class="tslide" aria-roledescription="slide" aria-label="2 of 3"><blockquote>“It was so accurate and so revealing.”</blockquote><p class="rest">I had been curious about my chart my whole life, but never took the time to really get into it. Astrology is a pretty daunting topic, so I just accepted that I wouldn't know my chart.</p><p class="rest">Then I booked a reading with Bri and was totally enamoured by her ability to explain different scenarios and how I've handled my life to this point. It was so accurate and so revealing. I'm genuinely considering having regular sessions to work through patterns and behavioural loops.</p><p class="rest">If anyone is just curious, or unsure about Astrology, I'm confident that Bri will reveal something magical for you.</p><figcaption class="who label">Anonymous</figcaption></figure><figure class="tslide" aria-roledescription="slide" aria-label="3 of 3"><blockquote>“It was an eye-opening experience.”</blockquote><p class="rest">I received a reading with Bri as a gift, and although I consider myself to be open-minded, I went into it a little bit skeptical. I don't know much about astrology, so I wasn't sure if this was going to do anything for me. Just having my chart read was a really fun experience, and it actually helped me think of myself as someone who can change and evolve, rather than be stuck or stagnant. It was an eye-opening experience.</p><figcaption class="who label">Nicole <span class="red">✦</span> Gifted reading</figcaption></figure></div>
+      <div class="tnav"><button type="button" class="tarrow" id="tprev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="tdots" id="tdots"><button type="button" aria-label="Testimonial 1" aria-current="true"></button><button type="button" aria-label="Testimonial 2"></button><button type="button" aria-label="Testimonial 3"></button></span><button type="button" class="tarrow" id="tnext" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
   </div>
 </section>
 
@@ -507,6 +530,16 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
   function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* Bri, 18 Dec 2026: testimonials carousel */
+  (function(){ var c=document.getElementById('tcar'); if(!c) return; var sl=[].slice.call(c.querySelectorAll('.tslide')), dots=[].slice.call(c.querySelectorAll('.tdots button')), i=0, hold=false, t;
+    function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
+      i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
+    function mine(){ clearInterval(t); t=null; }   /* the visitor takes over */
+    document.getElementById('tprev').onclick=function(){mine();go(i-1);}; document.getElementById('tnext').onclick=function(){mine();go(i+1);};
+    dots.forEach(function(d,k){ d.onclick=function(){mine();go(k);}; });
+    c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
+    tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');
   function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));

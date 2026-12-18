@@ -48,6 +48,9 @@
   function settle(box) {
     var card = box.closest('.ophi-signup');
     if (box.querySelector('.emailoctopus-form')) card.classList.add('su-ready');
+    // Bri, 6 Dec 2026: the button says "Subscribe" (EmailOctopus's form settings say "Send me my month")
+    var go = box.querySelectorAll('[type=submit]');
+    for (var g = 0; g < go.length; g++) { if (go[g].tagName === 'INPUT') go[g].value = 'Subscribe'; else go[g].textContent = 'Subscribe'; }
     var cb = combo(box);
     if (!cb) return false;
     var find = card.querySelector('.su-find');

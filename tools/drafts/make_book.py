@@ -26,7 +26,7 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
  dict(id='growth-redirection',name='Growth &amp; Redirection',sub='Intake session',kick='Ready to work through something',price='109',total='$114.45',time='55-minute session',
    tag="Saturn return. Breakup. Job loss. Career change. Feeling unsure...",
    body="This reading is to help you navigate growth and big changes through a detailed analysis of your chart and the planets in transit.\n\nBring 1–2 specific situations or questions, and we'll explore your birth chart to build a practical and personalized plan. This is a more direct approach into what's happening in your world right now.\n\nThis is best used as an intake session, with bi-weekly or monthly follow ups.",
-   pts=["Bring the challenges coming up for you","Your birth chart and the transits ahead","A plan of 3–4 follow-up sessions"],
+   pts=["Bring the challenges coming up for you","Your birth chart and the transits ahead","Built around follow-up sessions"],
    cal='https://cal.com/ophibybri/growth-redirection',gift='#gift',
    art='/assets/press/saturn-doodle.webp',seq='sequins-glass',breathe=False,art_w='86%',strip='tape-long',label='label-buzzing',
    bits=[('newsprint-diagonal','right:-3%;top:2%;width:min(32%,400px)','300,-120,14'),('tape-cream','right:max(10%,calc(50% - 470px));top:6%;width:min(13%,150px);transform:rotate(78deg)','220,-200,40')]),
@@ -65,7 +65,7 @@ def offer(r,i):
   <div class="txt rv">
     {kick}
     {title}{sub}
-    <div class="meta"><span class="price">${r['price']}<small>+ GST</small></span><span class="label">{r['time']}</span></div>
+    <div class="meta"><span class="label">{r['time']}</span></div>
     <p class="tagl">{e(r['tag'])}</p>
     <ul class="pts">{''.join(('<li>'+e(x[0])+'<span class="ptnote">'+e(x[1])+'</span></li>') if isinstance(x,tuple) else ('<li>'+e(x)+'</li>') for x in r['pts'])}</ul>
     <details class="more"><summary class="label">Read more</summary>{para(r['body'])}</details>
@@ -123,9 +123,9 @@ CSS=r'''
 .offer .sub{display:block;font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;color:var(--pencil)}
 .offer .txt{position:relative;z-index:1}
 .pair{position:relative;padding:clamp(60px,8vw,110px) 0;text-align:center}
-.pair h2{font-size:clamp(56px,8vw,120px);margin-top:14px}
-.pair .body{font-family:var(--title);font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:36ch;margin:24px auto 0;text-wrap:balance}
-.pair .fine{margin-top:20px;color:var(--gray);font-size:10px}
+.pair h2{font-size:clamp(48px,6.6vw,104px);margin-top:14px;max-width:15ch;margin-left:auto;margin-right:auto;text-wrap:balance}   /* Bri, 18 Dec 2026: longer heading */
+.pair .body{font-family:var(--title);font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:36ch;margin:clamp(30px,3vw,44px) auto 0;text-wrap:balance}
+.pair .fine{margin-top:28px!important;color:var(--gray);font-size:10px}
 .path{position:relative;padding:clamp(40px,6vw,90px) 0}
 .path ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px);margin-top:clamp(30px,4vw,50px);counter-reset:s}
 .path li{counter-increment:s;border-top:1px solid var(--ink);padding-top:16px;position:relative}
@@ -229,9 +229,8 @@ MAIN=f'''
 {''.join(offer(r,i) for i,r in enumerate(R))}
 <section class="pair">
   <div class="wrap rv">
-    <p class="label kicker" style="justify-content:center">Astrology + counselling</p>
-    <h2 class="h2">Expect a <em>breakthrough.</em></h2>
-    <p class="body">Astrology isn't therapy, and it isn't trying to be. But alongside counselling, it can be a powerful pairing. Your chart gives you language for patterns you've felt for years, and the transits show why certain things are surfacing now. For a lot of people, seeing their story mapped out in the sky is what makes the work they're already doing finally click.</p>
+    <h2 class="h2" style="margin-top:0">Warning: potential for breakthrough.</h2>
+    <p class="body">Your chart gives you language for patterns you've likely felt or experienced for years. The transits show why and how certain things are surfacing now for a lot of people. Seeing and understanding how the personal chart interacts is what finally makes it click.</p>
     <p class="fine label">Reflective, spiritual guidance. Not a substitute for therapy or medical advice.</p>
   </div>
 </section>
@@ -241,9 +240,9 @@ MAIN=f'''
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">How It Works</h2><span class="label">Your path</span></div>
     <ol>
-      <li class="rv"><b>Curious?</b><h3>Meet Yourself</h3><p>A 30-minute first look at your chart. A great place to start and build upon.</p><span class="label">$69</span></li>
-      <li class="rv"><b>Ready to work on something?</b><h3>Intake session</h3><p>Reviewing patterns, blockages and growth opportunities around your specific concerns. Highly personalized.</p><span class="label">$109</span></li>
-      <li class="rv"><b>Breakthrough</b><h3>3–4 follow-ups</h3><p>Based on your intake, we address your concerns through your natal chart and the current planets and transits. Best completed over several follow-ups, at your discretion.</p><span class="label">$89 each</span></li>
+      <li class="rv"><b>Curious?</b><h3>Meet Yourself</h3><p>A 30-minute first look at your chart. A great place to start and build upon.</p></li>
+      <li class="rv"><b>Ready to work on something?</b><h3>Intake session</h3><p>Reviewing patterns, blockages and growth opportunities around your specific concerns. Highly personalized.</p></li>
+      <li class="rv"><b>Breakthrough</b><h3>Follow-ups</h3><p>Based on your intake, we address your concerns through your natal chart and the current planets and transits. Best completed over several follow-ups, at your discretion.</p></li>
     </ol>
     <p class="tz label">Pick your time, share your birth details and pay securely through Stripe, all in one step. Bri is on Pacific Time; booking times show in your own time zone.</p>
   </div>
@@ -257,10 +256,10 @@ MAIN=f'''
     <div class="gcards">
       <figure class="gc rv"><div class="card-g"><img class="gb" src="/assets/eph/lace-butterfly-ink.webp" alt="" aria-hidden="true"><div class="gtop"><span class="glogo"><span class="wave-o">O</span>phi <i>by Bri</i></span><span>Gift card</span></div>
         <p class="g1">One reading ✦ just for you</p><p class="gname">Meet <em>Yourself</em></p><p class="ghand">a 30-minute reading with time for questions</p><div class="gbot">Awakening Astrology ✦ Readings by Bri Godard</div></div>
-        <p class="gthought">someone thought of you</p><figcaption><span class="gp">$72.45 <small>incl. GST</small></span><a class="btn solid" href="https://buy.stripe.com/4gMbJ2flv22U8OZ1Gw4c803" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
+        <p class="gthought">someone thought of you</p><figcaption><a class="btn solid" href="https://buy.stripe.com/4gMbJ2flv22U8OZ1Gw4c803" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
       <figure class="gc rv"><div class="card-g"><img class="gs" src="/assets/journal/chrome-star-0.webp" alt="" aria-hidden="true"><div class="gtop"><span class="glogo"><span class="wave-o">O</span>phi <i>by Bri</i></span><span>Gift card</span></div>
         <p class="g1">One session ✦ just for you</p><p class="gname">Growth &amp; <em>Redirection</em></p><p class="ghand">an intake session to start the work</p><div class="gbot">Awakening Astrology ✦ Readings by Bri Godard</div></div>
-        <p class="gthought">someone thought of you</p><figcaption><span class="gp">$114.45 <small>incl. GST</small></span><a class="btn solid" href="https://buy.stripe.com/4gM00k1uF0YQd5f4SI4c804" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
+        <p class="gthought">someone thought of you</p><figcaption><a class="btn solid" href="https://buy.stripe.com/4gM00k1uF0YQd5f4SI4c804" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
     </div>
     <p class="gfine">Each gift is for one reading and is valid for one year from purchase. The cancellation policy below applies once it's booked.</p>
   </div>

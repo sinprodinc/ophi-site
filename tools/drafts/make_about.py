@@ -1,6 +1,6 @@
 """Bri, 28 Nov 2026: the About page (/about/), in the new style.
 
-Three beats: About Bri (her own words from the old homepage, verbatim), Follow along (Instagram, LinkedIn),
+Three beats: About Bri (her own words from the old homepage, verbatim), Follow along (Instagram, TikTok),
 and The Serpent Bearer (what Ophiuchus is and why Ophi is named after it), then the newsletter and closing band.
 Header, newsletter, closing band, footer and the shared scripts are taken from draft-home so the pages stay alike.
 Run: python3 tools/drafts/make_about.py && python3 build.py
@@ -23,20 +23,20 @@ cursor = cursor.replace(seqjs, '')   # the sequin script is added once, below (i
 e = H_.escape
 
 IG = 'https://www.instagram.com/brigodard/'
-LI = 'https://www.linkedin.com/in/bri-godard-15874915a/'
+TT = 'https://www.tiktok.com/@brigodard'   # Bri, 18 Dec 2026: TikTok replaces LinkedIn (handle to confirm)
 
 # Bri's own words (old homepage "About Bri" and "Why Ophi?"), word for word
 BRI = ["I've been a creative, a curious mind, and a jack-of-all-trades for as long as I can remember. Typical Gemini. I've always had my hands in many creative pots, chasing one idea, vision, or fascination after another.",
        "But astrology has been a constant. From the glow-in-the-dark stars tacked on my bedroom ceiling to years of studying this beautifully intricate and ancient science, the cosmos has been asking for my attention for quite some time.",
-       "I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me."]
-WHY = "While it doesn't belong to astrology's traditional 12 zodiac, it's still a constellation along the Sun's path. This is also a reminder to look beyond what we know."   # Bri, 28 Nov 2026, word for word
+       "I care about astrology deeply, and every day it changes my life in some way. I just want to share the abundance with those who are open enough to get curious with me. Ophi is Awakening Astrology for anyone standing on the edge of a new chapter. Get curious, be daring, and question what you know."]   # Bri, 18 Dec 2026: the old lede moves here
+WHY = "While it doesn't belong to astrology's traditional 12 zodiac, it is a significant constellation that can be seen along the Sun's path. This is a great reminder to always look beyond."   # Bri, 18 Dec 2026
 
-# Claude's draft for the Ophiuchus story (for Bri to edit): number, title, body, closing line
+# Bri, 18 Dec 2026: the Ophiuchus story in Bri's words. Number, title, subheader (under the title), body
 BEATS = [
- ('01', 'The thirteenth.', "The Sun passes through Ophiuchus every year, from about November 29 to December 18, between Scorpius and Sagittarius. It never made the zodiac. Ancient astrologers split the sky into twelve equal signs, and a thirteenth didn't fit.", 'Left out, never gone.'),
- ('02', 'The healer.', "In Greek myth, Ophiuchus is Asclepius, a healer who learned his craft from a snake. He got so good he brought the dead back to life. Zeus struck him down for it, then placed him in the stars, serpent in hand.", 'Too good at his job.'),
- ('03', 'The symbol.', "His staff, a single snake wrapped around a rod, is still the symbol of medicine. You've probably seen it on an ambulance this week.", 'Part of our everyday.'),
- ('04', 'Why Ophi.', WHY, 'This is Ophi by Bri.'),
+ ('01', 'The thirteenth.', 'Left out, never gone.', "The Sun passes through Ophiuchus every year from about November 29 to December 18, between Scorpius and Sagittarius. The Sun's path crosses it every year, but it was left out of the zodiacal belt as we know it. While Ophi practices traditional astrology, our special signature is considering Ophiuchus as an additional layer of wisdom."),
+ ('02', 'The healer.', 'Too good at his job.', "Ophiuchus is the constellation for the god Asclepius, a healer who learned his craft from the snake. He became so good that he brought the dead back to life. Threatened by his powers, Zeus struck him down, then placed him in the stars as the constellation Ophiuchus."),
+ ('03', 'The symbol.', 'Part of our everyday.', "Similar to modern medicine's symbol, the healing staff is represented by the snake."),
+ ('04', 'Why Ophi.', 'This is Ophi by Bri.', WHY),
 ]
 
 CSS = r'''
@@ -118,7 +118,8 @@ CSS = r'''
 .beat-s .n{display:inline-block;font-family:var(--label);font-size:12px;letter-spacing:.16em;color:var(--ink);background:var(--red);padding:4px 8px 3px}
 .beat-s h3{font-family:var(--title);font-weight:400;font-size:clamp(44px,5vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:8px}
 .beat-s p{margin-top:16px;color:var(--pencil);max-width:46ch}
-.beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:14px}
+.beat-s .end{font-family:var(--title);font-size:clamp(20px,1.9vw,26px);color:var(--ink);margin-top:12px}   /* Bri, 18 Dec 2026: subheader sits under the title */
+.beat-s .end + p{margin-top:12px}
 .beat-s .end.sign-red{font-family:var(--hand);color:var(--red);font-size:clamp(28px,2.8vw,38px)}  /* Bri, 28 Nov: coral sign-off */
 .beat-s .end.hand{font-family:var(--hand);color:#2b2927;font-size:clamp(26px,2.6vw,34px)}
 @media (min-width:901px){ .js .beat-s{opacity:.28} .js .beat-s.on{opacity:1} }
@@ -142,7 +143,7 @@ CSS = r'''
 
 handle = ''.join(f'<i style="--n:{i}">{c}</i>' for i, c in enumerate('@brigodard'))
 IGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>'
-LISVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>'
+TTSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.4 4.6 5 4.9"/></svg>'
 
 MAIN = f'''
 <main>
@@ -155,9 +156,8 @@ MAIN = f'''
       SPILLBRI
     </div>
     <div class="rv">
-      <p class="label kicker">From the editor ✦ About</p>
+      <p class="label kicker">From the editor</p>
       <h1>About Bri.</h1>
-      <p class="lede">Ophi is <em>Awakening Astrology</em>. For anyone standing on the edge of a new chapter, get curious, be daring, question what you know.</p>
       {''.join((f'<p class="b drop"><span class="cap">{t[0]}</span>{e(t[1:])}</p>' if i==0 else f'<p class="b">{e(t)}</p>') for i,t in enumerate(BRI))}
       <p class="sign">This is Ophi by Bri.</p>
     </div>
@@ -170,12 +170,11 @@ MAIN = f'''
   <img class="deco fly hide-sm" src="/assets/press/stars-confetti.webp" alt="" style="width:clamp(130px,13vw,200px);right:calc(50% - min(48vw,600px));top:44%">
   <img class="deco spin" src="/assets/journal/chrome-star-2.webp" alt="" style="width:44px;right:18%;top:12%">
   <div class="wrap rv">
-    <p class="label kicker" style="justify-content:center">Off the page ✦ Follow along</p>
     <a class="handle" href="{IG}" target="_blank" rel="noopener" aria-label="Follow @brigodard on Instagram"><img class="spark" src="/assets/press/red-sparkles.webp" alt="" aria-hidden="true">{handle}</a>
     <p class="sub">Come say hi on Instagram. DMs are open.</p>
     <div class="row">
       <a class="btn solid" href="{IG}" target="_blank" rel="noopener">{IGSVG}Instagram</a>
-      <a class="btn" href="{LI}" target="_blank" rel="noopener">{LISVG}LinkedIn</a>
+      <a class="btn" href="{TT}" target="_blank" rel="noopener">{TTSVG}TikTok</a>
       <a class="btn" href="#newsletter">The newsletter ↓</a>
     </div>
   </div>
@@ -192,7 +191,7 @@ MAIN = f'''
         <p class="now" id="sunnow"><span class="dot" aria-hidden="true"></span><span>The Sun transits through Ophiuchus Nov 29 to Dec 18</span></p>
       </figure>
       <ol class="beats-s">
-        {''.join(f'<li class="beat-s rv"><span class="n">{n}</span><h3>{e(t)}</h3><p>{e(b)}</p>{f'<p class="end{" sign-red" if n=="04" else ""}">{e(c)}</p>' if c else ''}</li>' for n,t,b,c in BEATS)}
+        {''.join(f'<li class="beat-s rv"><span class="n">{n}</span><h3>{e(t)}</h3><p class="end{" sign-red" if n=="04" else ""}">{e(c)}</p><p>{e(b)}</p></li>' for n,t,c,b in BEATS)}
       </ol>
     </div>
   </div>
@@ -200,10 +199,9 @@ MAIN = f'''
 
 <section class="sq">
   <div class="wrap rv">
-    <p class="k">Ophiuchus asks us to remember:</p>
     <blockquote><span class="th">SPILLQ</span>There is always more to the story.</blockquote>
-    <p class="sub">Ophiuchus shows up on your free chart as a coral arc, with a note on where it falls for you. It never replaces your sign. It's one more layer.</p>
-    <a class="btn solid" href="/draft-chart/">Find it in your chart →</a>
+    <p class="sub">Ophiuchus shows up on your free chart as a coral arc. It does not replace any of your signs. It's an additional layer.</p>
+    <a class="btn solid" href="/draft-chart/">Cast my chart →</a>
   </div>
 </section>
 ''' + news + '\n' + close + '\n</main>\n'

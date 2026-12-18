@@ -310,9 +310,9 @@ footer a{text-decoration:none}
 .offer .sub{display:block;font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:12px;color:var(--pencil)}
 .offer .txt{position:relative;z-index:1}
 .pair{position:relative;padding:clamp(60px,8vw,110px) 0;text-align:center}
-.pair h2{font-size:clamp(56px,8vw,120px);margin-top:14px}
-.pair .body{font-family:var(--title);font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:36ch;margin:24px auto 0;text-wrap:balance}
-.pair .fine{margin-top:20px;color:var(--gray);font-size:10px}
+.pair h2{font-size:clamp(48px,6.6vw,104px);margin-top:14px;max-width:15ch;margin-left:auto;margin-right:auto;text-wrap:balance}   /* Bri, 18 Dec 2026: longer heading */
+.pair .body{font-family:var(--title);font-size:clamp(20px,2vw,28px);line-height:1.25;max-width:36ch;margin:clamp(30px,3vw,44px) auto 0;text-wrap:balance}
+.pair .fine{margin-top:28px!important;color:var(--gray);font-size:10px}
 .path{position:relative;padding:clamp(40px,6vw,90px) 0}
 .path ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px);margin-top:clamp(30px,4vw,50px);counter-reset:s}
 .path li{counter-increment:s;border-top:1px solid var(--ink);padding-top:16px;position:relative}
@@ -468,7 +468,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="txt rv">
     <p class="hand-k">Start here</p>
     <h2 class="h2 strip s-tape-grey"><img class="fly sbg" data-path="40,-170,45" src="/assets/press/tape-grey.webp" alt="" aria-hidden="true"><span>Meet Yourself</span><img class="fly arrowh" data-from="0,0,60" src="/assets/press/arrow-hook.webp" alt="" aria-hidden="true"></h2>
-    <div class="meta"><span class="price">$69<small>+ GST</small></span><span class="label">30-minute reading</span></div>
+    <div class="meta"><span class="label">30-minute reading</span></div>
     <p class="tagl">Your foundational chart reading.</p>
     <ul class="pts"><li>Your Sun, Moon and Rising</li><li>Your Ascendant ruler</li><li>A first look at the energy you carry</li></ul>
     <details class="more"><summary class="label">Read more</summary><p>A quick, friendly introduction to your chart. We&#x27;ll look at your Sun, Moon, Rising and Ascendant ruler and what that energy means for you. No deep dives and no jargon, just enough to meet yourself and see if you&#x27;d like to go further.</p></details>
@@ -481,9 +481,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="txt rv">
     <p class="label kicker">Ready to work through something</p>
     <h2 class="h2 strip s-tape-long"><img class="fly sbg" data-path="-120,-160,-28" src="/assets/press/tape-long.webp" alt="" aria-hidden="true"><span>Growth &amp; Redirection</span></h2><span class="sub">Intake session</span>
-    <div class="meta"><span class="price">$109<small>+ GST</small></span><span class="label">55-minute session</span></div>
+    <div class="meta"><span class="label">55-minute session</span></div>
     <p class="tagl">Saturn return. Breakup. Job loss. Career change. Feeling unsure...</p>
-    <ul class="pts"><li>Bring the challenges coming up for you</li><li>Your birth chart and the transits ahead</li><li>A plan of 3–4 follow-up sessions</li></ul>
+    <ul class="pts"><li>Bring the challenges coming up for you</li><li>Your birth chart and the transits ahead</li><li>Built around follow-up sessions</li></ul>
     <details class="more"><summary class="label">Read more</summary><p>This reading is to help you navigate growth and big changes through a detailed analysis of your chart and the planets in transit.</p><p>Bring 1–2 specific situations or questions, and we&#x27;ll explore your birth chart to build a practical and personalized plan. This is a more direct approach into what&#x27;s happening in your world right now.</p><p>This is best used as an intake session, with bi-weekly or monthly follow ups.</p></details>
     <div class="acts"><a class="btn solid" href="https://cal.com/ophibybri/growth-redirection" target="_blank" rel="noopener">Book Growth &amp; Redirection →</a><a class="gift" href="#gift">or gift it</a></div>
   </div>
@@ -494,7 +494,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="txt rv">
     <p class="label kicker">After your intake</p>
     <h2 class="h2">Follow-Up Session</h2>
-    <div class="meta"><span class="price">$89<small>+ GST</small></span><span class="label">45-minute session</span></div>
+    <div class="meta"><span class="label">45-minute session</span></div>
     <p class="tagl">Building, session by session.</p>
     <ul class="pts"><li>Built on your intake and your goals</li><li>One topic and its transits each session</li><li>Book them at your own pace</li></ul>
     <details class="more"><summary class="label">Read more</summary><p>After your intake session. Covering major chart patterns and current/future transits, picked from the plan we built during your intake. Whether you&#x27;re looking to address love, work, family, we go deep in specific sections, and talk through what to actually do with what&#x27;s in front of you. You leave each session with your recording and takeaways, and the next session builds on the last. Built to achieve a goal.</p></details>
@@ -507,7 +507,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="txt rv">
     <p class="label kicker">Not ready for a call?</p>
     <h2 class="h2">A Personal Glance</h2>
-    <div class="meta"><span class="price">$24<small>+ GST</small></span><span class="label">3-page digital PDF</span></div>
+    <div class="meta"><span class="label">3-page digital PDF</span></div>
     <p class="tagl">Just the takeaway.</p>
     <ul class="pts"><li>Your birth chart</li><li>Sun, Moon and Rising<span class="ptnote">Rising only if you know your birth time</span></li><li>Your biggest strengths and points of tension</li><li>Personal reflections</li></ul>
     <details class="more"><summary class="label">Read more</summary><p>If you&#x27;re not ready for a reading, or you&#x27;re just looking for a simple introduction to your chart, this is a great place to start getting curious. It doesn&#x27;t cover one specific topic, but it gives you a general sense of your own energy and how you approach the world.</p><p>Enter your birth date, time and place at checkout. Bri prepares it by hand, and it arrives in your inbox within 3 days. It&#x27;s a lovely way in, and a gentle introduction before a Meet Yourself reading.</p></details>
@@ -516,9 +516,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </article>
 <section class="pair">
   <div class="wrap rv">
-    <p class="label kicker" style="justify-content:center">Astrology + counselling</p>
-    <h2 class="h2">Expect a <em>breakthrough.</em></h2>
-    <p class="body">Astrology isn't therapy, and it isn't trying to be. But alongside counselling, it can be a powerful pairing. Your chart gives you language for patterns you've felt for years, and the transits show why certain things are surfacing now. For a lot of people, seeing their story mapped out in the sky is what makes the work they're already doing finally click.</p>
+    <h2 class="h2" style="margin-top:0">Warning: potential for breakthrough.</h2>
+    <p class="body">Your chart gives you language for patterns you've likely felt or experienced for years. The transits show why and how certain things are surfacing now for a lot of people. Seeing and understanding how the personal chart interacts is what finally makes it click.</p>
     <p class="fine label">Reflective, spiritual guidance. Not a substitute for therapy or medical advice.</p>
   </div>
 </section>
@@ -528,9 +527,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">How It Works</h2><span class="label">Your path</span></div>
     <ol>
-      <li class="rv"><b>Curious?</b><h3>Meet Yourself</h3><p>A 30-minute first look at your chart. A great place to start and build upon.</p><span class="label">$69</span></li>
-      <li class="rv"><b>Ready to work on something?</b><h3>Intake session</h3><p>Reviewing patterns, blockages and growth opportunities around your specific concerns. Highly personalized.</p><span class="label">$109</span></li>
-      <li class="rv"><b>Breakthrough</b><h3>3–4 follow-ups</h3><p>Based on your intake, we address your concerns through your natal chart and the current planets and transits. Best completed over several follow-ups, at your discretion.</p><span class="label">$89 each</span></li>
+      <li class="rv"><b>Curious?</b><h3>Meet Yourself</h3><p>A 30-minute first look at your chart. A great place to start and build upon.</p></li>
+      <li class="rv"><b>Ready to work on something?</b><h3>Intake session</h3><p>Reviewing patterns, blockages and growth opportunities around your specific concerns. Highly personalized.</p></li>
+      <li class="rv"><b>Breakthrough</b><h3>Follow-ups</h3><p>Based on your intake, we address your concerns through your natal chart and the current planets and transits. Best completed over several follow-ups, at your discretion.</p></li>
     </ol>
     <p class="tz label">Pick your time, share your birth details and pay securely through Stripe, all in one step. Bri is on Pacific Time; booking times show in your own time zone.</p>
   </div>
@@ -544,10 +543,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="gcards">
       <figure class="gc rv"><div class="card-g"><img class="gb" src="/assets/eph/lace-butterfly-ink.webp" alt="" aria-hidden="true"><div class="gtop"><span class="glogo"><span class="wave-o">O</span>phi <i>by Bri</i></span><span>Gift card</span></div>
         <p class="g1">One reading ✦ just for you</p><p class="gname">Meet <em>Yourself</em></p><p class="ghand">a 30-minute reading with time for questions</p><div class="gbot">Awakening Astrology ✦ Readings by Bri Godard</div></div>
-        <p class="gthought">someone thought of you</p><figcaption><span class="gp">$72.45 <small>incl. GST</small></span><a class="btn solid" href="https://buy.stripe.com/4gMbJ2flv22U8OZ1Gw4c803" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
+        <p class="gthought">someone thought of you</p><figcaption><a class="btn solid" href="https://buy.stripe.com/4gMbJ2flv22U8OZ1Gw4c803" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
       <figure class="gc rv"><div class="card-g"><img class="gs" src="/assets/journal/chrome-star-0.webp" alt="" aria-hidden="true"><div class="gtop"><span class="glogo"><span class="wave-o">O</span>phi <i>by Bri</i></span><span>Gift card</span></div>
         <p class="g1">One session ✦ just for you</p><p class="gname">Growth &amp; <em>Redirection</em></p><p class="ghand">an intake session to start the work</p><div class="gbot">Awakening Astrology ✦ Readings by Bri Godard</div></div>
-        <p class="gthought">someone thought of you</p><figcaption><span class="gp">$114.45 <small>incl. GST</small></span><a class="btn solid" href="https://buy.stripe.com/4gM00k1uF0YQd5f4SI4c804" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
+        <p class="gthought">someone thought of you</p><figcaption><a class="btn solid" href="https://buy.stripe.com/4gM00k1uF0YQd5f4SI4c804" target="_blank" rel="noopener">Gift this reading</a></figcaption></figure>
     </div>
     <p class="gfine">Each gift is for one reading and is valid for one year from purchase. The cancellation policy below applies once it's booked.</p>
   </div>

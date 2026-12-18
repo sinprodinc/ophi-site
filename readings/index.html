@@ -86,6 +86,10 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .sky h2{font-size:clamp(64px,8vw,116px);margin-top:16px}
 .sky h2 em{font-style:italic}
 .sky p.lede{max-width:32ch;margin:22px 0 28px;color:var(--pencil)}
+/* Bri, 18 Dec 2026: what the free chart shows, as a list */
+.sky ul.sees{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid var(--ink);max-width:300px}
+.sky ul.sees li{padding:9px 0 8px 24px;border-bottom:1px solid rgba(22,19,16,.25);position:relative;font-family:var(--label);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.sky ul.sees li::before{content:"✦";position:absolute;left:2px;color:var(--red)}
 .hand{font-family:var(--hand);color:#2b2927;font-size:24px;line-height:1.1}
 .arch{position:relative;aspect-ratio:2/1;overflow:hidden;align-self:end;width:100%;margin-bottom:clamp(30px,5vw,70px)}
 .arch a{position:absolute;left:0;right:0;top:0;aspect-ratio:1;display:block}
@@ -96,7 +100,7 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 @media (max-width:900px){
   .sky .grid{grid-template-columns:1fr;gap:0;align-items:start}
   .sky .copy{display:contents}
-  .sky .copy .kicker{order:1}.sky h2{order:2}.sky p.lede{order:3;margin-bottom:6px}
+  .sky h2{order:2}.sky .lede{order:3;margin-bottom:6px}
   .sky .arch{order:4;width:100%;margin:22px 0 26px}   /* the upper half of the wheel only (Bri's arch), as wide as the page */
   .sky .copy .btn{order:5;justify-self:start}
   .sky .copy .hand{order:6}
@@ -109,7 +113,9 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .ix-news img{position:absolute;pointer-events:none;height:auto}
 .ix-news .ixn-s1{width:30px;left:-24px;top:-17px}
 .ix-news .ixn-s2{width:22px;right:-15px;bottom:-15px}
-@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em}}
+/* Bri, 18 Dec 2026: the box fits the words (one line, a size up) */
+.ix-news{font-size:12px;letter-spacing:.1em;padding:13px 18px 12px;white-space:nowrap;max-width:none}
+@media(max-width:560px){.ix-news{white-space:normal;letter-spacing:.06em;font-size:11px;max-width:calc(100% - 22px)}}
 
 /* ---------- inside this edition ---------- */
 .inside{position:relative;padding-top:clamp(70px,9vw,120px);padding-bottom:clamp(60px,9vw,110px)}
@@ -193,6 +199,19 @@ main section > .wrap,main section > .rail,main section > .stage,.toc,.deck{posit
 .words blockquote{font-family:var(--title);font-size:clamp(56px,9vw,140px);line-height:.88;letter-spacing:-.035em;max-width:12ch;margin:0 auto;position:relative;z-index:3}
 .words .rest{max-width:52ch;margin:30px auto 0;color:var(--pencil);position:relative;z-index:3}
 .words .who{margin-top:22px}
+/* Bri, 18 Dec 2026: testimonials carousel. Turns every 3 seconds, pauses while hovered or focused, arrows and dots to move by hand; reduced motion = no auto-turn */
+.tslides{display:grid}
+.tslide{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s .6s}
+.tslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease),visibility 0s}
+.tslide.out{transform:translateX(-40px)}
+.words .tslide blockquote{font-size:clamp(46px,6.6vw,104px);max-width:13ch;text-wrap:balance}
+.words .tslide .rest{margin-top:18px}.words .tslide .rest:first-of-type{margin-top:30px}
+.tnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+.tarrow{font:inherit;font-size:22px;line-height:1;background:none;border:1.5px solid var(--ink);color:var(--ink);width:44px;height:44px;cursor:pointer;transition:background .2s,color .2s}
+.tarrow:hover,.tarrow:focus-visible{background:var(--ink);color:var(--paper)}
+.tdots{display:flex;gap:10px}.tdots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer}
+.tdots button[aria-current]{background:var(--red);border-color:var(--red)}
+@media(prefers-reduced-motion:reduce){.tslide,.tslide.on{transition:none;transform:none}}
 
 /* ---------- newsletter ---------- */
 .news{position:relative;padding:clamp(30px,5vw,60px) 0 clamp(60px,8vw,100px)}
@@ -313,7 +332,7 @@ footer a{text-decoration:none}
 .part p{font-size:13px;color:var(--pencil);max-width:24ch}
 .big-q{position:relative;padding:clamp(60px,9vw,130px) 0;text-align:center}
 .big-q p.k{font-family:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--pencil)}
-.big-q blockquote{font-family:var(--title);font-size:clamp(50px,7.6vw,118px);line-height:.92;letter-spacing:-.035em;max-width:14ch;margin:18px auto 0}
+.big-q blockquote{font-family:var(--title);font-size:clamp(44px,6.4vw,100px);line-height:.95;letter-spacing:-.035em;max-width:19ch;margin:18px auto 0;text-wrap:balance}   /* Bri, 18 Dec 2026: longer line, so a touch smaller and wider */
 .big-q blockquote em{font-style:italic}
 .big-q .sub{max-width:52ch;margin:24px auto 0;color:var(--pencil)}
 .helps{position:relative;padding:clamp(50px,7vw,100px) 0;overflow:hidden}
@@ -332,7 +351,7 @@ footer a{text-decoration:none}
 .seen{position:relative;padding:clamp(60px,8vw,120px) 0;text-align:center;overflow:hidden}
 .seen h2{font-size:clamp(56px,8.6vw,130px);max-width:11ch;margin:0 auto;line-height:.9}
 .seen p{max-width:50ch;margin:24px auto 0;color:var(--pencil)}
-.seen .hand{font-family:var(--hand);font-size:clamp(24px,2.4vw,32px);color:var(--red);margin-top:18px}
+.seen .hand{font-family:var(--hand);font-size:clamp(24px,2.4vw,32px);color:var(--red);margin-top:28px}
 @media(max-width:900px){
   .hist .grid{grid-template-columns:1fr}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -417,7 +436,7 @@ footer a{text-decoration:none}
     <p class="label kicker" style="justify-content:center">What it is ✦ How it works ✦ How it helps</p>
     <h1 style="margin-top:18px">How It Works.</h1>
     <p class="lead">The method to the madness.</p>
-    <p class="q">Astrology is a mixture of geometry and algebra, based on your personal geography. Planetary influence comes from the data that's been collected over thousands of years. What we're looking at is the influence of math in motion.</p>
+    <p class="q">Astrology is a mixture of geometry and algebra, based on your personal geography. The meanings come from thousands of years of people watching the sky and taking notes. What we're looking at is the influence of math in motion.</p>
   </div>
 </section>
 
@@ -460,16 +479,16 @@ footer a{text-decoration:none}
 <section class="big-q">
   <div class="deco spill hide-sm" aria-hidden="true" data-gather style="aspect-ratio:482/300;width:clamp(200px,17vw,300px);right:max(16px,calc(50% - 720px));top:14%;transform:rotate(-24deg)"><img src="/assets/press/sequins-red-pink-0.webp" alt="" style="left:49.17%;top:0.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-1.webp" alt="" style="left:33.4%;top:11.0%;width:13.49%"><img src="/assets/press/sequins-red-pink-2.webp" alt="" style="left:64.94%;top:25.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-3.webp" alt="" style="left:1.04%;top:27.67%;width:7.88%"><img src="/assets/press/sequins-red-pink-4.webp" alt="" style="left:52.49%;top:32.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-5.webp" alt="" style="left:33.82%;top:35.67%;width:18.67%"><img src="/assets/press/sequins-red-pink-6.webp" alt="" style="left:90.66%;top:55.67%;width:9.34%"><img src="/assets/press/sequins-red-pink-7.webp" alt="" style="left:33.61%;top:57.33%;width:9.75%"><img src="/assets/press/sequins-red-pink-8.webp" alt="" style="left:6.43%;top:58.67%;width:8.09%"><img src="/assets/press/sequins-red-pink-9.webp" alt="" style="left:0.0%;top:81.0%;width:7.88%"><img src="/assets/press/sequins-red-pink-10.webp" alt="" style="left:45.02%;top:87.67%;width:7.88%"></div>
   <div class="wrap rv">
-    <p class="k">The big picture ✦ Your potential, mapped</p>
-    <blockquote>Your chart is an ever&#8209;changing <em>conversation.</em></blockquote>
-    <p class="sub">Together, these placements create a picture of your potential: your strengths, your challenges, your instincts, and the patterns you may encounter along the way.</p>
+    <p class="k">The big picture ✦ Your potential</p>
+    <blockquote>Your chart speaks to the evolving circumstances of your life.</blockquote>
+    <p class="sub">Together, these placements create a picture of your potential, your strengths, your challenges, your instincts, and the patterns you may encounter along the way. Your chart may reveal solutions as well as raise new questions.</p>
   </div>
 </section>
 
 <section class="helps">
   <div class="wrap">
     <div class="sec-h rv"><h2 class="h2">How a Reading Can Help</h2><span class="label">From the editor's board</span></div>
-    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">Sometimes, you just need a place to talk things through.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Once you understand why you move through life the way you do, autopilot doesn&#x27;t feel quite so automatic anymore.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in your way.</p></details></div></div>
+    <div class="hgrid"><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">01</span><h3>Kind of like soul therapy</h3><p class="one">But it&#x27;s not therapy.</p><details><summary>Read more</summary><p>Who you are, where you&#x27;ve been, and where you&#x27;re headed. Your birth chart gives you an actual map, helping you connect the dots, find your bearings, and walk away with a little more clarity about yourself. A reading is a great place to talk things through.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">02</span><h3>Seeing your own strengths</h3><p class="one">The funny thing about your natural gifts is that you might not even recognize them as gifts.</p><details><summary>Read more</summary><p>They&#x27;ve always been there, so you assume everyone else has them too. Your chart can shine a light on the parts of yourself you tend to overlook, helping you appreciate what comes naturally and put those strengths to good use.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">03</span><h3>Living with intention</h3><p class="one">Because autopilot is for cars.</p><details><summary>Read more</summary><p>Becoming aware of your patterns, strengths, and stumbling blocks gives you more say in how you spend your time, where you put your energy, and who gets to revel in it.</p></details></div><div class="clip rv fly"><img class="paper" src="/assets/press/torn-paper-strip.webp" alt=""><span class="n">04</span><h3>Making peace with your contradictions</h3><p class="one">Not every part of you is going to get along.</p><details><summary>Read more</summary><p>We&#x27;re complicated creatures, and sometimes our own instincts pull us in opposite directions. Your chart can help you understand where that friction comes from, when it&#x27;s useful, and when it might be getting in the way.</p></details></div></div>
   </div>
   <img class="divide fly" src="/assets/press/newsprint-strip-long.webp" alt="" aria-hidden="true">
 </section>
@@ -478,7 +497,6 @@ footer a{text-decoration:none}
   <div class="wrap rv">
     <p class="label" style="color:var(--red)">05 ✦ The part no one expects</p>
     <h2 class="h2" style="margin-top:14px">Being seen changes everything.</h2>
-    <p>There's something pretty extraordinary about hearing a truth about yourself spoken by someone else, especially when it's something you've always felt but never quite had the words for.</p>
     <p class="hand">I can't wait for you to experience it.</p>
     <p style="margin-top:26px"><a class="btn solid" href="/book/">Book a reading →</a></p>
   </div>
@@ -495,8 +513,8 @@ footer a{text-decoration:none}
       <div class="tag"><b>The Monthly</b><span>On the first of each month, totally free.</span></div>
       <h2 class="h2">Your New Favorite Newsletter</h2>
       <div class="ophi-signup su-news" id="signup-news"><div class="su-card"><div class="su-form"><script async src="https://eomail5.com/form/246a440a-d889-11f1-b4fe-036fb995253d.js" data-form="246a440a-d889-11f1-b4fe-036fb995253d"></script></div><p class="su-legal">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.</p></div></div>
-<link rel="stylesheet" href="/assets/signup.css?v=6f0f3047">
-<script src="/assets/signup.js?v=6f0f3047" defer></script>
+<link rel="stylesheet" href="/assets/signup.css?v=3a2c396c">
+<script src="/assets/signup.js?v=3a2c396c" defer></script>
       <p class="fine">Don't know your rising sign? <a href="/chart/">Cast your chart</a>. Unsubscribe anytime.</p>
     </div>
   </div>
@@ -536,6 +554,16 @@ footer a{text-decoration:none}
   /* silver stars turn only while the page scrolls (Bri, 26 Nov) */
   var stars=[].slice.call(document.querySelectorAll('.spin'));
   function turn(){ if(reduce) return; var y=window.scrollY; stars.forEach(function(el,i){ el.style.transform='rotate('+(y*(i%2?-.25:.3))+'deg)'; }); }
+  /* Bri, 18 Dec 2026: testimonials carousel */
+  (function(){ var c=document.getElementById('tcar'); if(!c) return; var sl=[].slice.call(c.querySelectorAll('.tslide')), dots=[].slice.call(c.querySelectorAll('.tdots button')), i=0, hold=false, t;
+    function go(n){ var prev=sl[i]; prev.classList.remove('on'); prev.classList.add('out'); setTimeout(function(){prev.classList.remove('out');},650);
+      i=(n+sl.length)%sl.length; sl[i].classList.add('on'); dots.forEach(function(d,k){ if(k===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); }); }
+    function tick(){ clearInterval(t); if(!reduce) t=setInterval(function(){ if(!hold) go(i+1); },3000); }
+    document.getElementById('tprev').onclick=function(){go(i-1);tick();}; document.getElementById('tnext').onclick=function(){go(i+1);tick();};
+    dots.forEach(function(d,k){ d.onclick=function(){go(k);tick();}; });
+    c.addEventListener('mouseenter',function(){hold=true;}); c.addEventListener('mouseleave',function(){hold=false;});
+    c.addEventListener('focusin',function(){hold=true;}); c.addEventListener('focusout',function(){hold=false;});
+    tick(); })();
   /* the bow grows as you scroll past "How did you know that?" */
   var bow=document.getElementById('bow');
   function grow(){ if(!bow||reduce) return; var r=bow.parentNode.getBoundingClientRect(), vh=innerHeight, k=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));
