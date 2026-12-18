@@ -108,7 +108,7 @@ MAIN=f'''
     <p class="label kicker" style="justify-content:center">What it is ✦ How it works ✦ How it helps</p>
     <h1 style="margin-top:18px">How It Works.</h1>
     <p class="lead">The method to the madness.</p>
-    <p class="q">Astrology is a mixture of geometry and algebra, based on your personal geography. Planetary influence comes from the data that's been collected over thousands of years. What we're looking at is the influence of math in motion.</p>
+    <p class="q">Astrology is a mixture of geometry and algebra, based on your personal geography. The meanings come from thousands of years of people watching the sky and taking notes. What we're looking at is the influence of math in motion.</p>
   </div>
 </section>
 
@@ -152,7 +152,7 @@ MAIN=f'''
   SPILLQ
   <div class="wrap rv">
     <p class="k">The big picture ✦ Your potential</p>
-    <blockquote>Your chart speaks to the evolving circumstance of your life.</blockquote>
+    <blockquote>Your chart speaks to the evolving circumstances of your life.</blockquote>
     <p class="sub">Together, these placements create a picture of your potential, your strengths, your challenges, your instincts, and the patterns you may encounter along the way. Your chart may reveal solutions as well as raise new questions.</p>
   </div>
 </section>

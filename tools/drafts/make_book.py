@@ -26,7 +26,7 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
  dict(id='growth-redirection',name='Growth &amp; Redirection',sub='Intake session',kick='Ready to work through something',price='109',total='$114.45',time='55-minute session',
    tag="Saturn return. Breakup. Job loss. Career change. Feeling unsure...",
    body="This reading is to help you navigate growth and big changes through a detailed analysis of your chart and the planets in transit.\n\nBring 1–2 specific situations or questions, and we'll explore your birth chart to build a practical and personalized plan. This is a more direct approach into what's happening in your world right now.\n\nThis is best used as an intake session, with bi-weekly or monthly follow ups.",
-   pts=["Bring the challenges coming up for you","Your birth chart and the transits ahead","A plan of 3–4 follow-up sessions"],
+   pts=["Bring the challenges coming up for you","Your birth chart and the transits ahead","Built around follow-up sessions"],
    cal='https://cal.com/ophibybri/growth-redirection',gift='#gift',
    art='/assets/press/saturn-doodle.webp',seq='sequins-glass',breathe=False,art_w='86%',strip='tape-long',label='label-buzzing',
    bits=[('newsprint-diagonal','right:-3%;top:2%;width:min(32%,400px)','300,-120,14'),('tape-cream','right:max(10%,calc(50% - 470px));top:6%;width:min(13%,150px);transform:rotate(78deg)','220,-200,40')]),
@@ -229,8 +229,7 @@ MAIN=f'''
 {''.join(offer(r,i) for i,r in enumerate(R))}
 <section class="pair">
   <div class="wrap rv">
-    <p class="label kicker" style="justify-content:center">Astrology + counselling</p>
-    <h2 class="h2">Warning: potential for breakthrough.</h2>
+    <h2 class="h2" style="margin-top:0">Warning: potential for breakthrough.</h2>
     <p class="body">Your chart gives you language for patterns you've likely felt or experienced for years. The transits show why and how certain things are surfacing now for a lot of people. Seeing and understanding how the personal chart interacts is what finally makes it click.</p>
     <p class="fine label">Reflective, spiritual guidance. Not a substitute for therapy or medical advice.</p>
   </div>
