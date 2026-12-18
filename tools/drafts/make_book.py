@@ -37,6 +37,14 @@ R=[ # Bri, 27 Nov 2026: new structure. Meet Yourself is the easy start; Growth &
    cal='https://cal.com/ophibybri/follow-up',gift=None,
    art='/assets/press/relic-hourglass.svg',seq='sequins-silver-black',breathe=False,art_w='62%',strip=None,note="you\u2019re doing<br>great, sweetie",
    bits=[('newsprint-ribbon','left:-4%;top:6%;width:min(46%,560px);transform:rotate(-8deg)','-320,-80,-10'),('newsprint-star','left:max(18%,calc(50% - 400px));top:5%;width:min(9%,110px)','-60,-220,40')]),
+ dict(id='personal-glance',name='A Personal Glance',kick='Not ready for a call?',price='24',total='$25.20',time='3-page digital PDF',
+   btn='Get your takeaway',
+   tag="Just the takeaway.",
+   body="If you're not ready for a reading, or you're just looking for a simple introduction to your chart, this is a great place to start getting curious. It doesn't cover one specific topic, but it gives you a general sense of your own energy and how you approach the world.\n\nEnter your birth date, time and place at checkout. Bri prepares it by hand, and it arrives in your inbox within 3 days. It's a lovely way in, and a gentle introduction before a Meet Yourself reading.",
+   pts=['Your birth chart',('Sun, Moon and Rising','Rising only if you know your birth time'),'Your biggest strengths and points of tension','Personal reflections'],
+   cal='https://buy.stripe.com/9B66oI7T34b29T3cla4c805',gift=None,
+   art='/assets/shop/sample-chart.png',seq='sequins-coral-lilac',breathe=False,art_w='88%',strip=None,
+   bits=[('newsprint-strip-long','left:-3%;bottom:2%;width:min(34%,420px);transform:rotate(-4deg)','-300,-60,-8'),('newsprint-star','right:max(14%,calc(50% - 420px));top:4%;width:min(8%,100px)','60,-220,40')]),
 ]
 from spill import spill
 def offer(r,i):
@@ -59,9 +67,9 @@ def offer(r,i):
     {title}{sub}
     <div class="meta"><span class="price">${r['price']}<small>+ GST</small></span><span class="label">{r['time']}</span></div>
     <p class="tagl">{e(r['tag'])}</p>
-    <ul class="pts">{''.join('<li>'+e(x)+'</li>' for x in r['pts'])}</ul>
+    <ul class="pts">{''.join(('<li>'+e(x[0])+'<span class="ptnote">'+e(x[1])+'</span></li>') if isinstance(x,tuple) else ('<li>'+e(x)+'</li>') for x in r['pts'])}</ul>
     <details class="more"><summary class="label">Read more</summary>{para(r['body'])}</details>
-    <div class="acts"><a class="btn solid" href="{r['cal']}" target="_blank" rel="noopener">Book {r['name']} →</a>{gift}</div>
+    <div class="acts"><a class="btn solid" href="{r['cal']}" target="_blank" rel="noopener">{r.get('btn','Book '+r['name'])} →</a>{gift}</div>
   </div>
 </article>'''
 
@@ -76,6 +84,7 @@ faq=''.join('<li class="beat rv"><button type="button" aria-expanded="false"><sp
 pol=[x.strip() for x in BC.POLICY.split('\n\n')]
 
 CSS=r'''
+.pts .ptnote{display:block;font-size:.78em;opacity:.65;margin-top:2px;letter-spacing:.02em}
 /* ================= BOOK A READING (draft) ================= */
 .bfront{position:relative;padding:clamp(50px,7vw,100px) 0 clamp(30px,4vw,60px);text-align:center}
 .bfront h1{font-family:var(--title);font-weight:400;font-size:clamp(76px,12vw,180px);line-height:.85;letter-spacing:-.04em}
