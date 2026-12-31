@@ -332,8 +332,8 @@ footer a{text-decoration:none}
 .rising{position:relative;padding:clamp(40px,6vw,90px) 0}
 .signs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3vw,46px) clamp(16px,2.4vw,34px);margin-top:clamp(30px,4vw,54px)}
 .signs button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px}
-.signs .q{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;transition:transform .5s var(--ease)}
-.signs .q img.quote{width:100%;height:100%;object-fit:contain}
+.signs .q{position:relative;aspect-ratio:var(--qar,1/1);min-height:0;overflow:hidden;display:flex;align-items:var(--qal,center);justify-content:center;transition:transform .5s var(--ease)}
+.signs .q img.quote{width:100%;height:100%;object-fit:contain;object-position:var(--qpos,center)}
 .signs button:hover .q,.signs button:focus-visible .q{transform:scale(1.05) rotate(var(--r,-2deg))}
 .signs button:nth-child(even){--r:2deg}
 .signs .sign{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ink);padding-top:8px}
@@ -594,6 +594,9 @@ footer a{text-decoration:none}
     if(c.note){ var n=NB[i], no=('0'+n[6]).slice(-2);
       return '<div class="pad" style="--ar:'+n[0]+'/'+n[1]+';width:'+Math.min(100,100*n[0]/n[1])+'%"><img src="/assets/notes/note-'+no+'.webp" alt="" loading="lazy"><div class="in" style="left:'+n[2]+'%;top:'+n[3]+'%;width:'+n[4]+'%;height:'+n[5]+'%"><span class="k">Remember</span><span class="t">'+esc(c.note)+'</span></div></div>'; }
     return ''; }
+  /* Bri, 28 Dec 2026: every card's quote art gets the same box, so the sign labels line up across the row.
+     post.quoteBox (e.g. "840/1130") sets its proportions for a month with taller art; the art then sits at the top. */
+  (function(){ var sg=document.getElementById('signs'); if(P.quoteBox){ sg.style.setProperty('--qar',P.quoteBox); sg.style.setProperty('--qal','flex-start'); sg.style.setProperty('--qpos','top center'); } })();
   document.getElementById('signs').innerHTML=SIGNS.map(function(s,i){ var c=(M.signs||{})[s]||{};
     return '<button type="button" id="'+s+'" data-i="'+i+'" class="rv"><div class="q">'+art(s,i)+'</div><div class="sign el-'+EL[i%4]+'"><h3><span class="nm">'+NAMES[i]+'</span></h3><span class="label">Rising →</span></div><span class="archetype">'+EL[i%4].replace(/^./,function(c){return c.toUpperCase()})+' ✦ '+ARCH[i]+'</span>'+(c.teaser?'<p class="teaser">'+esc(plain(c.teaser))+'</p>':'')+'</button>'; }).join('');
   function fit(){ document.querySelectorAll('.pad .in').forEach(function(box){ var t=box.querySelector('.t'), fs=26; t.style.fontSize=fs+'px';
