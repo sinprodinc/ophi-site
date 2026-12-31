@@ -108,15 +108,7 @@ def collective_block(M, key):
     out = ['<div style="text-align:center;">%s</div>' % chip('The collective reading', RED),
            '<div style="font-family:%s;font-size:32px;line-height:1.1;color:%s;margin:16px 0 10px;text-align:center;">%s</div>' % (TITLE, INK, rich(P.get('title'))),
            '<div style="font-family:%s;font-size:14px;line-height:1.65;color:%s;text-align:center;">%s</div>' % (BODY, GRAY, rich(P.get('summary')))]
-    if P.get('dates'):
-        out.append(rule())
-        out.append(label('Key dates', INK))
-        rows = ''.join('<tr><td valign="top" style="padding:10px 12px 0 0;font-family:%s;font-size:20px;line-height:1.1;color:%s;white-space:nowrap;">%s</td>'
-                       '<td style="padding:10px 0 0;font-family:%s;font-size:13px;line-height:1.6;color:%s;">%s</td></tr>'
-                       % (TITLE, INK, esc(d['date']), BODY, INK, re.sub(r'^([^:]+:)', r'<b style="color:%s;">\1</b>' % RED, rich(d['text'])))
-                       for d in P['dates'])
-        out.append('<table role="presentation" width="100%%" cellpadding="0" cellspacing="0" border="0">%s</table>' % rows)
-        out.append('<div style="margin:10px 0 0;font-family:%s;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:%s;">All times Pacific (Los Angeles)</div>' % (LABEL, GRAY))
+    # no key dates in the email (Bri, 31 Dec 2026): readings only; the dates live on the site
     out.append(rule())
     # one idea per paragraph, its first sentence as the heading (the same split as the page)
     paras_ = [x.strip() for x in re.split(r'\n\s*\n', str(P.get('body') or '')) if x.strip() and not x.strip().startswith(('## ', '[['))]
@@ -202,8 +194,7 @@ body{margin:0;padding:0}a{color:%(ink)s}
     <td align="right" style="font-family:%(hand)s;font-size:15px;color:%(cream)s;">take what you need</td>
   </tr></table>
   <div style="border-top:1px solid #4a443d;height:1px;font-size:0;line-height:0;margin:10px 0 0;">&nbsp;</div>
-  <div style="text-align:center;padding:16px 0 18px;"><a href="%(site)s/" style="text-decoration:none;color:%(cream)s;font-family:%(title)s;font-size:72px;line-height:1;letter-spacing:-1px;">Ophi</a>
-  <div style="font-family:%(hand)s;font-size:18px;color:%(red)s;margin-top:2px;">by Bri</div></div>
+  <div style="text-align:center;padding:16px 0 18px;"><a href="%(site)s/" style="text-decoration:none;color:%(cream)s;font-family:%(title)s;font-size:72px;line-height:1;letter-spacing:-1px;">Ophi</a></div>
 </td></tr>
 <tr><td style="line-height:0;font-size:0;"><img src="%(site)s/assets/email/lace.png" width="600" alt="" style="display:block;width:100%%;max-width:600px;height:auto;border:0;"></td></tr>
 
