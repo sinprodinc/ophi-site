@@ -5,3 +5,9 @@
 # Build tools and email templates are not pages: keep them out of search.
 /tools/*
   X-Robots-Tag: noindex
+# Business card pages: reached by scanning a printed card. Never linked from the site, never in the sitemap, kept out of search (Bri, 31 Dec 2026).
+# The page addresses are printed on cards: never rename or move the folders in /C/.
+/C/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/assets/tarot/*
+  X-Robots-Tag: noindex

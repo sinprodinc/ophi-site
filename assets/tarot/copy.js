@@ -1,0 +1,276 @@
+/* Ophi tarot pages: chart results, word for word from Bri's revised write-ups (31 Dec 2026, evening). Signs run Aries to Pisces, houses 1 to 12. */
+window.OPHI_TAROT = {
+ "houseName": [
+  "Your body, identity and personal agency",
+  "Your income, resources and livelihood",
+  "Your daily exchanges, local environment and siblings",
+  "Your home, family and foundations",
+  "Your creativity, pleasure and children",
+  "Your daily work, responsibilities and health",
+  "Your partnerships and close one-to-one relationships",
+  "Your shared resources, obligations and experiences of loss",
+  "Your studies, worldview and far horizons",
+  "Your work, public role and reputation",
+  "Your friendships, communities and aspirations",
+  "Your private life, solitude and unseen circumstances"
+ ],
+ "pegasus": {
+  "body": "jupiter",
+  "name": "Jupiter",
+  "signs": [
+   "Sometimes the most useful information comes after you’ve started. Give your goal a small, brave beginning and let experience guide the next step.",
+   "Think about what becomes possible when you have the right resources. Time, good materials, and skills you can keep developing are worth investing your attention in.",
+   "One question or one conversation can introduce you to a whole new subject. You can rabbit-hole your way there, but remember to also give what you learn enough time to become knowledge you can use.",
+   "Jupiter is exalted in Cancer. Growth can come from cultivating a sense of belonging and creating conditions in which people, yourself included, have room to flourish.",
+   "What would you pursue if you were a little less concerned with how good you looked doing it? Give your enthusiasm an opportunity to become something visible.",
+   "There’s plenty to discover in the details of an ordinary task. Develop an appreciation for the small improvements that make something considerably better over time.",
+   "A conversation with someone whose perspective differs from yours can expand your sense of what’s possible. There’s also something to be said for the opportunities you create together.",
+   "Some of the most valuable lessons require a willingness to investigate what’s uncomfortable or complicated. Get to know a subject beyond the version of it you’ve been given.",
+   "Jupiter rules Sagittarius, a sign particularly receptive to exploring new philosophies and ways of life. Put a belief to the test through study, travel or experience.",
+   "Jupiter is in its fall in Capricorn. An ambition may have to contend with practical limitations; give it a realistic plan without assuming the limits are permanent.",
+   "Your idea of what’s possible can change considerably in unconventional company. Find out what happens when people with very different expertise work toward the same objective.",
+   "Jupiter rules Pisces. Imagination can broaden the way you understand life; art, generosity and spiritual or philosophical study are all ways to explore that capacity."
+  ],
+  "houses": [
+   "Your approach to life is itself a subject of exploration. What experiences would help you develop a more expansive understanding of who you are and what you can do?",
+   "Look at how your skills, possessions and income support the life you want to build. Which resource would make a meaningful difference if you developed it further?",
+   "There’s a world of opportunity close to home. A local class, a conversation with a sibling or a new way of sharing what you know could be worth exploring.",
+   "What does a good foundation make possible? Explore the ways home, family and your relationship to your origins can support the life you’re building.",
+   "Give something you enjoy more room in your life. The pleasure of experimenting with a creative pursuit, romance or play can lead you somewhere unexpected.",
+   "Growth here has a practical application. Look for ways to improve the conditions of your daily work and develop skills that make your responsibilities more manageable.",
+   "Think about the opportunities that have come through partnerships. What can you learn from another person’s way of approaching life, and what can you offer in return?",
+   "Learn about the resources and obligations you share with others. Understanding an arrangement properly can help you recognize opportunities for mutual support without overlooking its costs.",
+   "A philosophy can change the course of a life. Pursue the education, travel or questions of belief that challenge your current understanding of the world.",
+   "Think beyond your current job description. What would you like to contribute publicly, and what experience would help you take on that responsibility?",
+   "The eleventh is Jupiter’s traditional house of joy. Friendships, affiliations and shared ambitions are worth cultivating; think about the doors you can open for one another.",
+   "Some discoveries happen in private, long before they have a public application. Give yourself time to study something, reflect or work on an idea without an audience."
+  ]
+ },
+ "wand": {
+  "body": "pallas",
+  "name": "Pallas Athena",
+  "signs": [
+   "A difficult problem sometimes benefits from a direct approach. Your first instinct may be a useful starting point; give it a quick reality check before acting on it.",
+   "Work with what you can observe and test. There’s wisdom in assessing the quality of a material, the usefulness of a tool or the durability of a solution.",
+   "Talking an idea through can reveal connections that were hard to see on your own. Compare several explanations before deciding which one makes the most sense.",
+   "Context is valuable information. Think about how an experience, a shared history or the needs of the people involved might inform a decision today.",
+   "Presentation is part of the strategy. Experiment with how a story, a design or the timing of an idea changes the way it’s received.",
+   "A small inconsistency can tell you quite a bit about how a system works. Follow the detail far enough to discover what would improve the whole process.",
+   "Look at a disagreement from each person’s position. Understanding what matters to both parties can help you devise a solution neither had considered.",
+   "When a situation seems unnecessarily complicated, examine the interests and influences involved. Knowing what’s at stake makes it easier to ask the right question.",
+   "Try stepping back from the immediate problem. A principle learned in a completely different context might help you understand the bigger picture; then check how well it applies.",
+   "A good strategy accounts for time, resources and the order in which things need to happen. Work backwards from the outcome you want.",
+   "Study the relationship between the parts of a system. A small change in how people or information are connected might solve a much larger problem.",
+   "A visual metaphor or an unexpected association may help you make sense of a complicated idea. Find a way to test or communicate what the image has revealed."
+  ],
+  "houses": [
+   "Pay attention to the way you approach a new situation. What information do you gather instinctively, and which part of your process could benefit from more practice?",
+   "Good judgment has practical value. Develop a method for evaluating what your skills, time and resources are worth instead of relying on the first number that comes to mind.",
+   "Language is an excellent strategic tool. Experiment with the way you explain an idea, ask a question or organize information for someone else.",
+   "Think about the knowledge you’ve acquired through observing a household or family. Some of those methods may be worth preserving; others could be redesigned.",
+   "There’s strategic intelligence in knowing how to arrange a composition, develop a character or deliver a joke. Enjoy the process of figuring out why something works.",
+   "Look at a recurring task that takes more effort than it should. Knowing which part of the process to change can be more useful than getting faster at the task.",
+   "Partnerships give you an opportunity to compare methods of problem-solving. Look for the agreements and approaches that make good use of both people’s strengths.",
+   "Understand the terms of an arrangement before committing to it. Questions about shared responsibilities, trust and resources are a useful place to put your judgment to work.",
+   "A subject becomes yours to work with once you understand the reasoning behind it. Compare philosophies, methods and sources; see which ideas hold up when applied.",
+   "What does good judgment look like in your field? Pay attention to the people who solve difficult problems well and develop your own approach to professional responsibility.",
+   "Groups have their own dynamics. Work out how people’s different abilities could complement one another, particularly when a collective effort has stalled.",
+   "Some useful connections become apparent away from the noise of other people’s opinions. Give yourself space to work through a problem, then return to the evidence."
+  ]
+ },
+ "butterfly": {
+  "body": "uranus",
+  "name": "Uranus",
+  "signs": [
+   "A generation exploring new forms of independence and initiative. Who gets to take the first step, and which conventions can be bypassed altogether?",
+   "A period associated with innovation in material life: the way resources are produced, exchanged and valued. What alternatives challenge the established idea of security?",
+   "New ways of communicating and moving information can change what people know and how they learn. Pay attention to the ideas that circulate beyond established channels.",
+   "Look at changes in the way families, households and communities are organized. What becomes possible when traditions are open to revision?",
+   "The conventions of creativity and self-expression become a subject of experimentation. Who gets to make art, define their image or take up the spotlight?",
+   "Innovation meets the systems of work, health and practical service. How could a new tool or method change the way a familiar task gets done?",
+   "A period associated with questioning established arrangements in relationships, agreements and social fairness. What might cooperation look like under different rules?",
+   "Consider the social conventions surrounding intimacy, privacy and taboo subjects. New ways of discussing them can change what a community is willing to confront.",
+   "New perspectives can disrupt established systems of belief and education. Ideas travel, and the understanding of what constitutes knowledge can change along with them.",
+   "Established institutions and hierarchies are fertile ground for experimentation. Think about which systems of authority could be organized differently.",
+   "Collective life opens up to new ways of organizing and connecting people. Technology is one expression of a broader interest in what alternative societies could look like.",
+   "The boundaries of art, imagination and spiritual experience become open to experimentation. What happens when established categories can no longer contain an idea?"
+  ],
+  "houses": [
+   "Experiment with how you introduce yourself to the world. Some things you’ve come to associate with your identity may be habits you’re free to revise.",
+   "Look at what you consider a dependable resource. New skills, tools or ways of earning can change the options available to you; leave room for experimentation.",
+   "Try a different way of learning, communicating or getting around your neighbourhood. A change in how information reaches you can affect the ideas you encounter.",
+   "There may be value in rethinking the way home and family life are organized. Which traditions do you want to continue, and which could use an update?",
+   "A project can become far more interesting once you stop repeating a successful formula. Give creative pursuits, celebrations and hobbies room for experimentation.",
+   "Find the routines that have become unnecessarily rigid. A new tool, a different schedule or an alternative division of labour could change your experience of daily work.",
+   "Look at the assumptions built into a partnership. What could you organize differently so that the arrangement has more room for each person’s independence?",
+   "Shared obligations can seem fixed until someone asks why they’re arranged that way. Explore alternatives while making sure the terms and responsibilities remain clear.",
+   "Let an unfamiliar philosophy or area of study challenge what you thought you knew. A change in perspective can reveal possibilities that were previously hard to imagine.",
+   "Think about the conventions of your profession and what they actually accomplish. Is there a different way to do the work that would better serve its purpose?",
+   "A community can be a place to experiment with new ideas. Seek out people doing things differently, particularly around a shared interest or future objective.",
+   "Make time for an idea that doesn’t quite fit your public life yet. Some unconventional interests are easiest to explore privately before deciding how to share them."
+  ],
+  "note": "These sign interpretations describe broad collective themes through the lens of modern astrology, rather than personal predictions."
+ },
+ "telescope": {
+  "body": "pluto",
+  "name": "Pluto",
+  "signs": [
+   "Themes of power centre on initiative, independence and the right to act. Consider the consequences of making force or personal will the measure of influence.",
+   "Material resources become a lens for understanding power. Who controls what is produced and owned, and what happens when an established source of security changes?",
+   "Information is a powerful resource. Look at who controls its circulation, what gets published and how language can alter the balance of influence.",
+   "Home, kinship and belonging can become subjects of profound collective change. Explore what ideas about protection, family and inheritance have been passed down.",
+   "The visibility of the individual raises questions about authority, recognition and influence. What happens when the power to be seen becomes concentrated?",
+   "The systems governing labour, service and everyday life reveal underlying power dynamics. Pay attention to who benefits from the way those systems are organized.",
+   "Partnerships, agreements and ideas about fairness reveal how power is distributed between people. Examine the conditions beneath an apparently equal arrangement.",
+   "Look at how societies deal with subjects they’d rather keep private, including intimacy, loss and shared resources. What changes when the underlying dynamics become visible?",
+   "Belief, education and the authority to define truth come into focus. It’s worth examining who gets to teach a version of the world and why.",
+   "Institutions offer a particularly revealing study of power. Watch what happens when the structures supporting authority come under pressure or cease to serve their purpose.",
+   "Collective systems, technological networks and communities raise questions about the distribution of influence. Who creates the rules for the future, and who gets a say?",
+   "Beliefs about compassion, faith and the unseen can have a powerful influence on collective life. Examine what happens when ideals become difficult to question."
+  ],
+  "houses": [
+   "Look closely at the ways you understand and present yourself. Which of those behaviours are your own choices, and which are responses to someone else’s expectations?",
+   "What gives a possession, a skill or an income source its importance? Examine the relationship between material security and the choices you feel able to make.",
+   "Words can preserve an idea or change the meaning of an experience. Be curious about the sources of your everyday opinions and the influence your own language has.",
+   "A family story can shape the way a household operates for years. Understanding the history behind certain customs or responsibilities can give you more say in what continues.",
+   "Think about what has influenced your relationship with pleasure and creative expression. Is there a pursuit that deserves attention simply because it matters to you?",
+   "A recurring difficulty at work may be maintained by an arrangement nobody has questioned. Look at the conditions surrounding a habit or responsibility before trying to change it.",
+   "Close relationships can reveal how decisions and influence are shared. Which agreements give both people a voice, and which would benefit from an honest renegotiation?",
+   "Shared money, debts and other commitments deserve a thorough look. Knowing the actual terms of an obligation can reveal where you have choices and where you don’t.",
+   "Trace an important conviction back to its source. Understanding what gave a belief its authority can help you decide what you still want to learn from it.",
+   "Look beyond a title or position to understand how influence actually works in your field. What decisions are within your reach, and how would you like to use them?",
+   "Examine the dynamics behind a group you belong to. The way decisions get made can tell you more about its values than its stated mission does.",
+   "An influence can be difficult to see when it operates in private or outside your awareness. Time away from familiar surroundings may help you identify what still needs your attention."
+  ],
+  "note": "These sign interpretations describe broad collective themes through the lens of modern astrology, rather than personal predictions."
+ },
+ "potion": {
+  "body": "mercury",
+  "name": "Mercury",
+  "signs": [
+   "A quick exchange may be enough to get an idea moving. Let yourself make the first connection, then take a moment to review what you’ve concluded.",
+   "Knowledge develops through repeated contact with a subject. Working with examples you can return to helps you form an opinion with some substance.",
+   "Mercury rules Gemini. Curiosity and the exchange of information can produce interesting connections; give yourself a way to capture the ones you want to revisit.",
+   "A detail from an old conversation can suddenly become relevant in a new one. Pay attention to the examples and memories that help you understand an idea.",
+   "A story with a strong point of view can make information considerably easier to remember. Experiment with how you tell it without losing the important details.",
+   "Mercury rules Virgo and is exalted here. The process of examining, organizing and clarifying information is particularly worth developing; knowing why something works makes it easier to teach.",
+   "A good conversation is a form of thinking. Compare interpretations with someone and see what becomes clearer once you understand the reasoning behind their position.",
+   "Get curious about the question that hasn’t been asked yet. Investigating a subject in depth can reveal useful information that a surface explanation leaves out.",
+   "A broader principle can help make sense of scattered information. Enjoy the big idea, then check the particulars before you pass it along.",
+   "Learn a complicated subject by breaking it into stages. A clear method can turn information you’ve collected into knowledge you can put to practical use.",
+   "Try connecting ideas that come from completely different systems or disciplines. An unusual comparison can make a familiar problem easier to understand.",
+   "Images, music and associations can communicate something an explanation struggles to capture. Experiment with translating those impressions into a form someone else can understand."
+  ],
+  "houses": [
+   "The way you speak, learn and introduce yourself can become an important part of how you engage with life. Which ways of expressing an idea feel natural to you?",
+   "Look at the practical uses of what you know. A skill in writing, negotiating, repairing or organizing information could become a useful resource.",
+   "Your immediate surroundings provide plenty of material for learning. Give a local conversation, a short course or a piece of everyday writing more of your attention.",
+   "Ask a family member how they remember an event you both experienced. Comparing stories can reveal how much of your understanding has been shaped by home.",
+   "Creative play is an excellent way to experiment with language and ideas. Try a sketch, a little fiction or a new way of telling a story.",
+   "Learn from the work you repeat every day. What could you document, explain or adjust to make the process better for yourself or someone else?",
+   "A useful conversation with a partner or collaborator can teach you something you would have missed on your own. Compare methods and make sure you understand each other’s terms.",
+   "Questions and clear language are valuable when discussing shared money, responsibilities and sensitive matters. Find out what you need to know before an arrangement is made.",
+   "Follow a subject beyond the sources you already know. A different language, intellectual tradition or place can offer an entirely new way of explaining it.",
+   "Think about what you communicate through your work. Developing the ability to explain an idea well can help other people understand what you contribute.",
+   "Your network can function as an exchange of knowledge. What useful resource could you share with a friend, or what could you learn from the work they do?",
+   "Try working through an idea privately, without having to explain it immediately. A notebook can be a particularly useful companion for thoughts that are difficult to put into words."
+  ]
+ },
+ "moon": {
+  "body": "moon",
+  "name": "Moon",
+  "signs": [
+   "Movement can be a helpful way to work through a feeling. Pay attention to whether you need to do something about a situation or simply have time to respond to it.",
+   "The Moon is exalted in Taurus. Familiar textures, flavours and a steady rhythm can offer a welcome sense of continuity. Give the small comforts in your life some consideration.",
+   "Putting a feeling into words can help you understand what it’s responding to. A familiar conversation, a journal or a change of scenery might be welcome.",
+   "Cancer is the Moon’s own sign. Familiar places, people and rituals can become especially meaningful; reflect on what makes an environment feel like home today.",
+   "A little warmth and personal attention can go a long way. Revisit the activities and company in which you feel comfortable expressing yourself without having to perform.",
+   "Practical care can be reassuring: a task completed, a meal prepared or a routine you can depend on. Give those ordinary acts of nourishment their due.",
+   "The atmosphere between people can affect how comfortable an experience feels. Notice the kind of company, cooperation and conversation that allows you to relax.",
+   "Some feelings take time to understand, particularly when trust is involved. Give yourself an appropriate place to acknowledge them without having to explain them to everybody.",
+   "An unfamiliar experience can be surprisingly comforting when it offers perspective. Revisit a subject, place or belief that has made your world feel bigger.",
+   "The Moon is in detriment in Capricorn. Responsibilities may compete with the need for rest or care; consider which dependable arrangements actually support you.",
+   "A little space can give you a clearer sense of what you feel. What kinds of friendships and routines allow you to enjoy company without forfeiting your independence?",
+   "An evocative film, song or place can bring an entire feeling back to mind. Create a little time to experience it without immediately having to make sense of it."
+  ],
+  "houses": [
+   "Your body can offer valuable information about how you’re feeling. Observe the conditions that help you feel comfortable moving through your day.",
+   "There’s comfort in having the necessities of life available when you need them. Think about which resources help you feel settled and which deserve more attention.",
+   "The Moon has its traditional joy in the third house, associated with familiar surroundings and everyday connections. Revisit a local place or conversation that brings you a sense of ease.",
+   "What makes a place feel like home? A recipe, a familiar object or a family custom might reveal something about the environment you want to create for yourself.",
+   "Revisit something you loved doing simply for the pleasure of it. The hobbies, stories and games you enjoyed long ago can offer clues about what you find nourishing today.",
+   "Look at how your daily work affects the rhythms of your body and your feelings. Give the routines that support your needs as much attention as the tasks you need to complete.",
+   "A close partnership can develop its own sense of familiarity through small shared rituals. Which habits make time together feel comfortable, and what would you like more of?",
+   "An inheritance can carry emotional meaning well beyond its material value. Consider how memories, trust and feelings of support shape your experience of what you share with others.",
+   "A place far from home or a familiar teaching can bring a feeling of belonging. Revisit the experiences of study, travel or belief that have given you a sense of perspective.",
+   "Your public responsibilities can have changing demands. Notice how the rhythms of your work affect what you need at the end of the day.",
+   "Old friends and communities can remind you of parts of yourself you haven’t visited in years. Which of those connections would you enjoy bringing into the present?",
+   "Some feelings only become apparent when the day quiets down. Give yourself a private moment to reflect on what you’ve been carrying and what might help you feel restored."
+  ]
+ },
+ "cards": {
+  "body": "node",
+  "name": "North Node",
+  "signs": [
+   "With the South Node in Libra, cooperation and seeing another perspective are familiar territory to explore. The Aries North Node introduces a different practice: initiating a decision of your own.",
+   "The Scorpio South Node and Taurus North Node bring intensity and stability into conversation. Learn to appreciate what can be nurtured steadily without having to change or investigate it constantly.",
+   "The Sagittarius South Node speaks to conviction and broader understanding. With the North Node in Gemini, learn what happens when you stay curious about the details instead of settling on a conclusion.",
+   "The Capricorn South Node and Cancer North Node invite reflection on the relationship between responsibility and care. What would it be like to receive some of the support you work to provide?",
+   "Aquarius is the familiar side of this axis, concerned with collective ideas and systems. The Leo North Node brings personal expression and the courage to put your own contribution on display into focus.",
+   "The Pisces South Node and Virgo North Node offer two ways to work with experience: openness and discernment. Give an imaginative idea a useful method or an identifiable next step.",
+   "The Aries South Node makes independence the familiar reference point on this axis. The Libra North Node introduces the practice of making room for another person’s preferences and working out a shared approach.",
+   "The Taurus South Node draws attention to constancy and material stability. The Scorpio North Node asks what can be learned through sharing, examining or changing something you would ordinarily keep as it is.",
+   "The Gemini South Node suggests a familiarity with gathering information and exchanging ideas. The Sagittarius North Node invites you to examine the larger conviction those discoveries might help you develop.",
+   "With the Cancer South Node, the familiar themes are belonging and protection. The Capricorn North Node introduces the work of developing structures and taking responsibility for a longer-term objective.",
+   "The Leo South Node and Aquarius North Node offer a shift in perspective from personal expression to collective participation. What might your individual contribution make possible for a wider community?",
+   "The Virgo South Node draws attention to the familiar usefulness of careful method. The Pisces North Node asks what can be learned from experiences that don’t have an immediately measurable application."
+  ],
+  "houses": [
+   "With the South Node in the seventh, the familiar territory is partnership. The first-house North Node invites you to develop a clearer sense of what you want and how you choose to live.",
+   "The eighth-house South Node brings shared resources and obligations into the picture. The second-house North Node invites you to develop resources and skills you can account for yourself.",
+   "The ninth-house South Node emphasizes belief and larger perspectives. The third-house North Node directs attention to what you can learn from everyday conversations, your surroundings and the details close at hand.",
+   "With the South Node in the tenth, public work and responsibility are the familiar themes. The fourth-house North Node asks what kind of private life and foundation deserve your attention.",
+   "The eleventh-house South Node speaks to friendships and collective aims. With the North Node in the fifth, give your own creative interests, pleasure and play a little more attention.",
+   "The twelfth-house South Node emphasizes seclusion and matters that operate out of view. The sixth-house North Node brings attention to the tangible work of tending to daily responsibilities and routines.",
+   "The first-house South Node highlights independence and personal direction. The seventh-house North Node invites you to practise the agreements and compromises involved in working closely with someone.",
+   "With the South Node in the second, your own resources are the familiar terrain. The eighth-house North Node brings shared commitments and the responsibilities of receiving and offering support into focus.",
+   "The third-house South Node keeps attention close to home and everyday information. The ninth-house North Node invites you to explore unfamiliar perspectives through education, belief or travel.",
+   "The fourth-house South Node draws attention to private life, family and roots. The tenth-house North Node introduces the question of what you want to contribute beyond that familiar environment.",
+   "The fifth-house South Node speaks to personal creative pursuits and pleasure. The eleventh-house North Node asks what can be accomplished with friends, collaborators and wider networks.",
+   "With the South Node in the sixth, practical duties and familiar routines are the reference point. The twelfth-house North Node invites time away from those demands to reflect on what happens beyond them."
+  ]
+ },
+ "siren": {
+  "body": "neptune",
+  "name": "Neptune",
+  "signs": [
+   "A collective fascination with the hero, the pioneer and the idea of absolute freedom. What gets overlooked when a bold beginning is more captivating than what follows?",
+   "Neptune in Taurus invites reflection on the ideal of a beautiful, secure and plentiful life. When does that ideal inspire care for what we have, and when does it become a dependence on appearances?",
+   "Language and information can become particularly enchanting. Explore the distance between a compelling story and what can actually be established about it.",
+   "The romantic image of home, family and belonging can carry tremendous emotional appeal. Which parts of that ideal offer genuine connection, and which obscure the realities of care?",
+   "Art, glamour and personal expression offer an especially vivid space for collective imagination. What happens when the allure of being admired begins to shape what is created?",
+   "The dream of a perfectly ordered, useful or healthy life can be incredibly persuasive. Notice what the ideal leaves out about the actual conditions of work and care.",
+   "The ideal of a beautiful relationship or a perfectly fair arrangement is worth examining. Where does a vision of harmony inspire cooperation, and where might it conceal disagreement?",
+   "Mystery, intimacy and hidden knowledge offer fertile ground for imagination. Be curious about the difference between a compelling sense of what lies beneath the surface and what is actually known.",
+   "A grand philosophy can be as enchanting as a beautiful story. Explore how spiritual, educational and cultural ideals can inspire a search for meaning without making every belief equally credible.",
+   "Image and aspiration can become attached to institutions, status and definitions of success. Look at what an idealized achievement promises, and what the reality of attaining it involves.",
+   "Collective movements, technology and visions of the future offer a powerful canvas for aspiration. What would need to be true for those visions to benefit the communities they promise to serve?",
+   "Imagination, spiritual feeling and collective empathy come into especially vivid focus. Explore what inspires an appreciation for experiences beyond your own without assuming every impression is a fact."
+  ],
+  "houses": [
+   "Think about the image you have of yourself and the way others perceive you. Which parts describe your actual experience, and which belong to a character you’ve imagined?",
+   "A beautiful object or a promising opportunity can acquire a value well beyond its practical usefulness. What is the appeal, and what are you actually getting in return?",
+   "A captivating explanation can change the way you understand an experience. Enjoy the poetry of language and ideas, while giving important information a second look before passing it along.",
+   "The idea of a perfect home or family can be surprisingly influential. What parts of that vision could you genuinely create, and which belong to a story of how things ought to be?",
+   "Creative work is a wonderful place to give fantasy some room. Romance can be just as enchanting; leave enough space to get to know the person beyond the story you’re imagining.",
+   "Work can take on an idealized sense of purpose, especially when it serves others. Check that your actual responsibilities and available resources can support what you want to offer.",
+   "When a partnership feels especially promising, it’s easy to become attached to its potential. Give the relationship as it exists today the same attention as the future you’re imagining together.",
+   "With shared money, obligations or intimate agreements, the things left unsaid can matter a great deal. Clarify what’s actually been agreed to rather than relying on what feels understood.",
+   "A teacher, philosophy or spiritual experience can offer an inspiring way to interpret life. Give yourself time to explore its meaning without handing over your critical judgment.",
+   "A vision for your public life can become so appealing that the image overtakes the work. Ask what you would enjoy doing even if the title or recognition looked different.",
+   "An inspiring community or cause can make the future feel full of possibility. Look at how its ideals are put into practice and what participation actually entails.",
+   "Solitude, music and dreams can give imagination somewhere to go. Enjoy that space, and give any conclusions you draw there time to be tested in everyday life."
+  ],
+  "note": "These sign interpretations describe broad collective themes through the lens of modern astrology, rather than personal predictions."
+ }
+};
